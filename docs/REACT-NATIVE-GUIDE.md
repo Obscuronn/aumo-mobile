@@ -290,6 +290,17 @@ Format setiap butir: **Temuan** (asal langkah), lalu **Tindakan**.
 | 71 | APK dari build push memakai tanda tangan debug bawaan template Expo, sehingga tidak bisa menimpa APK rilis resmi (dan sebaliknya) (25) | Pakai hanya untuk uji. Copot pasang dulu bila berpindah antara APK uji dan APK rilis | ☐ |
 | 72 | APK universal berukuran 30,7 MB (semua ABI, ditambah font Tabler 2,8 MB, butir 30) (25) | Pertimbangkan hanya `arm64-v8a` lewat `reactNativeArchitectures` dan subset font | ☐ |
 | 73 | Log CI memuat peringatan: `userInterfaceStyle` di `app.json` butuh `expo-system-ui`; `setup-java@v4` usang; aksi berbasis Node 20 dipaksa ke Node 24 (25) | Pasang `expo-system-ui` atau hapus `userInterfaceStyle`; naikkan `setup-java` ke v5 dan aksi lain ke versi terbaru | ☐ |
+
+---
+
+## Fase H — Finishing 2 (Langkah 74 dan seterusnya)
+
+Menampung temuan baru setelah Fase G. Nomor melanjutkan Fase G. Tambahkan
+temuan baru di bagian bawah, dan ubah status menjadi `☑` setelah selesai dan
+diverifikasi.
+
+| No | Temuan (asal) | Tindakan | Status |
+|---|---|---|---|
 | 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, pilih tahun (daftar 1950–2100), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap | ☐ |
 | 75 | `@react-native-community/datetimepicker` tidak lagi dipakai setelah dialog tanggal digambar sendiri; masih tercantum di `package.json` (27) | Hapus dependensi, buat ulang `pnpm-lock.yaml` dengan pnpm 12.28.0, pastikan `--frozen-lockfile` lolos di CI | ☐ |
 | 76 | `displayLarge` di `Theme.kt` Kotlin masih `lineHeight` 64sp, dan Snackbar Kotlin masih abu-abu terang bawaan Material 3 (28, 29) | Samakan di `Theme.kt` bila diinginkan (lihat `SPACING-SCALE.md` dan `TYPOGRAPHY-SCALE.md`) | ☐ |
@@ -306,4 +317,4 @@ Format setiap butir: **Temuan** (asal langkah), lalu **Tindakan**.
 | Tidak ada endpoint atau skema baru | ☐ |
 | Package ID berbeda dari app Kotlin | ☐ |
 | APK berhasil dibangun di Actions | ☑ (halaman landing) |
-| Seluruh butir Fase G berstatus ☑ | ☐ |
+| Seluruh butir Fase G dan Fase H berstatus ☑ | ☐ |
