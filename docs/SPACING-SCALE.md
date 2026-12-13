@@ -93,3 +93,19 @@ mekanis** (penamaan ulang tanpa ubah nilai) atau **berisiko rendah
 dan terdokumentasi jelas** (perubahan nilai kecil dengan alasan
 eksplisit di atas). Disarankan tetap dicek tampilannya di Android
 Studio, khususnya hasil Fase 3 dan Fase 4.
+
+## Keputusan Tampilan Versi React Native
+
+Berlaku untuk `aumo-react-native/`. Tidak mengubah aplikasi Kotlin.
+
+- **Snackbar (butir 28):** latar `surfaceElevated`, garis tepi `border`,
+  teks `textPrimary`, sudut 4dp. Kotlin memakai warna bawaan Material 3
+  (`inverseSurface`, abu-abu terang berteks gelap) karena `darkColorScheme`
+  Aumo tidak mengaturnya. Versi RN sengaja mengikuti palet Aumo agar
+  selaras dengan tema gelap. Bila ingin disamakan, atur `inverseSurface`
+  dan `inverseOnSurface` di `Theme.kt`.
+- **Dialog tanggal (butir 27):** digambar sendiri, bukan dialog bawaan
+  Android, sehingga selalu gelap dan tidak mengikuti tema sistem. Latar
+  `surface`, garis tepi `border`, tanggal terpilih berlatar `primary`,
+  hari ini diberi lingkaran `textMuted`, tombol OK `primary`, Cancel
+  `textMuted`. Tombol teks di dalam dialog tetap dikecualikan dari aturan 48.
