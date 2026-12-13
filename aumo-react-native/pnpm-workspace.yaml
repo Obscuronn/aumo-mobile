@@ -1,0 +1,3 @@
+# pnpm 10+ ignora node-linker di .npmrc; pengaturan ini wajib agar Metro menemukan
+# paket seperti expo-asset di node_modules akar.
+nodeLinker: hoisted
