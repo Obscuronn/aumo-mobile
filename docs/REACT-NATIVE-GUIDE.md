@@ -242,7 +242,7 @@ Format setiap butir: **Temuan** (asal langkah), lalu **Tindakan**.
 
 | No | Temuan (asal) | Tindakan | Status |
 |---|---|---|---|
-| 26 | Base URL beda: panduan `aumonext-api.onrender.com`, `ApiClient.kt` memakai `aumo.onrender.com` (14) | Pastikan URL yang aktif, lalu ubah konstanta `BASE_URL` di `network/apiClient.ts` bila perlu | ☐ |
+| 26 | Base URL beda: panduan `aumonext-api.onrender.com`, `ApiClient.kt` memakai `aumo.onrender.com` (14) | Pastikan URL yang aktif, lalu ubah konstanta `BASE_URL` di `network/apiClient.ts` bila perlu | x |
 | 27 | Dialog tanggal memakai komponen bawaan Android yang mengikuti tema sistem; hanya tombol OK/Cancel yang diwarnai (13) | Uji di perangkat saat tema sistem terang dan gelap. Bila tampil terang, paksa tema gelap pada aplikasi | ☐ |
 | 28 | Warna Snackbar memakai `surfaceElevated` dan `border`, sedangkan Kotlin memakai warna bawaan Material 3 (13) | Bandingkan secara visual dengan app Kotlin, lalu tetapkan satu keputusan dan catat di `SPACING-SCALE.md` | ☐ |
 | 29 | `displayLarge` berukuran 32 tetapi `lineHeight` 64, warisan bawaan Material 3 (8) | Rapatkan ke 40 bila terlihat longgar, dan samakan dengan keputusan di app Kotlin | ☐ |
