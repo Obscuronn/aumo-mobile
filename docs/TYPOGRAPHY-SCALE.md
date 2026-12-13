@@ -45,6 +45,14 @@ Nilai `fontSize` tetap ditulis eksplisit pada kedua gaya ini
 (bukan dibiarkan default implisit) agar skala tipografi Aumo
 konsisten dan terdokumentasi penuh dalam satu definisi.
 
+## Tinggi Baris `displayLarge` (versi React Native)
+
+Material 3 mewarisi `lineHeight` 64 untuk `displayLarge`, padahal
+ukurannya diturunkan menjadi 32. Versi React Native memakai
+`lineHeight` 40 (rasio 1,25). Gaya ini belum dipakai di layar mana pun,
+baik di Kotlin maupun RN. Kotlin masih 64sp; samakan di `Theme.kt`
+(`displayLarge.copy(..., lineHeight = 40.sp)`) bila gaya ini mulai dipakai.
+
 ## Rujukan
 
 - Spesifikasi ukuran: instruksi internal tim Aumo Finance (disediakan

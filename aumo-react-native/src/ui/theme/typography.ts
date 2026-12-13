@@ -4,6 +4,7 @@ import { TextStyle } from 'react-native';
 // Ukuran yang tidak disebut di dokumen (displayMedium, displaySmall, titleSmall,
 // labelLarge) memakai nilai bawaan Material 3. lineHeight dan letterSpacing
 // juga mengikuti bawaan Material 3, sama seperti Typography.copy() di Theme.kt.
+// Pengecualian: displayLarge memakai lineHeight 40 (bawaan Material 3: 64), butir 29 Fase G.
 // Nama keluarga font 'Aptos' didaftarkan pada langkah 10.
 const FONT = 'Aptos';
 
@@ -25,7 +26,7 @@ export type AumoTypographyStyle =
   | 'labelSmall';
 
 export const AumoTypography: Record<AumoTypographyStyle, TextStyle> = {
-  displayLarge: { fontFamily: FONT, fontSize: 32, lineHeight: 64, letterSpacing: -0.25 },
+  displayLarge: { fontFamily: FONT, fontSize: 32, lineHeight: 40, letterSpacing: -0.25 },
   displayMedium: { fontFamily: FONT, fontSize: 45, lineHeight: 52, letterSpacing: 0 },
   displaySmall: { fontFamily: FONT, fontSize: 36, lineHeight: 44, letterSpacing: 0 },
   headlineLarge: { fontFamily: FONT, fontSize: 28, lineHeight: 40, letterSpacing: 0 },
