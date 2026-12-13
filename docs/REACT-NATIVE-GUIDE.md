@@ -243,9 +243,9 @@ Format setiap butir: **Temuan** (asal langkah), lalu **Tindakan**.
 | No | Temuan (asal) | Tindakan | Status |
 |---|---|---|---|
 | 26 | Base URL beda: panduan `aumonext-api.onrender.com`, `ApiClient.kt` memakai `aumo.onrender.com` (14) | Pastikan URL yang aktif, lalu ubah konstanta `BASE_URL` di `network/apiClient.ts` bila perlu | x |
-| 27 | Dialog tanggal memakai komponen bawaan Android yang mengikuti tema sistem; hanya tombol OK/Cancel yang diwarnai (13) | Uji di perangkat saat tema sistem terang dan gelap. Bila tampil terang, paksa tema gelap pada aplikasi | ☐ |
-| 28 | Warna Snackbar memakai `surfaceElevated` dan `border`, sedangkan Kotlin memakai warna bawaan Material 3 (13) | Bandingkan secara visual dengan app Kotlin, lalu tetapkan satu keputusan dan catat di `SPACING-SCALE.md` | ☐ |
-| 29 | `displayLarge` berukuran 32 tetapi `lineHeight` 64, warisan bawaan Material 3 (8) | Rapatkan ke 40 bila terlihat longgar, dan samakan dengan keputusan di app Kotlin | ☐ |
+| 27 | Dialog tanggal memakai komponen bawaan Android yang mengikuti tema sistem; hanya tombol OK/Cancel yang diwarnai (13) | Uji di perangkat saat tema sistem terang dan gelap. Bila tampil terang, paksa tema gelap pada aplikasi. Hasil: `DatePickerDialog` digambar sendiri (kalender dengan pilih bulan dan tahun), dengan warna Aumo, sehingga tidak bergantung pada tema sistem; antarmuka komponen tidak berubah | ☑ |
+| 28 | Warna Snackbar memakai `surfaceElevated` dan `border`, sedangkan Kotlin memakai warna bawaan Material 3 (13) | Bandingkan secara visual dengan app Kotlin, lalu tetapkan satu keputusan dan catat di `SPACING-SCALE.md`. Hasil: tetap memakai palet Aumo (`surfaceElevated` dan `border`); keputusan dicatat di `SPACING-SCALE.md` | ☑ |
+| 29 | `displayLarge` berukuran 32 tetapi `lineHeight` 64, warisan bawaan Material 3 (8) | Rapatkan ke 40 bila terlihat longgar, dan samakan dengan keputusan di app Kotlin. Hasil: RN memakai 40; gaya belum dipakai di layar mana pun; Kotlin tidak diubah, catatan di `TYPOGRAPHY-SCALE.md` | ☑ |
 | 30 | `tabler_icons.ttf` berukuran sekitar 2,8 MB, padahal hanya 18 glyph dipakai (11) | Buat subset font berisi glyph yang dipakai, lalu bandingkan ukuran APK | ☐ |
 | 31 | Komponen tombol utama belum ada; aturan tinggi minimum 48 hanya berupa token `buttonHeight` (13) | Audit semua tombol di layar. Bila berulang, buat komponen `Button` bersama | ☐ |
 | 32 | Pencatatan HTTP (method, path, status untuk 4xx/5xx) belum ada di `apiClient` (14) | Tambahkan setelah modul crash log selesai (langkah 24), tanpa query, body, atau token | ☑ |
@@ -290,6 +290,9 @@ Format setiap butir: **Temuan** (asal langkah), lalu **Tindakan**.
 | 71 | APK dari build push memakai tanda tangan debug bawaan template Expo, sehingga tidak bisa menimpa APK rilis resmi (dan sebaliknya) (25) | Pakai hanya untuk uji. Copot pasang dulu bila berpindah antara APK uji dan APK rilis | ☐ |
 | 72 | APK universal berukuran 30,7 MB (semua ABI, ditambah font Tabler 2,8 MB, butir 30) (25) | Pertimbangkan hanya `arm64-v8a` lewat `reactNativeArchitectures` dan subset font | ☐ |
 | 73 | Log CI memuat peringatan: `userInterfaceStyle` di `app.json` butuh `expo-system-ui`; `setup-java@v4` usang; aksi berbasis Node 20 dipaksa ke Node 24 (25) | Pasang `expo-system-ui` atau hapus `userInterfaceStyle`; naikkan `setup-java` ke v5 dan aksi lain ke versi terbaru | ☐ |
+| 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, pilih tahun (daftar 1950–2100), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap | ☐ |
+| 75 | `@react-native-community/datetimepicker` tidak lagi dipakai setelah dialog tanggal digambar sendiri; masih tercantum di `package.json` (27) | Hapus dependensi, buat ulang `pnpm-lock.yaml` dengan pnpm 12.28.0, pastikan `--frozen-lockfile` lolos di CI | ☐ |
+| 76 | `displayLarge` di `Theme.kt` Kotlin masih `lineHeight` 64sp, dan Snackbar Kotlin masih abu-abu terang bawaan Material 3 (28, 29) | Samakan di `Theme.kt` bila diinginkan (lihat `SPACING-SCALE.md` dan `TYPOGRAPHY-SCALE.md`) | ☐ |
 
 ---
 
