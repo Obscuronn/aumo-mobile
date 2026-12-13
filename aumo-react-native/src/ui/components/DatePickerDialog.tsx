@@ -243,7 +243,9 @@ function ArrowButton({ direction, onPress }: { direction: 'prev' | 'next'; onPre
       accessibilityLabel={direction === 'prev' ? 'Bulan sebelumnya' : 'Bulan berikutnya'}
       style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}
     >
-      <View style={{ transform: [{ rotate: direction === 'prev' ? '180deg' : '0deg' }] }}>
+      {/* Dicerminkan horizontal (bukan diputar 180°) agar posisi vertikal glyph tetap sama
+          dengan ikon next, sehingga keduanya sejajar. */}
+      <View style={{ transform: [{ scaleX: direction === 'prev' ? -1 : 1 }] }}>
         <TablerIcon name="chevronRight" size={dimens.iconStandard} color={colors.textPrimary} />
       </View>
     </Pressable>
