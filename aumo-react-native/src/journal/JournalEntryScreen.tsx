@@ -67,7 +67,7 @@ export function JournalEntryScreen({ navigation, route }: Props) {
 
         {/* Journal Type, Entry Date, Transaction Number: satu kolom, rata kiri. */}
         <View style={[box, { rowGap: dimens.spacingLarge, borderRadius: 12, borderColor: colors.surfaceElevated }]}>
-          <FieldLabel text="Journal Type" />
+          <FieldLabel text="Entry Type" />
           <PickerField value={form.journalType} icon="selector" enabled={typeEditable} onPress={() => setTypePickerOpen(true)} />
           <FieldLabel text="Entry Date" />
           <PickerField value={formatShortDateOf(form.entryDate)} icon="calendar" enabled={isEditable} onPress={() => setDatePickerOpen(true)} />
