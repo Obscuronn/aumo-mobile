@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/routes';
 import { SESSION_EXPIRED_MESSAGE } from '../network/sessionExpiredHandler';
 import { sessionStore } from '../network/sessionStore';
+import { AumoButton } from '../ui/components/AumoButton';
 import { TablerIcon } from '../ui/components/TablerIcon';
 import { AumoFontFamily } from '../ui/theme/fonts';
 import { useTheme } from '../ui/theme/ThemeProvider';
@@ -133,25 +134,14 @@ export function LoginScreen({ navigation, route }: Props) {
           <Text style={[typography.labelSmall, { color: colors.bad, marginTop: dimens.spacingSmall }]}>{errorMessage}</Text>
         )}
 
-        <Pressable
+        <AumoButton
+          label={isLoading ? 'Memproses...' : 'Masuk'}
           onPress={onLogin}
-          disabled={isLoading}
-          accessibilityRole="button"
-          style={{
-            minHeight: dimens.buttonHeight,
-            marginTop: 20,
-            borderRadius: 20,
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexDirection: 'row',
-            gap: dimens.spacingSmall,
-            backgroundColor: colors.primary,
-            opacity: isLoading ? 0.6 : 1,
-          }}
-        >
-          {isLoading && <ActivityIndicator size="small" color={colors.textPrimary} />}
-          <Text style={[typography.bodyMedium, { color: colors.textPrimary }]}>{isLoading ? 'Memproses...' : 'Masuk'}</Text>
-        </Pressable>
+          loading={isLoading}
+          contentColor={colors.textPrimary}
+          radius={20}
+          style={{ marginTop: 20 }}
+        />
 
         {showLoginButton && (
           <Pressable

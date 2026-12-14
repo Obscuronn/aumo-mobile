@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { AumoFontFamily } from '../theme/fonts';
 import { useTheme } from '../theme/ThemeProvider';
 import { TablerIcon } from './TablerIcon';
@@ -15,6 +15,8 @@ type Props = {
   icon?: TablerIconName;
   radius?: number;
   disabled?: boolean;
+  // Menampilkan indikator putar di depan label dan menonaktifkan tombol.
+  loading?: boolean;
   bold?: boolean;
   style?: StyleProp<ViewStyle>;
 };
@@ -29,6 +31,7 @@ export function AumoButton({
   icon,
   radius = 8,
   disabled = false,
+  loading = false,
   bold = false,
   style,
 }: Props) {
@@ -36,7 +39,7 @@ export function AumoButton({
   return (
     <Pressable
       onPress={onPress}
-      disabled={disabled}
+      disabled={disabled || loading}
       accessibilityRole="button"
       style={[
         {
@@ -47,12 +50,17 @@ export function AumoButton({
           paddingHorizontal: 24,
           borderRadius: radius,
           backgroundColor: color ?? colors.primary,
-          opacity: disabled ? 0.5 : 1,
+          opacity: loading ? 0.6 : disabled ? 0.5 : 1,
         },
         style,
       ]}
     >
-      {icon && (
+      {loading && (
+        <View style={{ marginRight: dimens.spacingSmall }}>
+          <ActivityIndicator size="small" color={contentColor} />
+        </View>
+      )}
+      {icon && !loading && (
         <View style={{ marginRight: dimens.spacingSmall }}>
           <TablerIcon name={icon} size={14} color={contentColor} />
         </View>

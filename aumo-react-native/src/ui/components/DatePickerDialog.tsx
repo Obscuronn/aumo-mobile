@@ -239,6 +239,7 @@ function ArrowButton({ direction, onPress }: { direction: 'prev' | 'next'; onPre
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={4}
       accessibilityRole="button"
       accessibilityLabel={direction === 'prev' ? 'Bulan sebelumnya' : 'Bulan berikutnya'}
       style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}
