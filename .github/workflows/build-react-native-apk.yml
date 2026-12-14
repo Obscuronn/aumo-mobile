@@ -1,17 +1,7 @@
 name: React Native APK Build
 
-# Dua mode:
-# - push ke aumo-react-native/** : build uji, APK bertanda tangan debug bawaan template
-#   Expo, hanya diunggah sebagai artifact (tanpa rilis).
-# - manual (workflow_dispatch)   : build resmi. APK ditandatangani ulang dengan keystore
-#   dari secret repo (sama seperti android-build.yml) lalu diterbitkan sebagai rilis
-#   GitHub bertag vYY.M.N.RN.
 on:
   workflow_dispatch: {}
-  push:
-    paths:
-      - 'aumo-react-native/**'
-      - '.github/workflows/build-react-native-apk.yml'
 
 # Event ikut menjadi kunci, supaya push tidak membatalkan build rilis yang sedang berjalan.
 concurrency:
