@@ -1,47 +1,10 @@
 import { AppLogger } from '../crashlog/appLogger';
+import { ApiError, buildUrl, type Method, NETWORK_TIMEOUT_MS, type RequestOptions } from './apiTypes';
 import { healthColdStartGuard } from './healthColdStartGuard';
-import { sessionManager } from './sessionManager';
 import { SessionExpiredError, sessionExpiredHandler } from './sessionExpiredHandler';
+import { sessionManager } from './sessionManager';
 
-// HANYA scheme+host, TANPA path. Seluruh endpoint berada di bawah prefix "/api/v1",
-// jadi path di setiap modul API ditulis absolut mulai dari "/"
-// (mis. "/api/v1/auth/login", "/api/v1/periods").
-export const BASE_URL = 'https://aumo.onrender.com';
-
-// Render free-tier bisa cold start 30-60 detik. Timeout bawaan terlalu pendek,
-// request keburu dianggap gagal padahal server masih booting.
-const NETWORK_TIMEOUT_MS = 45_000;
-
-// Galat seragam untuk semua kegagalan jaringan, timeout, dan response tidak valid.
-// Status HTTP 4xx/5xx TIDAK melempar galat: pemanggil memeriksa response.status
-// dan membaca body galat, sama seperti expectSuccess = false di ApiClient.kt.
-export class ApiError extends Error {
-  readonly status?: number;
-
-  constructor(message: string, status?: number) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-  }
-}
-
-type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-type QueryValue = string | number | boolean | null | undefined;
-
-export type RequestOptions = {
-  query?: Record<string, QueryValue>;
-  body?: unknown;
-};
-
-function buildUrl(path: string, query?: RequestOptions['query']): string {
-  if (!path.startsWith('/')) {
-    throw new ApiError(`Path harus diawali "/": ${path}`);
-  }
-  const pairs = Object.entries(query ?? {})
-    .filter(([, value]) => value !== undefined && value !== null)
-    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`);
-  return `${BASE_URL}${path}${pairs.length > 0 ? `?${pairs.join('&')}` : ''}`;
-}
+export { ApiError, BASE_URL, type RequestOptions } from './apiTypes';
 
 async function send(method: Method, path: string, options: RequestOptions): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' };
