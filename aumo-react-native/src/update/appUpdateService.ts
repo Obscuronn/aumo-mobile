@@ -6,7 +6,7 @@ import { AppLogger } from '../crashlog/appLogger';
 import { updatePromptStore, type AvailableUpdate } from './updatePromptStore';
 
 const TAG = 'AppUpdateService';
-const GITHUB_USER = 'rdmmoonlight';
+const GITHUB_USER = 'Obscuronn';
 const GITHUB_REPO = 'aumo-mobile';
 const AUTO_UPDATE_KEY = 'aumo_auto_update_enabled';
 // Rilis app React Native bertag "vYY.M.N.RN"; rilis app Kotlin tidak berakhiran ".RN".
