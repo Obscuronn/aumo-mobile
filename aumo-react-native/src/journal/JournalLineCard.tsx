@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import { OptionPickerModal } from '../ui/components/OptionPickerModal';
 import { TablerIcon } from '../ui/components/TablerIcon';
 import { useTheme } from '../ui/theme/ThemeProvider';
-import type { Account } from './accountsApi';
+import type { Account } from '../coa/coaApi';
 import type { JournalLineDraft } from './journalDraft';
 import { JournalTextInput, PickerField, ThousandsAmountField } from './JournalFields';
 

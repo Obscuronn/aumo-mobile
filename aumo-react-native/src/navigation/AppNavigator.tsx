@@ -5,7 +5,6 @@ import { AumoColors } from '../ui/theme/colors';
 import { sessionExpiredHandler } from '../network/sessionExpiredHandler';
 import { DashboardScreen } from '../dashboard/DashboardScreen';
 import { HomeScreen } from '../home/HomeScreen';
-import { PlaceholderScreen } from '../ui/components/PlaceholderScreen';
 import { LoginScreen } from '../auth/LoginScreen';
 import { SplashScreen } from '../splash/SplashScreen';
 import { CorrectingEntryPickerScreen } from '../correctingentry/CorrectingEntryPickerScreen';
@@ -20,7 +19,10 @@ import { ClosingJournalScreen } from '../reports/financials/ClosingJournalScreen
 import { FinancialPositionScreen } from '../reports/financials/FinancialPositionScreen';
 import { IncomeStatementScreen } from '../reports/financials/IncomeStatementScreen';
 import { RetainedEarningsScreen } from '../reports/financials/RetainedEarningsScreen';
+import { CoaScreen } from '../coa/CoaScreen';
 import { CrashLogScreen } from '../crashlog/CrashLogScreen';
+import { PeriodsScreen } from '../periods/PeriodsScreen';
+import { SettingsScreen } from '../settings/SettingsScreen';
 import { navigationRef } from './navigationRef';
 import type { RootStackParamList } from './routes';
 
@@ -39,18 +41,6 @@ const navigationTheme: Theme = {
   },
 };
 
-
-// Tujuan menu Home yang layarnya dikerjakan pada langkah berikutnya. Setiap entri dihapus
-// saat layar aslinya terdaftar.
-const pending = (name: keyof RootStackParamList, title: string) => ({
-  name,
-  component: () => <PlaceholderScreen title={title} />,
-});
-const PENDING_SCREENS = [
-  pending('Periods', 'Periode'),
-  pending('Coa', 'Chart of Accounts'),
-  pending('Settings', 'Pengaturan'),
-];
 
 export function AppNavigator() {
   // Sesi kedaluwarsa (401): hapus seluruh riwayat layar dan buka Login, padanan
@@ -92,9 +82,9 @@ export function AppNavigator() {
         <Stack.Screen name="FinancialPosition" component={FinancialPositionScreen} />
         <Stack.Screen name="CashFlow" component={CashFlowScreen} />
         <Stack.Screen name="ClosingJournal" component={ClosingJournalScreen} />
-        {PENDING_SCREENS.map(({ name, component }) => (
-          <Stack.Screen key={name} name={name} component={component} />
-        ))}
+        <Stack.Screen name="Periods" component={PeriodsScreen} />
+        <Stack.Screen name="Coa" component={CoaScreen} />
+        <Stack.Screen name="Settings" component={SettingsScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

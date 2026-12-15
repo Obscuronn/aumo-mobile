@@ -4,7 +4,7 @@ import { safeBody } from '../network/safeBody';
 import { SessionExpiredError } from '../network/sessionExpiredHandler';
 import { SnackbarDuration, useSnackbar } from '../ui/components/SnackbarHost';
 import { formatShortDate, parseIsoLocal, toDateOnlyIso, toDateTimeIso } from '../core/dateFormat';
-import { accountsApi, type Account, type AccountsResponse } from './accountsApi';
+import { coaApi, type Account, type AccountsResponse } from '../coa/coaApi';
 import { amountOf, formatAmount, JOURNAL_TYPES, newLine, type JournalLineDraft } from './journalDraft';
 import {
   journalApi,
@@ -92,7 +92,7 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
   useEffect(() => {
     (async () => {
       try {
-        const body = await safeBody<AccountsResponse>(await accountsApi.list());
+        const body = await safeBody<AccountsResponse>(await coaApi.list());
         setAccounts((body.accounts ?? []).filter((a) => a.isActive));
       } catch (error) {
         AppLogger.error('JournalEntryViewModel', 'Error tertangkap', error);

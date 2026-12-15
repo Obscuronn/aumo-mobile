@@ -16,6 +16,8 @@ type PingDb = () => Promise<void>;
 
 let connected = false;
 let heartbeatStarted = false;
+// Naik setiap heartbeat dihentikan; loop lama berhenti begitu generasinya tidak cocok.
+let heartbeatGeneration = 0;
 const subscribers = new Set<() => void>();
 
 function setConnected(value: boolean): void {
@@ -28,11 +30,13 @@ const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 // Mencoba ulang tanpa batas sampai ping berhasil, agar status "menyambung" benar-benar
 // berarti masih mencoba, bukan sudah menyerah. Hijau hanya setelah respons resmi diterima.
-async function connectWithRetry(onPingDb: PingDb): Promise<void> {
+async function connectWithRetry(onPingDb: PingDb, isCancelled: () => boolean = () => false): Promise<void> {
   for (;;) {
+    if (isCancelled()) return;
     setConnected(false);
     try {
       await onPingDb();
+      if (isCancelled()) return;
       setConnected(true);
       return;
     } catch {
@@ -61,12 +65,22 @@ export const dbConnectionManager = {
   startHeartbeat(onPingDb: PingDb): void {
     if (heartbeatStarted) return;
     heartbeatStarted = true;
+    const generation = ++heartbeatGeneration;
+    const isCancelled = () => generation !== heartbeatGeneration;
     (async () => {
       for (;;) {
         await delay(HEARTBEAT_INTERVAL_MS);
-        await connectWithRetry(onPingDb);
+        if (isCancelled()) return;
+        await connectWithRetry(onPingDb, isCancelled);
       }
     })();
+  },
+
+  // Dipanggil saat Logout agar heartbeat tidak terus mengirim ping tanpa sesi. Home
+  // memulai heartbeat lagi setelah pengguna masuk kembali.
+  stopHeartbeat(): void {
+    heartbeatStarted = false;
+    heartbeatGeneration++;
   },
 
   // Panggil begitu sebuah request ke backend terbukti berhasil.
