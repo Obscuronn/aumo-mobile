@@ -1,8 +1,14 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
+import * as NativeSplash from 'expo-splash-screen';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/routes';
 import { useSplash } from './useSplash';
+
+// Splash native berlatar putih sama dengan layar ini, jadi pergantiannya tidak terlihat.
+function hideNativeSplash() {
+  NativeSplash.hideAsync().catch(() => {});
+}
 
 // Splash penuh (logo + atribusi), latar putih dengan gambar di tengah, sama seperti
 // SplashScreen.kt. Ini satu-satunya layar berlatar terang.
@@ -11,7 +17,7 @@ export function SplashScreen({ navigation }: NativeStackScreenProps<RootStackPar
   useSplash((destination) => navigation.replace(destination));
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={hideNativeSplash}>
       <Image
         source={require('../../assets/images/splash_screen.png')}
         resizeMode="contain"

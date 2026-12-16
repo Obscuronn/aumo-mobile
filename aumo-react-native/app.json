@@ -7,10 +7,21 @@
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.aumo.reactnative",
-      "permissions": ["android.permission.REQUEST_INSTALL_PACKAGES"],
+      "permissions": [
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
       "backgroundColor": "#0A0A0A"
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/images/splash_native.png",
+          "resizeMode": "contain",
+          "imageWidth": 100
+        }
+      ],
       [
         "expo-build-properties",
         {
@@ -22,6 +33,10 @@
         }
       ]
     ],
-    "backgroundColor": "#0A0A0A"
+    "backgroundColor": "#0A0A0A",
+    "androidStatusBar": {
+      "backgroundColor": "#0A0A0A",
+      "barStyle": "light-content"
+    }
   }
 }
