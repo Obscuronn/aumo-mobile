@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { AppState, type AppStateStatus, type NativeEventSubscription } from 'react-native';
 
 // Satu-satunya sumber kebenaran status koneksi ke backend Render. Tidak terikat layar
 // mana pun: modul ini hidup selama proses aplikasi hidup, termasuk heartbeat-nya, agar
@@ -18,6 +19,11 @@ let connected = false;
 let heartbeatStarted = false;
 // Naik setiap heartbeat dihentikan; loop lama berhenti begitu generasinya tidak cocok.
 let heartbeatGeneration = 0;
+// Waktu terakhir server terbukti merespons. Dipakai untuk memutuskan perlu tidaknya ping
+// ulang saat app kembali ke latar depan (timer JS berhenti selama app di latar belakang).
+let lastOkAt = Date.now();
+let appStateSubscription: NativeEventSubscription | null = null;
+let resumePinging = false;
 const subscribers = new Set<() => void>();
 
 function setConnected(value: boolean): void {
@@ -37,6 +43,7 @@ async function connectWithRetry(onPingDb: PingDb, isCancelled: () => boolean = (
     try {
       await onPingDb();
       if (isCancelled()) return;
+      lastOkAt = Date.now();
       setConnected(true);
       return;
     } catch {
@@ -67,6 +74,19 @@ export const dbConnectionManager = {
     heartbeatStarted = true;
     const generation = ++heartbeatGeneration;
     const isCancelled = () => generation !== heartbeatGeneration;
+
+    // Timer JS tidak berjalan saat app di latar belakang, sehingga server Render bisa
+    // tidur tanpa heartbeat. Begitu app kembali aktif dan sudah lewat satu interval sejak
+    // respons terakhir, ping ulang dengan jalur retry yang sama.
+    appStateSubscription = AppState.addEventListener('change', (state: AppStateStatus) => {
+      if (state !== 'active' || resumePinging) return;
+      if (Date.now() - lastOkAt < HEARTBEAT_INTERVAL_MS) return;
+      resumePinging = true;
+      connectWithRetry(onPingDb, isCancelled).finally(() => {
+        resumePinging = false;
+      });
+    });
+
     (async () => {
       for (;;) {
         await delay(HEARTBEAT_INTERVAL_MS);
@@ -81,10 +101,15 @@ export const dbConnectionManager = {
   stopHeartbeat(): void {
     heartbeatStarted = false;
     heartbeatGeneration++;
+    appStateSubscription?.remove();
+    appStateSubscription = null;
   },
 
   // Panggil begitu sebuah request ke backend terbukti berhasil.
-  markConnected: (): void => setConnected(true),
+  markConnected: (): void => {
+    lastOkAt = Date.now();
+    setConnected(true);
+  },
 
   // Panggil saat terjadi kegagalan jaringan atau timeout.
   setDisconnected: (): void => setConnected(false),
