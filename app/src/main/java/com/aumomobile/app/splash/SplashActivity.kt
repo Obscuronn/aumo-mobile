@@ -13,7 +13,7 @@ import com.aumomobile.app.network.SessionStore
 import com.aumomobile.app.update.AppUpdateService
 
 // Splash screen custom (bukan API splash minimalis Android 12+) karena
-// desainnya penuh — logo + teks atribusi "by rdmmoonlight" — bukan cuma
+// desainnya penuh — logo + teks atribusi "by Obscuronn" — bukan cuma
 // ikon kecil di kotak seperti yang dipaksakan API splash bawaan. Ini
 // LAUNCHER activity (menggantikan LoginActivity langsung).
 //

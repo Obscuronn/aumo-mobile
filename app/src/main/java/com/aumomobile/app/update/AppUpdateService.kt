@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 object AppUpdateService {
     private const val TAG = "AppUpdateService"
-    private const val GITHUB_USER = "rdmmoonlight"
+    private const val GITHUB_USER = "Obscuronn"
     private const val GITHUB_REPO = "aumo-mobile"
 
     const val PREFS_NAME = "aumo_update_prefs"

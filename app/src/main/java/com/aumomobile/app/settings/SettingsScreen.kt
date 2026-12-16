@@ -126,7 +126,7 @@ private fun SettingsFooter() {
             fontSize = MaterialTheme.typography.labelSmall.fontSize,
         )
         Text(
-            text = "\u00A9 2026 rdmmoonlight",
+            text = "\u00A9 2026 Obscuronn",
             color = AumoColors.TextMuted,
             fontSize = MaterialTheme.typography.labelSmall.fontSize,
             modifier = Modifier.padding(bottom = AumoDimens.SpacingSmall),

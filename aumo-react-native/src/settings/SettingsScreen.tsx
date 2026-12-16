@@ -55,7 +55,7 @@ export function SettingsScreen({ navigation }: Props) {
             {versionLabel}
           </Text>
           <Text style={[typography.labelSmall, { color: colors.textMuted, marginTop: dimens.spacingSmall }]}>
-            {'\u00A9 2026 rdmmoonlight'}
+            {'\u00A9 2026 Obscuronn'}
           </Text>
         </View>
       </View>
