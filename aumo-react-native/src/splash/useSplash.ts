@@ -17,7 +17,7 @@ async function decideDestination(): Promise<SplashDestination> {
   if (!(await sessionStore.hasSavedSession())) return 'Login';
 
   if ((await sessionStore.isBiometricEnabled()) && (await isBiometricAvailable())) {
-    const result = await authenticateBiometric('Masuk ke AumoFinance');
+    const result = await authenticateBiometric('Masuk ke Aumo Finance');
     if (!result.success) return 'Login';
   }
 

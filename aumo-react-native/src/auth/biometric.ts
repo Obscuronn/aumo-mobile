@@ -51,7 +51,7 @@ export async function restoreSessionWithBiometric(): Promise<boolean> {
   if (!(await sessionStore.isBiometricEnabled())) return false;
   if (!(await isBiometricAvailable())) return false;
 
-  const result = await authenticateBiometric('Masuk ke AumoFinance');
+  const result = await authenticateBiometric('Masuk ke Aumo Finance');
   if (!result.success) return false;
 
   return (await sessionStore.restoreIntoSessionManager()) && sessionManager.isLoggedIn();

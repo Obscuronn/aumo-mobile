@@ -48,7 +48,7 @@ class SplashActivity : FragmentActivity() {
         if (SessionStore.isBiometricEnabled() && BiometricHelper.isAvailable(this)) {
             BiometricHelper.authenticate(
                 activity = this,
-                title = "Masuk ke AumoFinance",
+                title = "Masuk ke Aumo Finance",
                 subtitle = "Gunakan sidik jari atau wajah Anda",
                 onSuccess = {
                     restoreSessionAndGoHome()

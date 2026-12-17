@@ -2,6 +2,7 @@ import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CurrencyFormatter } from '../core/currencyFormatter';
+import { AumoButton } from '../ui/components/AumoButton';
 import { AumoFontFamily } from '../ui/theme/fonts';
 import { useTheme } from '../ui/theme/ThemeProvider';
 import type { CashAccountEntry } from './dashboardApi';
@@ -11,7 +12,7 @@ import { useDashboard } from './useDashboard';
 export function DashboardScreen() {
   const { colors, typography, dimens } = useTheme();
   const insets = useSafeAreaInsets();
-  const summary = useDashboard();
+  const { summary, failed, loading, reload } = useDashboard();
   const bold = { fontFamily: AumoFontFamily.bold };
   const muted = [typography.labelSmall, { color: colors.textMuted }];
 
@@ -49,7 +50,19 @@ export function DashboardScreen() {
       style={{ flex: 1, backgroundColor: colors.background }}
       contentContainerStyle={{ padding: dimens.screenPadding, paddingTop: dimens.screenPadding + insets.top, paddingBottom: dimens.screenPadding + insets.bottom }}
     >
-      {summary === null || !summary.hasPeriodSelected ? (
+      {failed ? (
+        <View>
+          <Text style={[typography.labelMedium, { color: colors.bad }]}>
+            Gagal memuat ringkasan. Periksa koneksi, lalu coba lagi.
+          </Text>
+          <AumoButton
+            label="Coba Lagi"
+            onPress={reload}
+            loading={loading}
+            style={{ marginTop: dimens.spacingLarge }}
+          />
+        </View>
+      ) : summary === null || !summary.hasPeriodSelected ? (
         <Text style={[typography.labelMedium, { color: colors.textMuted }]}>Belum ada periode dipilih</Text>
       ) : (
         <>
