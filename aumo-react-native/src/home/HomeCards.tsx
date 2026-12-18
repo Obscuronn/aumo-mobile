@@ -73,7 +73,7 @@ export function BentoCard({ item, style }: Props) {
         <TablerIcon name={item.icon} size={18} color={colors.primary} />
       </View>
       <View>
-        <Text style={[typography.titleSmall, { color: colors.textPrimary, fontFamily: AumoFontFamily.bold }]}>{item.title}</Text>
+        <Text style={[typography.titleSmall, { color: colors.textPrimary, fontFamily: AumoFontFamily.semiBold }]}>{item.title}</Text>
         <Text numberOfLines={1} style={[typography.labelSmall, { color: colors.textMuted, marginTop: 2 }]}>
           {item.subtitle}
         </Text>

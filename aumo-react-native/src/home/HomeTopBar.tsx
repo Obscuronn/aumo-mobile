@@ -45,7 +45,7 @@ export function HomeTopBar({ isDbConnected, onSettingsClick }: Props) {
       }}
     >
       <View style={{ flex: 1 }}>
-        <Text style={[typography.titleMedium, { color: colors.textPrimary, fontFamily: AumoFontFamily.bold }]}>
+        <Text style={[typography.titleMedium, { color: colors.textPrimary, fontFamily: AumoFontFamily.black }]}>
           Aumo Finance
         </Text>
         <View

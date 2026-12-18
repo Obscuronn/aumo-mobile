@@ -59,7 +59,7 @@ export function HomeScreen({ navigation }: Props) {
           <Text style={[typography.labelMedium, { color: colors.textMuted }]}>
             Assalaamu'alaikum wa rahmatullahi wa barakaatuh
           </Text>
-          <Text style={[typography.headlineMedium, { color: colors.textPrimary, fontFamily: AumoFontFamily.bold, marginTop: 2 }]}>
+          <Text style={[typography.headlineMedium, { color: colors.textPrimary, fontFamily: AumoFontFamily.extraBold, marginTop: 2 }]}>
             {greeting}
           </Text>
         </View>
