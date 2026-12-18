@@ -296,7 +296,7 @@ diverifikasi.
 
 | No | Temuan (asal) | Tindakan | Status |
 |---|---|---|---|
-| 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, pilih tahun (daftar 1950–2100), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap | ☐ |
+| 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, navigasi bulan dan tahun lewat panah (1950–2100; daftar tahun dihapus), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap | ☐ |
 | 75 | `@react-native-community/datetimepicker` tidak lagi dipakai setelah dialog tanggal digambar sendiri; masih tercantum di `package.json` (27) | Hapus dependensi, buat ulang `pnpm-lock.yaml` dengan pnpm 12.28.0, pastikan `--frozen-lockfile` lolos di CI | ☐ |
 | 76 | `displayLarge` di `Theme.kt` Kotlin masih `lineHeight` 64sp, dan Snackbar Kotlin masih abu-abu terang bawaan Material 3 (28, 29) | Samakan di `Theme.kt` bila diinginkan (lihat `SPACING-SCALE.md` dan `TYPOGRAPHY-SCALE.md`) | ☐ |
 | 77 | Layar Pengaturan masih `PlaceholderScreen` (`pending('Settings', 'Pengaturan')` di `AppNavigator.tsx`) dan folder `src/settings/` kosong (21, 24, butir 39, 51, 63) | Buat `src/settings/SettingsScreen.tsx` dengan tema Aumo dan `ScreenTopBar`; isi: sakelar Auto-Update (`appUpdateService.isAutoUpdateEnabled` dan `setAutoUpdateEnabled`), tombol menuju route `CrashLog`, dan versi aplikasi; samakan dengan layar Pengaturan di app Kotlin; ganti entri `Settings` di `PENDING_SCREENS` | ☑ |

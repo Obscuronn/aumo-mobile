@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { FlatList, Modal, Pressable, Text, View } from 'react-native';
+import { Modal, Pressable, Text, View } from 'react-native';
 import { formatShortDateOf } from '../../core/dateFormat';
 import { AumoFontFamily } from '../theme/fonts';
 import { useTheme } from '../theme/ThemeProvider';
@@ -15,13 +15,11 @@ const MONTHS = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
 ];
-// Pekan dimulai Senin, sesuai kebiasaan lokal Indonesia.
-const WEEKDAYS = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
+// Pekan dimulai Minggu: Minggu, Senin, Selasa, Rabu, Kamis, Jumat, Sabtu.
+const WEEKDAYS = ['M', 'S', 'S', 'R', 'K', 'J', 'S'];
 const FIRST_YEAR = 1950;
 const LAST_YEAR = 2100;
-const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 const CELL = 44;
-const YEAR_ROW = 48;
 const GRID_HEIGHT = CELL * 6;
 
 const sameDay = (a: Date, b: Date): boolean =>
@@ -36,7 +34,6 @@ export function DatePickerDialog({ initial, onDismiss, onConfirm }: Props) {
   const [selected, setSelected] = useState<Date>(initial);
   const [viewYear, setViewYear] = useState(initial.getFullYear());
   const [viewMonth, setViewMonth] = useState(initial.getMonth());
-  const [pickingYear, setPickingYear] = useState(false);
   const today = useRef(new Date()).current;
 
   const bold = { fontFamily: AumoFontFamily.bold };
@@ -49,8 +46,8 @@ export function DatePickerDialog({ initial, onDismiss, onConfirm }: Props) {
     setViewMonth(next.getMonth());
   };
 
-  // Sel kosong di awal untuk menggeser tanggal 1 ke kolom hari yang benar (Senin = 0).
-  const leading = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+  // Sel kosong di awal untuk menggeser tanggal 1 ke kolom hari yang benar (Minggu = 0).
+  const leading = new Date(viewYear, viewMonth, 1).getDay();
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
   const cells: (number | null)[] = [
     ...Array<null>(leading).fill(null),
@@ -92,133 +89,78 @@ export function DatePickerDialog({ initial, onDismiss, onConfirm }: Props) {
           <View style={{ height: 1, backgroundColor: colors.border, marginBottom: dimens.spacingSmall }} />
 
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Pressable
-              onPress={() => setPickingYear((open) => !open)}
-              accessibilityRole="button"
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                minHeight: 40,
-                paddingHorizontal: dimens.spacingSmall,
-                columnGap: 4,
-              }}
+            <Text
+              style={[
+                typography.titleSmall,
+                bold,
+                { color: colors.textPrimary, paddingHorizontal: dimens.spacingSmall },
+              ]}
             >
-              <Text style={[typography.titleSmall, bold, { color: colors.textPrimary }]}>
-                {MONTHS[viewMonth]} {viewYear}
-              </Text>
-              <View style={{ transform: [{ rotate: pickingYear ? '-90deg' : '90deg' }] }}>
-                <TablerIcon name="chevronRight" size={dimens.iconSmall} color={colors.textMuted} />
-              </View>
-            </Pressable>
-            {!pickingYear && (
-              <View style={{ flexDirection: 'row' }}>
-                <ArrowButton direction="prev" onPress={() => shiftMonth(-1)} />
-                <ArrowButton direction="next" onPress={() => shiftMonth(1)} />
-              </View>
-            )}
+              {MONTHS[viewMonth]} {viewYear}
+            </Text>
+            <View style={{ flexDirection: 'row' }}>
+              <ArrowButton direction="prev" onPress={() => shiftMonth(-1)} />
+              <ArrowButton direction="next" onPress={() => shiftMonth(1)} />
+            </View>
           </View>
 
-          {pickingYear ? (
-            <FlatList
-              data={YEARS}
-              keyExtractor={(year) => String(year)}
-              style={{ height: GRID_HEIGHT + CELL }}
-              getItemLayout={(_, index) => ({ length: YEAR_ROW, offset: YEAR_ROW * index, index })}
-              initialScrollIndex={Math.max(0, viewYear - FIRST_YEAR - 2)}
-              renderItem={({ item: year }) => {
-                const active = year === viewYear;
-                return (
-                  <Pressable
-                    onPress={() => {
-                      setViewYear(year);
-                      setPickingYear(false);
-                    }}
-                    accessibilityRole="button"
-                    style={{ height: YEAR_ROW, alignItems: 'center', justifyContent: 'center' }}
-                  >
-                    <View
-                      style={{
-                        minWidth: 96,
-                        height: 36,
-                        borderRadius: 18,
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: active ? colors.primary : 'transparent',
-                      }}
-                    >
-                      <Text
-                        style={[
-                          typography.bodyLarge,
-                          active && bold,
-                          { color: active ? colors.textPrimary : colors.textSecondary },
-                        ]}
-                      >
-                        {year}
-                      </Text>
-                    </View>
-                  </Pressable>
-                );
-              }}
-            />
-          ) : (
-            <View>
-              <View style={{ flexDirection: 'row' }}>
-                {WEEKDAYS.map((label, index) => (
-                  <View key={index} style={{ flex: 1, height: 32, justifyContent: 'center' }}>
-                    <Text style={[typography.labelMedium, { color: colors.textMuted, textAlign: 'center' }]}>
-                      {label}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-              {/* Baris eksplisit berisi 7 sel (flex: 1). Lebar persen + flexWrap membuat kolom ke-7
-                  (Minggu) turun ke baris berikutnya akibat pembulatan 100/7. */}
-              <View style={{ height: GRID_HEIGHT }}>
-                {weeks.map((week, weekIndex) => (
-                  <View key={weekIndex} style={{ flexDirection: 'row', height: CELL }}>
-                    {week.map((day, dayIndex) => {
-                      if (day === null) return <View key={dayIndex} style={{ flex: 1, height: CELL }} />;
-                      const date = new Date(viewYear, viewMonth, day);
-                      const isSelected = sameDay(date, selected);
-                      const isToday = sameDay(date, today);
-                      return (
-                        <Pressable
-                          key={dayIndex}
-                          onPress={() => setSelected(date)}
-                          accessibilityRole="button"
-                          accessibilityState={{ selected: isSelected }}
-                          style={{ flex: 1, height: CELL, alignItems: 'center', justifyContent: 'center' }}
-                        >
-                          <View
-                            style={{
-                              width: 40,
-                              height: 40,
-                              borderRadius: 20,
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              backgroundColor: isSelected ? colors.primary : 'transparent',
-                              borderWidth: isToday && !isSelected ? 1 : 0,
-                              borderColor: colors.textMuted,
-                            }}
-                          >
-                            <Text
-                              style={[
-                                typography.bodyMedium,
-                                (isSelected || isToday) && bold,
-                                { color: isSelected ? colors.textPrimary : colors.textSecondary },
-                              ]}
-                            >
-                              {day}
-                            </Text>
-                          </View>
-                        </Pressable>
-                      );
-                    })}
-                  </View>
-                ))}
-              </View>
+          <View>
+            <View style={{ flexDirection: 'row' }}>
+              {WEEKDAYS.map((label, index) => (
+                <View key={index} style={{ flex: 1, height: 32, justifyContent: 'center' }}>
+                  <Text style={[typography.labelMedium, { color: colors.textMuted, textAlign: 'center' }]}>
+                    {label}
+                  </Text>
+                </View>
+              ))}
             </View>
-          )}
+            {/* Baris eksplisit berisi 7 sel (flex: 1). Lebar persen + flexWrap membuat kolom ke-7
+                (Minggu) turun ke baris berikutnya akibat pembulatan 100/7. */}
+            <View style={{ height: GRID_HEIGHT }}>
+              {weeks.map((week, weekIndex) => (
+                <View key={weekIndex} style={{ flexDirection: 'row', height: CELL }}>
+                  {week.map((day, dayIndex) => {
+                    if (day === null) return <View key={dayIndex} style={{ flex: 1, height: CELL }} />;
+                    const date = new Date(viewYear, viewMonth, day);
+                    const isSelected = sameDay(date, selected);
+                    const isToday = sameDay(date, today);
+                    return (
+                      <Pressable
+                        key={dayIndex}
+                        onPress={() => setSelected(date)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: isSelected }}
+                        style={{ flex: 1, height: CELL, alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        <View
+                          style={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: 20,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            backgroundColor: isSelected ? colors.primary : 'transparent',
+                            borderWidth: isToday && !isSelected ? 1 : 0,
+                            borderColor: colors.textMuted,
+                          }}
+                        >
+                          <Text
+                            style={[
+                              typography.bodyMedium,
+                              (isSelected || isToday) && bold,
+                              { color: isSelected ? colors.textPrimary : colors.textSecondary },
+                            ]}
+                          >
+                            {day}
+                          </Text>
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ))}
+            </View>
+          </View>
 
           <View
             style={{
