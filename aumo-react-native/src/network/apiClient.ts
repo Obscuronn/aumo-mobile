@@ -3,6 +3,7 @@ import { ApiError, buildUrl, type Method, NETWORK_TIMEOUT_MS, type RequestOption
 import { healthColdStartGuard } from './healthColdStartGuard';
 import { SessionExpiredError, sessionExpiredHandler } from './sessionExpiredHandler';
 import { sessionManager } from './sessionManager';
+import { SnackbarDuration, snackbar } from '../ui/components/SnackbarHost';
 
 export { ApiError, BASE_URL, type RequestOptions } from './apiTypes';
 
@@ -36,6 +37,19 @@ async function send(method: Method, path: string, options: RequestOptions): Prom
   }
 }
 
+// Toast HTTP 429 dibatasi agar tidak berulang selama retry latar belakang (heartbeat).
+const RATE_LIMIT_TOAST_INTERVAL_MS = 30_000;
+let lastRateLimitToastAt = 0;
+
+function notifyRateLimited(response: Response): void {
+  const now = Date.now();
+  if (now - lastRateLimitToastAt < RATE_LIMIT_TOAST_INTERVAL_MS) return;
+  lastRateLimitToastAt = now;
+  const seconds = Number.parseInt(response.headers.get('Retry-After') ?? '', 10);
+  const wait = Number.isNaN(seconds) || seconds <= 0 ? 'beberapa saat' : `${seconds} detik`;
+  snackbar.showSnackbar(`Terlalu banyak permintaan ke server. Mohon jeda ${wait}, lalu coba lagi.`, SnackbarDuration.short);
+}
+
 function logHttpError(method: Method, path: string, status: number): void {
   if (healthColdStartGuard.shouldSuppressError(path, status)) return;
   if (status >= 500) {
@@ -54,6 +68,7 @@ async function request(method: Method, path: string, options: RequestOptions = {
   if (response.status >= 400) {
     logHttpError(method, path, response.status);
   }
+  if (response.status === 429) notifyRateLimited(response);
   if (sessionExpiredHandler.isSessionExpiry(response.status, path)) {
     sessionExpiredHandler.handle();
     throw new SessionExpiredError();

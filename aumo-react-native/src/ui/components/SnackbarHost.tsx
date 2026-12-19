@@ -39,6 +39,9 @@ function consume(id: number) {
 
 const api = { showSnackbar };
 
+// Untuk kode di luar komponen React (mis. lapisan jaringan).
+export const snackbar = api;
+
 // Dipakai layar untuk menampilkan pesan sukses atau gagal.
 export function useSnackbar() {
   return api;
