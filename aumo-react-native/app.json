@@ -4,7 +4,6 @@
     "slug": "aumo-react-native",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
     "android": {
       "package": "com.aumo.reactnative",
       "permissions": [
