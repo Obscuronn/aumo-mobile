@@ -6,8 +6,24 @@ import { AppState, type AppStateStatus, type NativeEventSubscription } from 'rea
 // indikator selalu mencerminkan kondisi server walau pengguna berada di layar lain.
 // Padanan DbConnectionManager.kt.
 
-// Jeda antar percobaan ulang saat server masih cold start atau heartbeat gagal.
-const RETRY_DELAY_MS = 3_000;
+// Jeda percobaan ulang saat server masih cold start atau heartbeat gagal: mulai dari 3 detik,
+// berlipat dua tiap kegagalan beruntun, dibatasi 60 detik (cold start Render 30-60 detik).
+// Backoff menjaga app tidak membanjiri backend sehingga terkena pembatasan laju (HTTP 429).
+const RETRY_BASE_DELAY_MS = 3_000;
+const RETRY_MAX_DELAY_MS = 60_000;
+const RETRY_JITTER_MS = 1_000;
+// Batas atas Retry-After yang dihormati, agar nilai aneh dari server tidak membekukan app.
+const RETRY_AFTER_MAX_MS = 5 * 60 * 1000;
+
+// Dilempar pemanggil ping saat server meminta app menunggu (HTTP 429 dengan Retry-After).
+export class RetryAfterError extends Error {
+  readonly retryAfterMs: number;
+  constructor(message: string, retryAfterMs: number) {
+    super(message);
+    this.name = 'RetryAfterError';
+    this.retryAfterMs = Math.min(Math.max(retryAfterMs, 0), RETRY_AFTER_MAX_MS);
+  }
+}
 
 // Render menidurkan server free-tier setelah ~15 menit tanpa traffic. Heartbeat jalan
 // tiap 10 menit (margin 5 menit) agar server tidak sempat idle selama app berjalan.
@@ -24,6 +40,9 @@ let heartbeatGeneration = 0;
 let lastOkAt = Date.now();
 let appStateSubscription: NativeEventSubscription | null = null;
 let resumePinging = false;
+// Satu rangkaian percobaan sekaligus: ensureConnected, heartbeat, dan kembalinya app ke
+// latar depan berbagi rangkaian yang sama, bukan menjalankan loop retry sendiri-sendiri.
+let connecting: Promise<void> | null = null;
 const subscribers = new Set<() => void>();
 
 function setConnected(value: boolean): void {
@@ -36,7 +55,8 @@ const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve,
 
 // Mencoba ulang tanpa batas sampai ping berhasil, agar status "menyambung" benar-benar
 // berarti masih mencoba, bukan sudah menyerah. Hijau hanya setelah respons resmi diterima.
-async function connectWithRetry(onPingDb: PingDb, isCancelled: () => boolean = () => false): Promise<void> {
+async function retryLoop(onPingDb: PingDb, isCancelled: () => boolean): Promise<void> {
+  let failures = 0;
   for (;;) {
     if (isCancelled()) return;
     setConnected(false);
@@ -46,10 +66,21 @@ async function connectWithRetry(onPingDb: PingDb, isCancelled: () => boolean = (
       lastOkAt = Date.now();
       setConnected(true);
       return;
-    } catch {
-      await delay(RETRY_DELAY_MS);
+    } catch (error) {
+      const backoff = Math.min(RETRY_BASE_DELAY_MS * 2 ** failures, RETRY_MAX_DELAY_MS);
+      const serverWait = error instanceof RetryAfterError ? error.retryAfterMs : 0;
+      failures += 1;
+      await delay(Math.max(backoff, serverWait) + Math.random() * RETRY_JITTER_MS);
     }
   }
+}
+
+function connectWithRetry(onPingDb: PingDb, isCancelled: () => boolean = () => false): Promise<void> {
+  if (connecting) return connecting;
+  connecting = retryLoop(onPingDb, isCancelled).finally(() => {
+    connecting = null;
+  });
+  return connecting;
 }
 
 export const dbConnectionManager = {
