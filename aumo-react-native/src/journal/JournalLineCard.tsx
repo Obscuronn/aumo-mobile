@@ -10,14 +10,13 @@ import { JournalTextInput, PickerField, ThousandsAmountField } from './JournalFi
 type Props = {
   line: JournalLineDraft;
   accounts: Account[];
-  isEditable: boolean;
   canRemove: boolean;
   onChange: (patch: Partial<Omit<JournalLineDraft, 'key'>>) => void;
   onRemove: () => void;
 };
 
 // Satu baris transaksi: akun, deskripsi, debit, dan kredit (padanan JournalLineCard).
-export function JournalLineCard({ line, accounts, isEditable, canRemove, onChange, onRemove }: Props) {
+export function JournalLineCard({ line, accounts, canRemove, onChange, onRemove }: Props) {
   const { colors, dimens } = useTheme();
   const [pickerOpen, setPickerOpen] = useState(false);
   const selected = accounts.find((account) => account.id === line.accountId);
@@ -40,10 +39,10 @@ export function JournalLineCard({ line, accounts, isEditable, canRemove, onChang
           value={selected ? label(selected) : ''}
           placeholder="Select Account"
           icon="selector"
-          enabled={isEditable}
+          enabled
           onPress={() => setPickerOpen(true)}
         />
-        {isEditable && canRemove && (
+        {canRemove && (
           <Pressable
             onPress={onRemove}
             accessibilityRole="button"
@@ -65,13 +64,12 @@ export function JournalLineCard({ line, accounts, isEditable, canRemove, onChang
       <JournalTextInput
         value={line.description}
         onChangeText={(description) => onChange({ description })}
-        editable={isEditable}
         placeholder="Description"
       />
 
       <View style={{ flexDirection: 'row', columnGap: dimens.spacingSmall }}>
-        <ThousandsAmountField label="Debit" rawDigits={line.debit} editable={isEditable} onChange={(debit) => onChange({ debit })} />
-        <ThousandsAmountField label="Credit" rawDigits={line.credit} editable={isEditable} onChange={(credit) => onChange({ credit })} />
+        <ThousandsAmountField label="Debit" rawDigits={line.debit} onChange={(debit) => onChange({ debit })} />
+        <ThousandsAmountField label="Credit" rawDigits={line.credit} onChange={(credit) => onChange({ credit })} />
       </View>
 
       {pickerOpen && (

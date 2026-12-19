@@ -97,12 +97,12 @@ export function PickerField({
 export function ThousandsAmountField({
   label,
   rawDigits,
-  editable,
+  editable = true,
   onChange,
 }: {
   label: string;
   rawDigits: string;
-  editable: boolean;
+  editable?: boolean;
   onChange: (digits: string) => void;
 }) {
   const { colors, typography } = useTheme();

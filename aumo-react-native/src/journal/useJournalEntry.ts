@@ -3,7 +3,7 @@ import { AppLogger } from '../crashlog/appLogger';
 import { safeBody } from '../network/safeBody';
 import { SessionExpiredError } from '../network/sessionExpiredHandler';
 import { SnackbarDuration, useSnackbar } from '../ui/components/SnackbarHost';
-import { formatShortDate, parseIsoLocal, toDateOnlyIso, toDateTimeIso } from '../core/dateFormat';
+import { formatShortDate, toDateOnlyIso, toDateTimeIso } from '../core/dateFormat';
 import { coaApi, type Account, type AccountsResponse } from '../coa/coaApi';
 import { amountOf, formatAmount, JOURNAL_TYPES, newLine, type JournalLineDraft } from './journalDraft';
 import {
@@ -24,14 +24,14 @@ const CLOSE_DELAY_MS = 1_200;
 
 const typeOrDefault = (type: string): string => JOURNAL_TYPES.find((t) => t === type) ?? JOURNAL_TYPES[0];
 
-// Padanan JournalEntryViewModel.kt: satu form Journal Entry (buat, ubah, atau koreksi)
-// beserta statenya. Daftar entri ada di reports/journals, bukan di sini.
-export function useJournalEntry(entryId: number | null, correctingSourceId: number | null, onClose: () => void) {
+// Padanan JournalEntryViewModel.kt: satu form Journal Entry (buat atau koreksi) beserta
+// statenya. Ubah dan hapus entri tidak ada (entri dikoreksi lewat Correcting Entry).
+// Daftar entri ada di reports/journals, bukan di sini.
+export function useJournalEntry(correctingSourceId: number | null, onClose: () => void) {
   const { showSnackbar } = useSnackbar();
   const [journalType, setJournalTypeState] = useState<string>(JOURNAL_TYPES[0]);
   const [entryDate, setEntryDateState] = useState(() => new Date());
   const [transactionNumber, setTransactionNumber] = useState('');
-  const [isLocked, setIsLocked] = useState(false);
   const [lines, setLines] = useState<JournalLineDraft[]>(() => [newLine(), newLine()]);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [correctingSourceNumber, setCorrectingSourceNumber] = useState('');
@@ -63,18 +63,6 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
     }
   }, []);
 
-  const bindExisting = (detail: JournalEntryDetail) => {
-    setJournalTypeState(typeOrDefault(detail.journalType));
-    setTransactionNumber(detail.transactionNumber);
-    setIsLocked(detail.isLocked);
-    const parsed = parseIsoLocal(detail.entryDate);
-    if (parsed) setEntryDateState(parsed);
-    const next = detail.lines.map((l) =>
-      newLine({ accountId: l.accountId, description: l.lineDescription ?? '', debit: formatAmount(l.debit), credit: formatAmount(l.credit) }),
-    );
-    setLines(next.length > 0 ? next : [newLine()]);
-  };
-
   // Entri sumber dibalik (debit dan kredit ditukar) sebagai baris awal. Pengguna
   // menyesuaikan lalu menyimpan lewat POST /journal-entry/{id}/correcting-entry.
   const bindCorrectionSource = (source: JournalEntryDetail) => {
@@ -99,22 +87,20 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
         // Kegagalan tidak ditampilkan ke pengguna.
       }
     })();
-    const sourceId = entryId ?? correctingSourceId;
-    if (sourceId === null) {
+    if (correctingSourceId === null) {
       refreshNextNumber(JOURNAL_TYPES[0], new Date());
       return;
     }
     (async () => {
       try {
-        const entry = (await safeBody<JournalEntryDetailResponse>(await journalApi.getById(sourceId))).entry;
+        const entry = (await safeBody<JournalEntryDetailResponse>(await journalApi.getById(correctingSourceId))).entry;
         if (entry === null) {
-          if (isCorrecting) showSnackbar('Entri yang akan dikoreksi tidak ditemukan.');
+          showSnackbar('Entri yang akan dikoreksi tidak ditemukan.');
           return;
         }
-        if (entryId !== null) bindExisting(entry);
-        else bindCorrectionSource(entry);
+        bindCorrectionSource(entry);
       } catch (error) {
-        if (isCorrecting) fail(error, 'Koneksi gagal');
+        fail(error, 'Koneksi gagal');
       }
     })();
     // Dimuat sekali per pemasangan layar.
@@ -125,11 +111,11 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
 
   const setJournalType = (type: string) => {
     setJournalTypeState(type);
-    if (entryId === null && !isCorrecting) refreshNextNumber(type, entryDate);
+    if (!isCorrecting) refreshNextNumber(type, entryDate);
   };
   const setEntryDate = (date: Date) => {
     setEntryDateState(date);
-    if (entryId === null && !isCorrecting) refreshNextNumber(journalType, date);
+    if (!isCorrecting) refreshNextNumber(journalType, date);
   };
   const updateLine = (key: number, patch: Partial<Omit<JournalLineDraft, 'key'>>) =>
     setLines((current) => current.map((line) => (line.key === key ? { ...line, ...patch } : line)));
@@ -167,16 +153,15 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
     try {
       let response: Response;
       if (correctingSourceId !== null) response = await journalApi.createCorrecting(correctingSourceId, { entryDate: date, reason, lines: apiLines });
-      else if (entryId === null) response = await journalApi.create({ journalType, entryDate: date, createdAt: now, lines: apiLines });
-      else response = await journalApi.update(entryId, { journalType, entryDate: date, updatedAt: now, lines: apiLines });
+      else response = await journalApi.create({ journalType, entryDate: date, createdAt: now, lines: apiLines });
 
       const body = await safeBody<CreateJournalEntryResponse | SimpleApiResponse>(response);
       if (response.ok && body.success) {
         const created = body as CreateJournalEntryResponse;
-        finish(isCorrecting ? `Correcting entry ${created.transactionNumber ?? ''} saved` : entryId === null ? 'Entry saved' : 'Entry updated');
+        finish(isCorrecting ? `Correcting entry ${created.transactionNumber ?? ''} saved` : 'Entry saved');
         return; // tetap sibuk sampai layar ditutup
       }
-      const label = isCorrecting ? 'menyimpan correcting entry' : entryId === null ? 'menyimpan entri' : 'memperbarui entri';
+      const label = isCorrecting ? 'menyimpan correcting entry' : 'menyimpan entri';
       showSnackbar(body.message?.trim() ? body.message : `Gagal ${label} (${response.status})`);
     } catch (error) {
       fail(error, 'Koneksi gagal');
@@ -185,7 +170,7 @@ export function useJournalEntry(entryId: number | null, correctingSourceId: numb
   };
 
   return {
-    journalType, setJournalType, entryDate, setEntryDate, transactionNumber, isLocked, lines, accounts,
+    journalType, setJournalType, entryDate, setEntryDate, transactionNumber, lines, accounts,
     updateLine, addLine, removeLine, isCorrecting, correctingSourceNumber, isBusy, save,
     correctionReason, setCorrectionReason: (value: string) => setCorrectionReasonState(value.slice(0, MAX_REASON_LENGTH)),
   };

@@ -10,8 +10,8 @@ export type RootStackParamList = {
   Dashboard: undefined;
   Periods: undefined;
   Coa: undefined;
-  // entryId: ubah entri. correctingSourceId: mode Correcting Entry atas entri sumber itu.
-  JournalEntry: { entryId?: number; correctingSourceId?: number } | undefined;
+  // correctingSourceId: mode Correcting Entry atas entri sumber itu.
+  JournalEntry: { correctingSourceId?: number } | undefined;
   CorrectingEntryPicker: undefined;
   ReportsMenu: undefined;
   GeneralJournalReport: undefined;

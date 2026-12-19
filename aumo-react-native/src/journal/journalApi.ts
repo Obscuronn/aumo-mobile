@@ -10,7 +10,6 @@ export type JournalLine = {
 
 // JournalType hanya "General" atau "Adjusting". Closing tidak pernah disimpan sebagai entri.
 export type CreateJournalEntryRequest = { journalType: string; entryDate: string; createdAt: string; lines: JournalLine[] };
-export type UpdateJournalEntryRequest = { journalType: string; entryDate: string; updatedAt: string; lines: JournalLine[] };
 
 // Entri sumber ditunjuk lewat rute dan tidak diubah; body hanya membawa entri koreksi BARU.
 // Nomor transaksi (awalan CE) dan keterangan baris disusun oleh backend.
@@ -46,7 +45,6 @@ export const journalApi = {
   create: (request: CreateJournalEntryRequest) => apiClient.post('/api/v1/journal-entry/create', request),
   createCorrecting: (sourceId: number, request: CreateCorrectingEntryRequest) =>
     apiClient.post(`/api/v1/journal-entry/${sourceId}/correcting-entry`, request),
-  update: (id: number, request: UpdateJournalEntryRequest) => apiClient.put(`/api/v1/journal-entry/edit/${id}`, request),
   nextTransactionNumber: (journalType: string, entryDate: string) =>
     apiClient.get('/api/v1/journal-entry/next-transaction-number', { journalType, entryDate }),
 };

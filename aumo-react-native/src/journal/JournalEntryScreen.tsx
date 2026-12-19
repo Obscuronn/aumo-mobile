@@ -17,20 +17,18 @@ import { useJournalEntry } from './useJournalEntry';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'JournalEntry'>;
 
-// Form Journal Entry. Satu layar untuk tiga mode: entri baru, ubah entri (entryId), dan
-// Correcting Entry (correctingSourceId). Padanan JournalEntryActivity + JournalEntryScreen.
+// Form Journal Entry. Satu layar untuk dua mode: entri baru dan Correcting Entry
+// (correctingSourceId); tidak ada ubah atau hapus entri. Padanan JournalEntryActivity + JournalEntryScreen.
 export function JournalEntryScreen({ navigation, route }: Props) {
   const { colors, typography, dimens } = useTheme();
   const insets = useSafeAreaInsets();
-  const entryId = route.params?.entryId ?? null;
   const correctingId = route.params?.correctingSourceId ?? null;
-  const form = useJournalEntry(entryId, correctingId, () => navigation.goBack());
+  const form = useJournalEntry(correctingId, () => navigation.goBack());
   const [typePickerOpen, setTypePickerOpen] = useState(false);
   const [datePickerOpen, setDatePickerOpen] = useState(false);
 
-  const isEditable = !form.isLocked;
-  const typeEditable = isEditable && !form.isCorrecting;
-  const title = entryId !== null ? 'Edit Journal Entry' : form.isCorrecting ? 'Correcting Entry' : 'Journal Entry';
+  const typeEditable = !form.isCorrecting;
+  const title = form.isCorrecting ? 'Correcting Entry' : 'Journal Entry';
   const bold = { fontFamily: AumoFontFamily.bold };
   const box = {
     padding: dimens.spacingLarge,
@@ -39,10 +37,10 @@ export function JournalEntryScreen({ navigation, route }: Props) {
     backgroundColor: colors.surface,
   } as const;
 
-  const notice = (text: string, color: string, borderColor: string, icon: 'edit' | 'alertTriangle', strong: boolean) => (
+  const notice = (text: string, color: string, borderColor: string) => (
     <View style={[box, { flexDirection: 'row', alignItems: 'center', borderColor }]}>
-      <TablerIcon name={icon} size={16} color={color} />
-      <Text style={[typography.bodySmall, strong && bold, { flex: 1, marginLeft: dimens.spacingSmall, color }]}>{text}</Text>
+      <TablerIcon name="edit" size={16} color={color} />
+      <Text style={[typography.bodySmall, { flex: 1, marginLeft: dimens.spacingSmall, color }]}>{text}</Text>
     </View>
   );
 
@@ -55,14 +53,12 @@ export function JournalEntryScreen({ navigation, route }: Props) {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ padding: dimens.spacingLarge, rowGap: dimens.spacingLarge }}
       >
-        {form.isLocked &&
-          notice('This entry falls in a closed accounting period and cannot be modified.', colors.bad, colors.bad, 'alertTriangle', true)}
         {form.isCorrecting &&
           notice(
             `Correcting entry baru (nomor CE) atas ${form.correctingSourceNumber}. Entri asli tidak diubah. ` +
               'Baris di bawah membalik entri asli (debit dan kredit ditukar); sesuaikan atau tambahkan ' +
               'baris pencatatan yang benar, lalu simpan.',
-            colors.textSecondary, colors.border, 'edit', false,
+            colors.textSecondary, colors.border,
           )}
 
         {/* Journal Type, Entry Date, Transaction Number: satu kolom, rata kiri. */}
@@ -70,20 +66,20 @@ export function JournalEntryScreen({ navigation, route }: Props) {
           <FieldLabel text="Entry Type" />
           <PickerField value={form.journalType} icon="selector" enabled={typeEditable} onPress={() => setTypePickerOpen(true)} />
           <FieldLabel text="Entry Date" />
-          <PickerField value={formatShortDateOf(form.entryDate)} icon="calendar" enabled={isEditable} onPress={() => setDatePickerOpen(true)} />
+          <PickerField value={formatShortDateOf(form.entryDate)} icon="calendar" enabled onPress={() => setDatePickerOpen(true)} />
           <FieldLabel text="Transaction Number" />
           <Text style={[typography.bodyMedium, { color: colors.textSecondary }]}>{form.transactionNumber || '\u2026'}</Text>
           {form.isCorrecting && (
             <>
               <FieldLabel text="Reason" />
-              <JournalTextInput value={form.correctionReason} onChangeText={form.setCorrectionReason} editable={isEditable} />
+              <JournalTextInput value={form.correctionReason} onChangeText={form.setCorrectionReason} />
             </>
           )}
         </View>
 
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={[typography.titleMedium, bold, { color: colors.textPrimary }]}>Transaction Lines</Text>
-          {isEditable && <AumoButton label="Add Line" icon="plus" onPress={form.addLine} />}
+          <AumoButton label="Add Line" icon="plus" onPress={form.addLine} />
         </View>
 
         {form.lines.map((line) => (
@@ -91,7 +87,6 @@ export function JournalEntryScreen({ navigation, route }: Props) {
             key={line.key}
             line={line}
             accounts={form.accounts}
-            isEditable={isEditable}
             canRemove={form.lines.length > 1}
             onChange={(patch) => form.updateLine(line.key, patch)}
             onRemove={() => form.removeLine(line.key)}
@@ -113,11 +108,8 @@ export function JournalEntryScreen({ navigation, route }: Props) {
           backgroundColor: colors.surface,
         }}
       >
-        {entryId !== null && (
-          <AumoButton label="Cancel" color={colors.surfaceElevated} contentColor={colors.textSecondary} radius={10} bold onPress={() => navigation.goBack()} />
-        )}
         <AumoButton
-          label={entryId === null ? 'Save' : 'Update'}
+          label="Save"
           color={colors.good}
           radius={10}
           bold
