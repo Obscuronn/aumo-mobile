@@ -1,11 +1,16 @@
 {
   "expo": {
-    "name": "Aumo React Native",
+    "name": "Aumo",
     "slug": "aumo-react-native",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
     "android": {
       "package": "com.aumo.reactnative",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive_icon_foreground.png",
+        "backgroundColor": "#0A0A0A"
+      },
       "permissions": [
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
