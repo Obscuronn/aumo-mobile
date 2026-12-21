@@ -10,6 +10,7 @@ Aumo Mobile. Folder kerja: `aumo-react-native/` (terpisah dari kode Kotlin).
 | Proyek Kotlin (`app/`) | Struktur modul, tema, jaringan, sesi, alur layar |
 | [`TYPOGRAPHY-SCALE.md`](TYPOGRAPHY-SCALE.md) | Ukuran font 11–32 |
 | [`SPACING-SCALE.md`](SPACING-SCALE.md) | Padding, spacing, tinggi komponen, ikon |
+| [`HOME-REDESIGN-GUIDE.md`](HOME-REDESIGN-GUIDE.md) | Ubah Home: Dashboard jadi Home, floating bar 5 ikon |
 
 ## Aturan Dasar
 
