@@ -51,8 +51,8 @@ Status: `☐` belum, `☑` selesai dan diverifikasi.
 |---|---|---|
 | 5 | Buat `src/home/FloatingBar.tsx` dengan prop `onPeriods`, `onCoa`, `onJournalEntry`, `onGeneralJournal`, `onReports`. | ☑ |
 | 6 | Posisi `absolute`: `bottom` = `floatingBarMargin` + `insets.bottom`; `left` dan `right` = `floatingBarMargin`. Tinggi `floatingBarHeight`, sudut bulat penuh, latar `floatingBarBg`, garis tepi `floatingBarBorder`, bayangan (`elevation`). | ☑ |
-| 7 | Lima slot sama lebar, urutan dari kiri: Periods, COA, Journal Entry, General Journal, Reports. | ☐ |
-| 8 | Tombol tengah: lingkaran `floatingCenterSize`, latar `floatingCenterBg`, cincin `floatingCenterRing`, terangkat `floatingCenterLift` di atas bar, ikon `filePlus` berukuran `iconLarge`. | ☐ |
+| 7 | Lima slot sama lebar, urutan dari kiri: Periods, COA, Journal Entry, General Journal, Reports. | ☑ |
+| 8 | Tombol tengah: lingkaran `floatingCenterSize`, latar `floatingCenterBg`, cincin `floatingCenterRing`, terangkat `floatingCenterLift` di atas bar, ikon `filePlus` berukuran `iconLarge`. | ☑ |
 | 9 | Empat ikon samping berukuran `iconStandard` (24), warna `textMuted`. Semua target sentuh minimal 48 (pakai `hitSlop` bila perlu). | ☐ |
 | 10 | Setiap tombol memakai `accessibilityRole="button"` dan `accessibilityLabel`: "Periode", "Chart of Accounts", "Journal Entry", "General Journal", "Reports". | ☐ |
 | 11 | Satu file maksimal 100 baris (aturan `check-file-length.yml`). Bila lebih, pisahkan `FloatingBarItem.tsx`. | ☐ |
@@ -99,3 +99,4 @@ Format setiap butir: **Temuan** (asal butir), lalu **Tindakan**.
 
 | No | Temuan (asal) | Tindakan | Status |
 |---|---|---|---|
+| 26 | Android tidak meneruskan ketukan ke area di luar batas induk, sehingga bagian tombol tengah yang menonjol di atas bar (`floatingCenterLift` 16) bisa tidak merespons (8) | Uji ketukan di bagian yang menonjol di perangkat (bersama butir 23). Bila tidak merespons, bungkus bar dan tombol tengah dalam wadah yang tingginya mencakup bagian menonjol, dengan `pointerEvents="box-none"` | ☐ |
