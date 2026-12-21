@@ -31,8 +31,8 @@ export function HomeTopBar({ isDbConnected, onSettingsClick }: Props) {
   }, [isDbConnected, blink]);
 
   const pill = isDbConnected
-    ? { bg: '#DCFCE7', border: 'rgba(134,239,172,0.5)', dot: '#16A34A', text: '#15803D', label: 'Connected' }
-    : { bg: '#FFF8E1', border: '#FFE082', dot: '#FFC107', text: '#8D6E00', label: 'Waking up server...' };
+    ? { bg: colors.statusConnectedBg, border: colors.statusConnectedBorder, dot: colors.statusConnectedDot, text: colors.statusConnectedText, label: 'Connected' }
+    : { bg: colors.statusWakingBg, border: colors.statusWakingBorder, dot: colors.statusWakingDot, text: colors.statusWakingText, label: 'Waking up server...' };
 
   return (
     <View
@@ -83,7 +83,7 @@ export function HomeTopBar({ isDbConnected, onSettingsClick }: Props) {
           alignItems: 'center',
           justifyContent: 'center',
           borderWidth: 1,
-          borderColor: 'rgba(255,255,255,0.06)',
+          borderColor: colors.glassHairline,
           backgroundColor: colors.surfaceElevated,
         }}
       >

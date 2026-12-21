@@ -3,6 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import * as NativeSplash from 'expo-splash-screen';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/routes';
+import { AumoColors } from '../ui/theme/colors';
 import { useSplash } from './useSplash';
 
 // Splash native berlatar putih sama dengan layar ini, jadi pergantiannya tidak terlihat.
@@ -29,6 +30,6 @@ export function SplashScreen({ navigation }: NativeStackScreenProps<RootStackPar
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  container: { flex: 1, backgroundColor: AumoColors.splashBackground },
   image: { flex: 1, width: '100%', height: '100%' },
 });

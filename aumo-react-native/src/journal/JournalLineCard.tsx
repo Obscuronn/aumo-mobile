@@ -53,7 +53,7 @@ export function JournalLineCard({ line, accounts, canRemove, onChange, onRemove 
               alignItems: 'center',
               justifyContent: 'center',
               borderRadius: 8,
-              backgroundColor: 'rgba(215,25,47,0.15)',
+              backgroundColor: colors.badSoft,
             }}
           >
             <TablerIcon name="trash" size={16} color={colors.bad} />

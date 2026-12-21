@@ -24,7 +24,7 @@ export function LoginCheckbox({ label, checked, onChange }: Props) {
           alignItems: 'center',
           justifyContent: 'center',
           borderColor: checked ? colors.primary : colors.textMuted,
-          backgroundColor: checked ? colors.primary : 'transparent',
+          backgroundColor: checked ? colors.primary : colors.transparent,
         }}
       >
         {checked && (

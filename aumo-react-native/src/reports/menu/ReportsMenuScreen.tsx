@@ -87,7 +87,7 @@ export function ReportsMenuScreen({ navigation }: Props) {
                     <TablerIcon name="chevronRight" color={colors.textMuted} />
                   </Pressable>
                   {index !== section.items.length - 1 && (
-                    <View style={{ height: 1, marginLeft: 56, backgroundColor: 'rgba(74,46,89,0.4)' }} />
+                    <View style={{ height: 1, marginLeft: 56, backgroundColor: colors.borderSoft }} />
                   )}
                 </View>
               ))}

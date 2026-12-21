@@ -51,7 +51,7 @@ export function PeriodsScreen({ navigation }: Props) {
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={[typography.titleMedium, bold, { color: colors.textPrimary }]}>{period.periodName}</Text>
           <View style={{ padding: dimens.spacingSmall, borderRadius: 6, backgroundColor: period.isClosed ? colors.bad : colors.good }}>
-            <Text style={[typography.labelSmall, bold, { color: '#FFFFFF' }]}>{period.isClosed ? 'Closed' : 'Open'}</Text>
+            <Text style={[typography.labelSmall, bold, { color: colors.white }]}>{period.isClosed ? 'Closed' : 'Open'}</Text>
           </View>
         </View>
         <Text style={[typography.bodySmall, { color: colors.textSecondary, marginTop: dimens.spacingSmall }]}>

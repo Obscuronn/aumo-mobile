@@ -38,7 +38,7 @@ export function OptionPickerModal({ title, options, selectedKey, onSelect, onDis
           paddingTop: showSearch ? 64 : dimens.screenPadding,
           paddingHorizontal: dimens.screenPadding,
           paddingBottom: dimens.screenPadding,
-          backgroundColor: 'rgba(0,0,0,0.6)',
+          backgroundColor: colors.scrim,
         }}
       >
         <Pressable

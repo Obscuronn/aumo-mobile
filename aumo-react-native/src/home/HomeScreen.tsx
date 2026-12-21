@@ -73,7 +73,7 @@ export function HomeScreen({ navigation }: Props) {
           <Text style={[typography.labelSmall, { color: colors.textMuted, fontFamily: AumoFontFamily.bold, letterSpacing: 1.2 }]}>
             MAIN MENU
           </Text>
-          <View style={{ width: 24, height: 1, backgroundColor: 'rgba(156,143,166,0.15)' }} />
+          <View style={{ width: 24, height: 1, backgroundColor: colors.mutedHairline }} />
         </View>
 
         <View style={{ flex: 1.1, gap: dimens.spacingSmall, paddingTop: 2 }}>

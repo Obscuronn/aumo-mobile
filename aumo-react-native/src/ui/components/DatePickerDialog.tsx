@@ -65,7 +65,7 @@ export function DatePickerDialog({ initial, onDismiss, onConfirm }: Props) {
           justifyContent: 'center',
           alignItems: 'center',
           padding: dimens.screenPadding,
-          backgroundColor: 'rgba(0,0,0,0.6)',
+          backgroundColor: colors.scrim,
         }}
       >
         {/* Pressable di dalam menahan sentuhan agar tidak menutup dialog. */}
@@ -139,7 +139,7 @@ export function DatePickerDialog({ initial, onDismiss, onConfirm }: Props) {
                             borderRadius: 20,
                             alignItems: 'center',
                             justifyContent: 'center',
-                            backgroundColor: isSelected ? colors.primary : 'transparent',
+                            backgroundColor: isSelected ? colors.primary : colors.transparent,
                             borderWidth: isToday && !isSelected ? 1 : 0,
                             borderColor: colors.textMuted,
                           }}

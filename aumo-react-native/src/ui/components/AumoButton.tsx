@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { AumoColors } from '../theme/colors';
 import { AumoFontFamily } from '../theme/fonts';
 import { useTheme } from '../theme/ThemeProvider';
 import { TablerIcon } from './TablerIcon';
@@ -27,7 +28,7 @@ export function AumoButton({
   label,
   onPress,
   color,
-  contentColor = '#FFFFFF',
+  contentColor = AumoColors.white,
   icon,
   radius = 8,
   disabled = false,

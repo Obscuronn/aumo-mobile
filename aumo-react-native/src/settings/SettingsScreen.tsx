@@ -30,7 +30,7 @@ export function SettingsScreen({ navigation }: Props) {
               value={autoUpdateEnabled}
               onValueChange={setAutoUpdateEnabled}
               trackColor={{ false: colors.surfaceElevated, true: colors.primary }}
-              thumbColor="#FFFFFF"
+              thumbColor={colors.white}
             />
           </View>
 

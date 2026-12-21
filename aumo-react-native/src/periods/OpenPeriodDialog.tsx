@@ -143,7 +143,7 @@ export function OpenPeriodDialog({ info, isSubmitting, onDismiss, onSubmit }: Pr
       <Modal transparent animationType="fade" statusBarTranslucent onRequestClose={onDismiss}>
         <Pressable
           onPress={onDismiss}
-          style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: dimens.screenPadding, backgroundColor: 'rgba(0,0,0,0.6)' }}
+          style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: dimens.screenPadding, backgroundColor: colors.scrim }}
         >
           <Pressable style={{ width: '100%', maxWidth: 560, maxHeight: '90%', padding: 24, borderRadius: 28, backgroundColor: colors.surface }}>
             <Text style={[typography.headlineSmall, { fontFamily: AumoFontFamily.bold, color: colors.textPrimary }]}>Open New Period</Text>

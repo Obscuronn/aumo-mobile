@@ -36,7 +36,7 @@ export function ConfirmDialog({
           justifyContent: 'center',
           alignItems: 'center',
           padding: dimens.screenPadding,
-          backgroundColor: 'rgba(0,0,0,0.6)',
+          backgroundColor: colors.scrim,
         }}
       >
         {/* Pressable di dalam menahan sentuhan agar tidak menutup dialog. */}
