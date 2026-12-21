@@ -296,7 +296,7 @@ diverifikasi.
 
 | No | Temuan (asal) | Tindakan | Status |
 |---|---|---|---|
-| 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, navigasi bulan dan tahun lewat panah (1950–2100; daftar tahun dihapus), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap | ☐ |
+| 74 | Dialog tanggal baru (butir 27) belum diuji di perangkat: ketukan hari, navigasi bulan dan tahun lewat panah (1950–2100; daftar tahun dihapus), navigasi bulan, tampilan layar kecil, tombol kembali (27) | Uji di perangkat kecil dan besar, dengan tema sistem terang dan gelap Hasil: sudah diuji oleh pemilik proyek | ☑ |
 | 75 | `@react-native-community/datetimepicker` tidak lagi dipakai setelah dialog tanggal digambar sendiri; masih tercantum di `package.json` (27) | Hapus dependensi, buat ulang `pnpm-lock.yaml` dengan pnpm 12.28.0, pastikan `--frozen-lockfile` lolos di CI Hasil: dependensi dihapus dari `package.json`; `pnpm-lock.yaml` dibuat ulang dengan pnpm 12.28.0 (hanya entri `datetimepicker` yang hilang, 24 baris) dan `pnpm install --frozen-lockfile` konsisten | ☑ |
 | 77 | Layar Pengaturan masih `PlaceholderScreen` (`pending('Settings', 'Pengaturan')` di `AppNavigator.tsx`) dan folder `src/settings/` kosong (21, 24, butir 39, 51, 63) | Buat `src/settings/SettingsScreen.tsx` dengan tema Aumo dan `ScreenTopBar`; isi: sakelar Auto-Update (`appUpdateService.isAutoUpdateEnabled` dan `setAutoUpdateEnabled`), tombol menuju route `CrashLog`, dan versi aplikasi; samakan dengan layar Pengaturan di app Kotlin; ganti entri `Settings` di `PENDING_SCREENS` | ☑ |
 | 78 | Logout belum ada di versi RN (butir 51) | Tambahkan tombol Logout di layar Pengaturan dengan `ConfirmDialog`: hapus sesi (`sessionStore`), setel ulang navigasi ke `Login`, dan hentikan heartbeat; samakan dengan alur Logout di app Kotlin | ☑ |
@@ -310,9 +310,9 @@ diverifikasi.
 
 | Item | Status |
 |---|---|
-| Warna sama dengan `AumoColors` | ☐ |
+| Warna sama dengan `AumoColors` Hasil: audit; 10 nilai di `colors.ts` sama persis dengan `AumoColors` di `Theme.kt` (primary `#523363`, background `#0A0A0A`, surface `#141014`, surfaceElevated `#1E121F`, good `#4FA36A`, bad `#D7192F`, textPrimary `#FFFFFF`, textSecondary `#D8D8D8`, textMuted `#9C8FA6`, border `#4A2E59`); warna di luar `colors.ts` hanya `#FFFFFF` (sama dengan textPrimary), rgba turunan palet (border, textMuted, primary, bad), scrim hitam 0,6 dan putih transparan untuk efek kaca, serta `#15803D`, `#8D6E00`, `#1E3A5F` yang juga ada di `HomeScreen.kt` Kotlin | ☑ |
 | Ukuran font sesuai `TYPOGRAPHY-SCALE.md` Hasil: audit kode RN; nilai di `typography.ts` cocok dengan tabel (32, 28, 24, 20, 18, 16, 16, 14, 13, 12, 11) dan gaya lain memakai bawaan Material 3; semua `Text` dan `TextInput` memakai gaya `typography`; satu-satunya `fontSize` di luar skala adalah glyph ikon di `TablerIcon` (ukuran ikon, bukan teks) | ☑ |
 | Padding, spacing, tinggi tombol sesuai `SPACING-SCALE.md` Hasil: audit kode RN; nilai 4, 10, 12 dan padding akar 20 dinormalkan ke token (`spacingSmall`, `spacingLarge`, `screenPadding`, `cardPadding`) di Home, Login, kolom isian jurnal, pencarian akun, dan pemilih Correcting Entry; tinggi tombol dan isian memakai `buttonHeight` dan `inputHeightMin` (48); dikecualikan: padding dialog 24 dan tombol 24 (spesifikasi Material 3), tombol teks dialog 40, selisih 1 sampai 2 untuk penyelarasan teks, serta ukuran ikon dan sudut | ☑ |
 | Tidak ada endpoint atau skema baru Hasil: audit; 28 jalur `/api/v1/...` yang dipakai RN semuanya sudah dipakai app Kotlin (termasuk `general-ledgers/permanent` dan `temporary`); skema permintaan jurnal, Correcting Entry, dan periode sama dengan Kotlin; RN tidak memakai `journal-entry/edit` maupun `search-descriptions`, jadi hanya himpunan bagian dari endpoint Kotlin | ☑ |
 | APK berhasil dibangun di Actions | ☑ (halaman landing) |
-| Seluruh butir Fase G dan Fase H berstatus ☑ | ☐ |
+| Seluruh butir Fase G dan Fase H berstatus ☑ | ☑ |
