@@ -21,7 +21,7 @@ val AptosFontFamily =
 private val AumoTypography: Typography =
     Typography().run {
         copy(
-            displayLarge = displayLarge.copy(fontFamily = AptosFontFamily, fontSize = 32.sp, lineHeight = 40.sp),
+            displayLarge = displayLarge.copy(fontFamily = AptosFontFamily, fontSize = 32.sp),
             displayMedium = displayMedium.copy(fontFamily = AptosFontFamily),
             displaySmall = displaySmall.copy(fontFamily = AptosFontFamily),
             headlineLarge = headlineLarge.copy(fontFamily = AptosFontFamily, fontSize = 28.sp),
