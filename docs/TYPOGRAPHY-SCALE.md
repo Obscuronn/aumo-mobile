@@ -50,8 +50,8 @@ konsisten dan terdokumentasi penuh dalam satu definisi.
 Material 3 mewarisi `lineHeight` 64 untuk `displayLarge`, padahal
 ukurannya diturunkan menjadi 32. Versi React Native memakai
 `lineHeight` 40 (rasio 1,25). Gaya ini belum dipakai di layar mana pun,
-baik di Kotlin maupun RN. Kotlin masih 64sp; samakan di `Theme.kt`
-(`displayLarge.copy(..., lineHeight = 40.sp)`) bila gaya ini mulai dipakai.
+baik di Kotlin maupun RN. `Theme.kt` Kotlin kini juga memakai
+`lineHeight = 40.sp`, sehingga kedua platform sama.
 
 ## Rujukan
 
