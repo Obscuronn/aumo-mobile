@@ -40,9 +40,9 @@ Status: `☐` belum, `☑` selesai dan diverifikasi.
 
 | No | Butir | Status |
 |---|---|---|
-| 1 | Konfirmasi keputusan dasar di atas. Pastikan lima ikon (`calendar`, `gitFork`, `filePlus`, `book`, `reportAnalytics`) ada di `TablerIcons.ts`, sehingga font tidak perlu di-subset ulang. | ☐ |
-| 2 | Tambahkan token ukuran di `ui/theme/dimens.ts`: `floatingBarHeight` 64 (mengikuti `bottomNavHeightMin`), `floatingBarMargin` 16, `floatingCenterSize` 56, `floatingCenterLift` 16, `iconLarge` 32. | ☐ |
-| 3 | Tambahkan token warna di `ui/theme/colors.ts`: `floatingBarBg`, `floatingBarBorder`, `floatingCenterBg`, `floatingCenterRing`. Tidak ada warna literal di layar. | ☐ |
+| 1 | Konfirmasi keputusan dasar di atas. Pastikan lima ikon (`calendar`, `gitFork`, `filePlus`, `book`, `reportAnalytics`) ada di `TablerIcons.ts`, sehingga font tidak perlu di-subset ulang. | ☑ |
+| 2 | Tambahkan token ukuran di `ui/theme/dimens.ts`: `floatingBarHeight` 64 (mengikuti `bottomNavHeightMin`), `floatingBarMargin` 16, `floatingCenterSize` 56, `floatingCenterLift` 16, `iconLarge` 32. | ☑ |
+| 3 | Tambahkan token warna di `ui/theme/colors.ts`: `floatingBarBg`, `floatingBarBorder`, `floatingCenterBg`, `floatingCenterRing`. Tidak ada warna literal di layar. | ☑ |
 | 4 | Catat token baru di `SPACING-SCALE.md` dan hapus catatan bahwa `BottomNavHeightMin/Max` belum punya tempat pakai. | ☐ |
 
 ## Fase B — Komponen Floating Bar (Butir 5–11)

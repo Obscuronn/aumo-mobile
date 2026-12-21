@@ -14,4 +14,10 @@ export const AumoDimens = {
   topAppBarHeight: 56,
   bottomNavHeightMin: 64,
   bottomNavHeightMax: 80,
+  // Floating bar Home (HOME-REDESIGN-GUIDE.md, butir 2).
+  floatingBarHeight: 64, // sama dengan bottomNavHeightMin
+  floatingBarMargin: 16, // jarak bar ke tepi layar kiri, kanan, dan bawah
+  floatingCenterSize: 56, // lingkaran tombol Journal Entry di tengah
+  floatingCenterLift: 16, // tinggi tombol tengah yang menonjol di atas bar
+  iconLarge: 32, // ikon tombol tengah
 } as const;

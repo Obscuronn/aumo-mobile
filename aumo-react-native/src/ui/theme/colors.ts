@@ -34,6 +34,12 @@ export const AumoColors = {
   glassBorder: 'rgba(255,255,255,0.18)', // garis tepi ikon utama kartu Hero
   onHeroMuted: 'rgba(255,255,255,0.75)', // teks sekunder di atas kartu Hero
 
+  // Floating bar Home (HOME-REDESIGN-GUIDE.md, butir 3). Nilai diturunkan dari palet.
+  floatingBarBg: '#1E121F', // sama dengan surfaceElevated
+  floatingBarBorder: 'rgba(74,46,89,0.4)', // border 40%
+  floatingCenterBg: '#523363', // sama dengan primary
+  floatingCenterRing: '#0A0A0A', // sama dengan background: cincin pemisah tombol tengah dan bar
+
   // Gradasi kartu Hero: primary, heroGradientMid, primary (sama dengan HomeScreen.kt).
   heroGradientMid: '#1E3A5F',
 
