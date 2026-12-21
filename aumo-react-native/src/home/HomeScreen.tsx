@@ -42,7 +42,7 @@ export function HomeScreen({ navigation }: Props) {
   const periods = item('Periode', 'Kelola periode akuntansi', 'calendar', 'Periods');
   const coa = item('Chart of Accounts', 'Daftar & kategori akun', 'gitFork', 'Coa');
 
-  const row = { flex: 1, flexDirection: 'row', gap: 10 } as const;
+  const row = { flex: 1, flexDirection: 'row', gap: dimens.spacingSmall } as const;
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <HomeTopBar isDbConnected={isDbConnected} onSettingsClick={() => navigation.navigate('Settings')} />
@@ -64,7 +64,7 @@ export function HomeScreen({ navigation }: Props) {
           </Text>
         </View>
 
-        <View style={[row, { flex: 0.9, marginVertical: 4 }]}>
+        <View style={[row, { flex: 0.9, marginVertical: dimens.spacingSmall }]}>
           <HeroCard item={dashboard} style={{ flex: 1 }} />
           <HeroCard item={reports} style={{ flex: 1 }} />
         </View>
@@ -76,7 +76,7 @@ export function HomeScreen({ navigation }: Props) {
           <View style={{ width: 24, height: 1, backgroundColor: 'rgba(156,143,166,0.15)' }} />
         </View>
 
-        <View style={{ flex: 1.1, gap: 10, paddingTop: 2 }}>
+        <View style={{ flex: 1.1, gap: dimens.spacingSmall, paddingTop: 2 }}>
           <View style={row}>
             <BentoCard item={journalEntry} style={{ flex: 1 }} />
             <BentoCard item={generalJournal} style={{ flex: 1 }} />

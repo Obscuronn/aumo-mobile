@@ -96,7 +96,7 @@ export function LoginScreen({ navigation, route }: Props) {
         Kelola pembukuan keuangan Anda
       </Text>
 
-      <View style={{ alignSelf: 'stretch', marginTop: 40, padding: 20, borderRadius: 16, backgroundColor: colors.surface }}>
+      <View style={{ alignSelf: 'stretch', marginTop: 40, padding: dimens.cardPadding, borderRadius: 16, backgroundColor: colors.surface }}>
         <Text style={label}>Email</Text>
         <TextInput
           value={email}
@@ -123,7 +123,7 @@ export function LoginScreen({ navigation, route }: Props) {
           style={inputStyle}
         />
 
-        <View style={{ marginTop: 10 }}>
+        <View style={{ marginTop: dimens.spacingSmall }}>
           <LoginCheckbox label="Ingat saya di perangkat ini" checked={keepSignedIn} onChange={setKeepSignedIn} />
           {showSetupCheckbox && (
             <LoginCheckbox label="Masuk dengan biometrik lain kali" checked={biometricSetup} onChange={onBiometricSetupChange} />

@@ -69,7 +69,7 @@ export function OptionPickerModal({ title, options, selectedKey, onSelect, onDis
                   minHeight: dimens.buttonHeight,
                   marginHorizontal: dimens.spacingLarge,
                   marginBottom: dimens.spacingSmall,
-                  paddingHorizontal: 12,
+                  paddingHorizontal: dimens.spacingLarge,
                 },
               ]}
             />

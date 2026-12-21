@@ -109,3 +109,10 @@ Berlaku untuk `aumo-react-native/`. Tidak mengubah aplikasi Kotlin.
   `surface`, garis tepi `border`, tanggal terpilih berlatar `primary`,
   hari ini diberi lingkaran `textMuted`, tombol OK `primary`, Cancel
   `textMuted`. Tombol teks di dalam dialog tetap dikecualikan dari aturan 48.
+- **Normalisasi spacing RN (daftar periksa akhir):** nilai literal 4, 10,
+  dan 12 pada padding, margin, dan gap diganti token sesuai aturan
+  pembulatan (di bawah 12 menjadi `spacingSmall`, mulai 12 menjadi
+  `spacingLarge` atau `cardPadding`); padding akar 20 menjadi
+  `screenPadding`. Dikecualikan: padding dialog 24, `paddingHorizontal`
+  tombol 24, tinggi tombol teks dialog 40, selisih 1 sampai 2 untuk
+  penyelarasan teks, ukuran ikon, dan sudut.

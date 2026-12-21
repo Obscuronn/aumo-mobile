@@ -11,7 +11,7 @@ type Props = { item: HomeMenuItem; style?: StyleProp<ViewStyle> };
 
 // Kartu besar bergradasi (Dashboard dan Reports), padanan HeroDashboardCard.
 export function HeroCard({ item, style }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors, typography, dimens } = useTheme();
   const glass = { alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.12)' } as const;
   return (
     <Pressable
@@ -24,7 +24,7 @@ export function HeroCard({ item, style }: Props) {
         colors={[colors.primary, '#1E3A5F', colors.primary]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={{ flex: 1, padding: 12, justifyContent: 'space-between' }}
+        style={{ flex: 1, padding: dimens.cardPadding, justifyContent: 'space-between' }}
       >
         {/* Blob dekoratif */}
         <View style={{ position: 'absolute', width: 100, height: 100, borderRadius: 50, left: 72, top: -18, backgroundColor: 'rgba(255,255,255,0.08)' }} />
@@ -51,7 +51,7 @@ export function HeroCard({ item, style }: Props) {
 
 // Kartu menu kecil pada grid 2x2, padanan BentoCard.
 export function BentoCard({ item, style }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors, typography, dimens } = useTheme();
   return (
     <Pressable
       onPress={item.onClick}
@@ -59,7 +59,7 @@ export function BentoCard({ item, style }: Props) {
       accessibilityLabel={`${item.title}. ${item.subtitle}`}
       style={[
         {
-          padding: 12,
+          padding: dimens.cardPadding,
           justifyContent: 'space-between',
           borderRadius: 18,
           borderWidth: 1,

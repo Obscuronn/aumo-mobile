@@ -41,7 +41,7 @@ export function HomeTopBar({ isDbConnected, onSettingsClick }: Props) {
         alignItems: 'center',
         paddingTop: insets.top + dimens.spacingSmall,
         paddingBottom: dimens.spacingSmall,
-        paddingHorizontal: 20,
+        paddingHorizontal: dimens.screenPadding,
       }}
     >
       <View style={{ flex: 1 }}>
@@ -65,7 +65,7 @@ export function HomeTopBar({ isDbConnected, onSettingsClick }: Props) {
           <Animated.View
             style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: pill.dot, opacity: isDbConnected ? 1 : blink }}
           />
-          <Text style={[typography.labelSmall, { color: pill.text, fontFamily: AumoFontFamily.bold, marginLeft: 4 }]}>
+          <Text style={[typography.labelSmall, { color: pill.text, fontFamily: AumoFontFamily.bold, marginLeft: dimens.spacingSmall }]}>
             {pill.label}
           </Text>
         </View>

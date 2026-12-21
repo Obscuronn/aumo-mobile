@@ -8,12 +8,12 @@ import { useTheme } from '../ui/theme/ThemeProvider';
 // Kotak isian form jurnal (padanan journalFieldColors di JournalEntryScreen.kt):
 // latar Background, border SurfaceElevated, border Primary saat fokus.
 function useFieldStyle(focused: boolean, editable: boolean) {
-  const { colors, typography } = useTheme();
+  const { colors, typography, dimens } = useTheme();
   return [
     typography.bodyLarge,
     {
       minHeight: 48,
-      paddingHorizontal: 12,
+      paddingHorizontal: dimens.spacingLarge,
       borderWidth: 1,
       borderRadius: 8,
       color: editable ? colors.textPrimary : colors.textSecondary,
@@ -70,7 +70,7 @@ export function PickerField({
           minHeight: 48,
           flexDirection: 'row',
           alignItems: 'center',
-          paddingHorizontal: 12,
+          paddingHorizontal: dimens.spacingLarge,
           borderWidth: 1,
           borderRadius: 8,
           borderColor: colors.surfaceElevated,

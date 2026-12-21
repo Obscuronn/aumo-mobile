@@ -312,7 +312,7 @@ diverifikasi.
 |---|---|
 | Warna sama dengan `AumoColors` | ☐ |
 | Ukuran font sesuai `TYPOGRAPHY-SCALE.md` Hasil: audit kode RN; nilai di `typography.ts` cocok dengan tabel (32, 28, 24, 20, 18, 16, 16, 14, 13, 12, 11) dan gaya lain memakai bawaan Material 3; semua `Text` dan `TextInput` memakai gaya `typography`; satu-satunya `fontSize` di luar skala adalah glyph ikon di `TablerIcon` (ukuran ikon, bukan teks) | ☑ |
-| Padding, spacing, tinggi tombol sesuai `SPACING-SCALE.md` | ☐ |
+| Padding, spacing, tinggi tombol sesuai `SPACING-SCALE.md` Hasil: audit kode RN; nilai 4, 10, 12 dan padding akar 20 dinormalkan ke token (`spacingSmall`, `spacingLarge`, `screenPadding`, `cardPadding`) di Home, Login, kolom isian jurnal, pencarian akun, dan pemilih Correcting Entry; tinggi tombol dan isian memakai `buttonHeight` dan `inputHeightMin` (48); dikecualikan: padding dialog 24 dan tombol 24 (spesifikasi Material 3), tombol teks dialog 40, selisih 1 sampai 2 untuk penyelarasan teks, serta ukuran ikon dan sudut | ☑ |
 | Tidak ada endpoint atau skema baru | ☐ |
 | APK berhasil dibangun di Actions | ☑ (halaman landing) |
 | Seluruh butir Fase G dan Fase H berstatus ☑ | ☐ |

@@ -33,7 +33,7 @@ export function CorrectingEntryPickerScreen({ navigation }: Props) {
           <Text style={[typography.bodyMedium, bold, { flex: 1, color: colors.textPrimary }]}>{entry.transactionNumber}</Text>
           <Text style={[typography.labelSmall, { color: colors.textMuted }]}>{entry.journalType}</Text>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: dimens.spacingSmall }}>
           <Text style={[typography.bodySmall, { flex: 1, color: colors.textMuted }]}>{formatShortDate(entry.entryDate)}</Text>
           <Text style={[typography.bodySmall, { color: colors.textPrimary }]}>{CurrencyFormatter.format(total)}</Text>
         </View>
