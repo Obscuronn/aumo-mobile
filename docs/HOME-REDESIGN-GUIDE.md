@@ -43,14 +43,14 @@ Status: `☐` belum, `☑` selesai dan diverifikasi.
 | 1 | Konfirmasi keputusan dasar di atas. Pastikan lima ikon (`calendar`, `gitFork`, `filePlus`, `book`, `reportAnalytics`) ada di `TablerIcons.ts`, sehingga font tidak perlu di-subset ulang. | ☑ |
 | 2 | Tambahkan token ukuran di `ui/theme/dimens.ts`: `floatingBarHeight` 64 (mengikuti `bottomNavHeightMin`), `floatingBarMargin` 16, `floatingCenterSize` 56, `floatingCenterLift` 16, `iconLarge` 32. | ☑ |
 | 3 | Tambahkan token warna di `ui/theme/colors.ts`: `floatingBarBg`, `floatingBarBorder`, `floatingCenterBg`, `floatingCenterRing`. Tidak ada warna literal di layar. | ☑ |
-| 4 | Catat token baru di `SPACING-SCALE.md` dan hapus catatan bahwa `BottomNavHeightMin/Max` belum punya tempat pakai. | ☐ |
+| 4 | Catat token baru di `SPACING-SCALE.md` dan hapus catatan bahwa `BottomNavHeightMin/Max` belum punya tempat pakai. | ☑ |
 
 ## Fase B — Komponen Floating Bar (Butir 5–11)
 
 | No | Butir | Status |
 |---|---|---|
-| 5 | Buat `src/home/FloatingBar.tsx` dengan prop `onPeriods`, `onCoa`, `onJournalEntry`, `onGeneralJournal`, `onReports`. | ☐ |
-| 6 | Posisi `absolute`: `bottom` = `floatingBarMargin` + `insets.bottom`; `left` dan `right` = `floatingBarMargin`. Tinggi `floatingBarHeight`, sudut bulat penuh, latar `floatingBarBg`, garis tepi `floatingBarBorder`, bayangan (`elevation`). | ☐ |
+| 5 | Buat `src/home/FloatingBar.tsx` dengan prop `onPeriods`, `onCoa`, `onJournalEntry`, `onGeneralJournal`, `onReports`. | ☑ |
+| 6 | Posisi `absolute`: `bottom` = `floatingBarMargin` + `insets.bottom`; `left` dan `right` = `floatingBarMargin`. Tinggi `floatingBarHeight`, sudut bulat penuh, latar `floatingBarBg`, garis tepi `floatingBarBorder`, bayangan (`elevation`). | ☑ |
 | 7 | Lima slot sama lebar, urutan dari kiri: Periods, COA, Journal Entry, General Journal, Reports. | ☐ |
 | 8 | Tombol tengah: lingkaran `floatingCenterSize`, latar `floatingCenterBg`, cincin `floatingCenterRing`, terangkat `floatingCenterLift` di atas bar, ikon `filePlus` berukuran `iconLarge`. | ☐ |
 | 9 | Empat ikon samping berukuran `iconStandard` (24), warna `textMuted`. Semua target sentuh minimal 48 (pakai `hitSlop` bila perlu). | ☐ |

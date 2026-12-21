@@ -80,12 +80,12 @@ paling berisiko visual:
      (~56dp untuk single-line) sudah masuk rentang spesifikasi
      48–56dp tanpa perlu modifikasi.
 
-**Yang masih di luar cakupan:** `TopAppBarHeight` dan
-`BottomNavHeightMin/Max` belum punya tempat pakai — aplikasi ini
-belum memakai komponen `TopAppBar`/`NavigationBar` Material 3 sama
-sekali (setiap layar membuat header sendiri di body `Scaffold`).
-Kedua token tetap tersedia sebagai rujukan untuk implementasi ke
-depan bila komponen tersebut dibuat.
+**Yang masih di luar cakupan (Kotlin):** `TopAppBarHeight` dan
+`BottomNavHeightMin/Max` belum dipakai — aplikasi Kotlin belum memakai
+komponen `TopAppBar`/`NavigationBar` Material 3 sama sekali (setiap
+layar membuat header sendiri di body `Scaffold`). Kedua token tetap
+tersedia sebagai rujukan. Di versi React Native, `BottomNavHeightMin`
+dipakai oleh floating bar Home (lihat bagian di bawah).
 
 Semua perubahan di atas dilakukan tanpa akses Android SDK/emulator
 untuk verifikasi visual. Perubahan dibatasi pada yang **aman secara
@@ -116,3 +116,13 @@ Berlaku untuk `aumo-react-native/`. Tidak mengubah aplikasi Kotlin.
   `screenPadding`. Dikecualikan: padding dialog 24, `paddingHorizontal`
   tombol 24, tinggi tombol teks dialog 40, selisih 1 sampai 2 untuk
   penyelarasan teks, ukuran ikon, dan sudut.
+- **Floating bar Home (`HOME-REDESIGN-GUIDE.md`):** bar melayang berisi lima
+  ikon, hanya di Home. Token di `dimens.ts`: `floatingBarHeight` 64 (sama
+  dengan `bottomNavHeightMin`), `floatingBarMargin` 16 (jarak ke tepi kiri,
+  kanan, dan bawah, ditambah inset bawah layar), `floatingCenterSize` 56
+  (tombol Journal Entry di tengah), `floatingCenterLift` 16 (tinggi tombol
+  tengah di atas bar), dan `iconLarge` 32 (ikon tombol tengah). Ikon empat slot
+  samping memakai `iconStandard` (24). Warna di `colors.ts`: `floatingBarBg`,
+  `floatingBarBorder`, `floatingCenterBg`, `floatingCenterRing`. Sudut bar
+  bulat penuh (setengah tinggi) dan `elevation` 8 dikecualikan dari token,
+  seperti sudut lain.
