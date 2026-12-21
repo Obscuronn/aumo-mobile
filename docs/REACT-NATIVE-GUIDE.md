@@ -311,7 +311,7 @@ diverifikasi.
 | Item | Status |
 |---|---|
 | Warna sama dengan `AumoColors` | ☐ |
-| Ukuran font sesuai `TYPOGRAPHY-SCALE.md` | ☐ |
+| Ukuran font sesuai `TYPOGRAPHY-SCALE.md` Hasil: audit kode RN; nilai di `typography.ts` cocok dengan tabel (32, 28, 24, 20, 18, 16, 16, 14, 13, 12, 11) dan gaya lain memakai bawaan Material 3; semua `Text` dan `TextInput` memakai gaya `typography`; satu-satunya `fontSize` di luar skala adalah glyph ikon di `TablerIcon` (ukuran ikon, bukan teks) | ☑ |
 | Padding, spacing, tinggi tombol sesuai `SPACING-SCALE.md` | ☐ |
 | Tidak ada endpoint atau skema baru | ☐ |
 | APK berhasil dibangun di Actions | ☑ (halaman landing) |
