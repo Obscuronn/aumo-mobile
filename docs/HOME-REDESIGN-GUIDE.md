@@ -1,0 +1,58 @@
+# Panduan Rubah Home Page
+
+## Susunan yang dituju
+
+- `HomeActivity` tetap dipakai sebagai pintu masuk, sehingga Splash dan Login tidak berubah.
+- Isi Home lama dibuang dan diganti konten Dashboard.
+- `DashboardActivity` dihapus.
+- Floating bar hanya dipasang di `HomeScreen`. Layar lain adalah Activity terpisah, sehingga bar tidak ikut tampil.
+
+Urutan floating bar: **Periods · COA · JOURNAL ENTRY (besar, menonjol) · General Journal · Reports**
+
+Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
+
+## A. Persiapan konten Dashboard
+
+- [ ] 1. Pindahkan `BalanceLine` dari `dashboard/DashboardScreen.kt` ke `dashboard/BalanceLine.kt`.
+- [ ] 2. Pindahkan `CashBankSection` ke `dashboard/CashBankSection.kt`.
+- [ ] 3. Pindahkan blok ringkasan neraca ke `dashboard/BalanceSheetCard.kt`.
+- [ ] 4. Pindahkan blok laba rugi ke `dashboard/NetIncomeCard.kt`.
+- [ ] 5. Ubah `DashboardScreen` menjadi `DashboardContent(summary, modifier)` tanpa `Scaffold`, dalam `dashboard/DashboardContent.kt`, lalu hapus `DashboardScreen.kt`.
+
+## B. Komponen Home
+
+- [ ] 6. Pindahkan `PremiumTopBar` ke `home/HomeTopBar.kt`. Status koneksi dan tombol Settings tetap ada.
+- [ ] 7. Buat `home/HomeNavItem.kt` berisi `label`, `icon`, dan `onClick`.
+- [ ] 8. Buat `home/HomeFloatingBar.kt`: bentuk kapsul, warna `AumoColors.SurfaceElevated`, border tipis, berjarak dari tepi layar.
+- [ ] 9. Isi slot 1 Periods (`TablerIcons.Calendar`) dan slot 2 COA (`TablerIcons.GitFork`).
+- [ ] 10. Buat `home/JournalEntryButton.kt` untuk slot 3: lingkaran 64 dp, warna `AumoColors.Primary`, ikon `TablerIcons.FilePlus` 28 dp.
+- [ ] 11. Naikkan tombol Journal Entry sekitar separuh tinggi tombol di atas bar. Pastikan tidak terpotong dan seluruh area yang terlihat bisa ditekan.
+- [ ] 12. Isi slot 4 General Journal (`TablerIcons.Book`) dan slot 5 Reports (`TablerIcons.ReportAnalytics`).
+- [ ] 13. Beri setiap ikon `contentDescription` lewat `semantics`, serta area sentuh minimal 48 dp.
+- [ ] 14. Tambahkan `navigationBarsPadding()` agar bar tidak tertutup tombol sistem.
+
+## C. Rakit Home baru
+
+- [ ] 15. Tulis ulang `home/HomeScreen.kt`: `Scaffold` dengan `topBar = HomeTopBar`, `bottomBar = HomeFloatingBar`, dan isi `DashboardContent`.
+- [ ] 16. Terapkan `innerPadding` dan `verticalScroll` agar baris Bank terbawah tidak tertutup bar.
+- [ ] 17. Di `HomeActivity`, tambahkan `private val viewModel: DashboardViewModel by viewModels()`.
+- [ ] 18. Panggil `viewModel.load()` di `onResume()`, agar angka diperbarui setelah transaksi atau ganti periode.
+- [ ] 19. Hubungkan lima ikon ke `PeriodsActivity`, `CoaActivity`, `JournalEntryActivity`, `GeneralJournalReportActivity`, dan `ReportsMenuActivity`.
+
+## D. Bersihkan sisa lama
+
+- [ ] 20. Hapus `HeroDashboardCard`, `BentoCard`, `SectionLabel`, `HomeMenuItem`, `HomeIcons`, salam, dan `getDynamicGreeting`.
+- [ ] 21. Hapus `dashboard/DashboardActivity.kt`.
+- [ ] 22. Hapus deklarasi `.dashboard.DashboardActivity` di `app/src/main/AndroidManifest.xml`.
+- [ ] 23. Perbarui komentar di `ReportsMenuActivity.kt` dan baris folder `dashboard/` di `README.md`.
+
+## E. Uji
+
+- [ ] 24. Jalankan `./gradlew ktlintFormat lintDebug assembleDebug`. Jaga setiap file baru maksimal 100 baris.
+- [ ] 25. Uji di HP: urutan ikon, kelima tujuan, tombol kembali, scroll sampai bawah, Settings, dan bar tidak muncul di layar lain.
+
+## F. Temuan
+
+- [ ] 26. Saat data masih dimuat atau gagal dimuat, Dashboard menampilkan "Belum ada periode dipilih". Pisahkan status memuat, gagal, dan belum pilih periode.
+- [ ] 27. Dashboard hanya dimuat di `onResume`. Jika server masih bangun saat Home dibuka, data tetap kosong setelah status menjadi Connected. Muat ulang saat `isDbConnected` berubah menjadi `true`.
+- [ ] 28. `README.md` menyebut backend ada di folder `/backend` pada repo yang sama, padahal folder itu tidak ada.
