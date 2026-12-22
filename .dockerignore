@@ -1,0 +1,7 @@
+.git
+.gradle
+app/build
+shared/build
+webApp/build
+*.iml
+local.properties
