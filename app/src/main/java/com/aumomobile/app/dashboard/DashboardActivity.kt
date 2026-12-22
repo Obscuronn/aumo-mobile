@@ -4,6 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoTheme
 
 class DashboardActivity : ComponentActivity() {
@@ -14,7 +18,12 @@ class DashboardActivity : ComponentActivity() {
 
         setContent {
             AumoTheme {
-                DashboardScreen(summary = viewModel.summary)
+                Scaffold(containerColor = AumoColors.Background) { innerPadding ->
+                    DashboardContent(
+                        summary = viewModel.summary,
+                        modifier = Modifier.padding(innerPadding),
+                    )
+                }
             }
         }
     }
