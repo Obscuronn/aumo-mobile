@@ -5,6 +5,7 @@ import com.aumomobile.app.crashlog.AppLogger
 import com.aumomobile.app.crashlog.CrashLogHandler
 import com.aumomobile.app.network.SessionExpiredHandler
 import com.aumomobile.app.network.SessionStore
+import com.aumomobile.app.update.UpdatePrompt
 
 // CrashLogHandler sebelumnya ada di codebase tapi TIDAK PERNAH benar-benar
 // didaftarkan sebagai default uncaught exception handler — dead code sejak
@@ -16,5 +17,6 @@ class AumoApplication : Application() {
         Thread.setDefaultUncaughtExceptionHandler(CrashLogHandler())
         SessionStore.init(this)
         SessionExpiredHandler.init(this)
+        UpdatePrompt.init(this)
     }
 }

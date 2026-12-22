@@ -33,8 +33,8 @@ class SplashActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         setContent { SplashScreen() }
 
-        // Cek update di background, silent, setiap app dibuka.
-        AppUpdateService.checkForUpdateSilently(applicationContext)
+        // Cek update di background setiap app dibuka; konfirmasi ditangani UpdatePrompt.
+        AppUpdateService.checkForUpdate(applicationContext)
 
         Handler(Looper.getMainLooper()).postDelayed({ proceedAfterSplash() }, SPLASH_DURATION_MS)
     }
