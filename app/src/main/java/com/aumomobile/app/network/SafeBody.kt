@@ -4,9 +4,31 @@ import io.ktor.client.call.body
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+@PublishedApi
+internal val GATEWAY_STATUSES = setOf(429, 502, 503, 504)
+
+/** Server sementara menolak atau belum siap. Pesannya aman ditampilkan ke user. */
+class ServerBusyException(
+    val status: Int,
+    retryAfterSeconds: Long?,
+) : IllegalStateException(serverBusyMessage(status, retryAfterSeconds))
+
+private fun serverBusyMessage(
+    status: Int,
+    retryAfterSeconds: Long?,
+): String {
+    val wait = retryAfterSeconds?.takeIf { it > 0 }?.let { "$it detik" } ?: "beberapa saat"
+    return if (status == 429) {
+        "Terlalu banyak permintaan. Coba lagi dalam $wait. (429)"
+    } else {
+        "Server belum siap. Coba lagi dalam $wait. ($status)"
+    }
+}
 
 /**
  * Memastikan HttpResponse bertipe JSON sebelum deserialization.
@@ -19,6 +41,11 @@ import kotlinx.coroutines.withContext
  */
 suspend inline fun <reified T> HttpResponse.safeBody(): T {
     val type = this.contentType()?.withoutParameters()
+    // 429/502/503/504 tanpa JSON berasal dari gateway, proxy, atau pembatas request,
+    // bukan dari logika aplikasi. 429 JSON (akun terkunci) tetap diparse seperti biasa.
+    if (type != ContentType.Application.Json && this.status.value in GATEWAY_STATUSES) {
+        throw ServerBusyException(this.status.value, this.headers[HttpHeaders.RetryAfter]?.toLongOrNull())
+    }
     if (type != null && type != ContentType.Application.Json) {
         val text = withContext(Dispatchers.IO) { this@safeBody.bodyAsText() }
         val shortText = if (text.length > 150) text.take(150) + "..." else text

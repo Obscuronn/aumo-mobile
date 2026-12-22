@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aumomobile.app.network.ServerBusyException
 import com.aumomobile.app.network.SessionManager
 import com.aumomobile.app.network.SessionStore
 import com.aumomobile.app.network.safeBody
@@ -53,6 +54,9 @@ class LoginViewModel : ViewModel() {
                 } else {
                     state = LoginState.Error(body.message.ifBlank { "Login gagal (${response.status.value})" })
                 }
+            } catch (e: ServerBusyException) {
+                // Kondisi sementara di server; status HTTP sudah dicatat ApiClient.
+                state = LoginState.Error(e.message.orEmpty())
             } catch (t: Throwable) {
                 com.aumomobile.app.crashlog.AppLogger.error("LoginViewModel", "Error tertangkap", t)
                 state = LoginState.Error(t.message ?: "Koneksi gagal")
