@@ -1,9 +1,7 @@
 package com.aumomobile.app.dashboard
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.aumomobile.app.core.CurrencyFormatter
 import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
@@ -55,34 +52,7 @@ fun DashboardScreen(summary: DashboardSummary?) {
                 )
             }
 
-            // Ringkasan Neraca
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(top = AumoDimens.SpacingLarge)
-                        .background(AumoColors.Surface)
-                        .padding(AumoDimens.SpacingLarge),
-            ) {
-                BalanceLine(
-                    label = "Total Aset",
-                    value = summary.totalAssets,
-                    valueSize = MaterialTheme.typography.titleMedium.fontSize,
-                    bold = true,
-                )
-                BalanceLine(
-                    label = "Total Liabilitas",
-                    value = summary.totalLiabilities,
-                    valueSize = MaterialTheme.typography.bodyLarge.fontSize,
-                    topPadding = 12.dp,
-                )
-                BalanceLine(
-                    label = "Total Ekuitas",
-                    value = summary.totalEquity,
-                    valueSize = MaterialTheme.typography.bodyLarge.fontSize,
-                    topPadding = 12.dp,
-                )
-            }
+            BalanceSheetCard(summary)
 
             // Ringkasan Laba Rugi
             Column(
@@ -114,68 +84,4 @@ fun DashboardScreen(summary: DashboardSummary?) {
             CashBankSection(title = "Bank", entries = summary.bankAccounts, total = summary.totalBankBalance, totalLabel = "Total Bank")
         }
     }
-}
-
-@Composable
-private fun BalanceLine(
-    label: String,
-    value: Double,
-    valueSize: androidx.compose.ui.unit.TextUnit,
-    bold: Boolean = false,
-    topPadding: androidx.compose.ui.unit.Dp = 0.dp,
-) {
-    Column(modifier = Modifier.padding(top = topPadding)) {
-        Text(label, color = AumoColors.TextMuted, fontSize = MaterialTheme.typography.labelSmall.fontSize)
-        Text(
-            text = CurrencyFormatter.format(value),
-            color = AumoColors.TextPrimary,
-            fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-            fontSize = valueSize,
-        )
-    }
-}
-
-@Composable
-private fun CashBankSection(
-    title: String,
-    entries: List<CashAccountEntry>,
-    total: Double,
-    totalLabel: String,
-) {
-    Text(
-        text = title,
-        color = AumoColors.TextPrimary,
-        fontWeight = FontWeight.Bold,
-        fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-        modifier = Modifier.padding(top = 20.dp),
-    )
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
-    ) {
-        entries.forEach { entry ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = AumoDimens.SpacingSmall),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    entry.accountName,
-                    color = AumoColors.TextPrimary,
-                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    CurrencyFormatter.format(entry.balance),
-                    color = AumoColors.TextPrimary,
-                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
-                )
-            }
-        }
-    }
-    Text(
-        text = "$totalLabel: ${CurrencyFormatter.format(total)}",
-        color = AumoColors.TextMuted,
-        fontSize = MaterialTheme.typography.labelSmall.fontSize,
-        modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
-    )
 }

@@ -13,9 +13,9 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 
 ## A. Persiapan konten Dashboard
 
-- [ ] 1. Pindahkan `BalanceLine` dari `dashboard/DashboardScreen.kt` ke `dashboard/BalanceLine.kt`.
-- [ ] 2. Pindahkan `CashBankSection` ke `dashboard/CashBankSection.kt`.
-- [ ] 3. Pindahkan blok ringkasan neraca ke `dashboard/BalanceSheetCard.kt`.
+- [x] 1. Pindahkan `BalanceLine` dari `dashboard/DashboardScreen.kt` ke `dashboard/BalanceLine.kt`.
+- [x] 2. Pindahkan `CashBankSection` ke `dashboard/CashBankSection.kt`.
+- [x] 3. Pindahkan blok ringkasan neraca ke `dashboard/BalanceSheetCard.kt`.
 - [ ] 4. Pindahkan blok laba rugi ke `dashboard/NetIncomeCard.kt`.
 - [ ] 5. Ubah `DashboardScreen` menjadi `DashboardContent(summary, modifier)` tanpa `Scaffold`, dalam `dashboard/DashboardContent.kt`, lalu hapus `DashboardScreen.kt`.
 
