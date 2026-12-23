@@ -11,7 +11,7 @@ COPY webApp/build.gradle.kts ./webApp/build.gradle.kts
 RUN chmod +x gradlew
 
 COPY shared/src ./shared/src
-COPY webApp/src ./webApp/src
+COPY webApp/composeApp/src ./webApp/composeApp/src
 
 # Tanpa --offline; pakai BuildKit cache agar build berikutnya tetap cepat
 RUN --mount=type=cache,target=/root/.gradle \
