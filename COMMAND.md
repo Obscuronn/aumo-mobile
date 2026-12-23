@@ -12,7 +12,7 @@
 
 # 4. Tes compile :webApp (sesuaikan task JS/Wasm-nya)
 
-./gradlew :webApp:compileProductionExecutableKotlinJs
+./gradlew -p webApp wasmJsBrowserDevelopmentRun
 
 # atau kalau dev:
 
