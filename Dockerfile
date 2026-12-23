@@ -15,7 +15,7 @@ COPY webApp/composeApp/src ./webApp/composeApp/src
 
 # Tanpa --offline; pakai BuildKit cache agar build berikutnya tetap cepat
 RUN --mount=type=cache,target=/root/.gradle \
-    ./gradlew :webApp:jsBrowserProductionWebpack --no-daemon
+    ./gradlew :composeApp:jsBrowserProductionWebpack --no-daemon
 
 # --- Stage 2: Serve static bundle dengan Nginx ---
 FROM nginx:1.27-alpine AS runtime
