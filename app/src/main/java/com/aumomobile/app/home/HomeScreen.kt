@@ -1,9 +1,7 @@
 package com.aumomobile.app.home
 
-import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,7 +9,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -46,7 +43,7 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = AumoColors.Background,
-        topBar = { PremiumTopBar(isDbConnected, onSettingsClick) },
+        topBar = { HomeTopBar(isDbConnected, onSettingsClick) },
     ) { innerPadding ->
         Column(
             modifier =
@@ -115,69 +112,6 @@ fun HomeScreen(
                     BentoCard(item = coa, modifier = Modifier.weight(1f).fillMaxHeight())
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun PremiumTopBar(
-    isDbConnected: Boolean,
-    onSettingsClick: () -> Unit,
-) {
-    val infinite = rememberInfiniteTransition(label = "blink")
-    val blinkAlpha by infinite.animateFloat(
-        initialValue = 0.3f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
-        label = "blink",
-    )
-
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = AumoDimens.SpacingSmall),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                "Aumo Finance",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
-                color = AumoColors.TextPrimary,
-            )
-            Spacer(Modifier.height(2.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(100.dp))
-                        .background(if (isDbConnected) Color(0xFFDCFCE7) else Color(0xFFFFF8E1))
-                        .border(1.dp, if (isDbConnected) Color(0xFF86EFAC).copy(0.5f) else Color(0xFFFFE082), RoundedCornerShape(100.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-            ) {
-                Box(
-                    Modifier.size(6.dp).alpha(if (isDbConnected) 1f else blinkAlpha)
-                        .clip(CircleShape)
-                        .background(if (isDbConnected) Color(0xFF16A34A) else Color(0xFFFFC107)),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = if (isDbConnected) "Connected" else "Waking up server...",
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = if (isDbConnected) Color(0xFF15803D) else Color(0xFF8D6E00),
-                )
-            }
-        }
-
-        Box(
-            Modifier.size(38.dp).clip(CircleShape)
-                .background(AumoColors.SurfaceElevated)
-                .border(1.dp, AumoColors.TextPrimary.copy(0.06f), CircleShape)
-                .clickable(onClick = onSettingsClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            TablerIcon(TablerIcons.Settings, tint = AumoColors.TextPrimary, size = AumoDimens.IconSmall)
         }
     }
 }
