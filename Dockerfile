@@ -3,6 +3,7 @@ WORKDIR /workspace
 
 COPY gradlew settings.gradle.kts build.gradle.kts gradle.properties* ./
 COPY gradle ./gradle
+RUN ls -la && ls -la composeApp 2>/dev/null || echo "NO COMPOSEAPP"
 COPY composeApp/build.gradle.kts ./composeApp/build.gradle.kts
 
 RUN chmod +x gradlew
