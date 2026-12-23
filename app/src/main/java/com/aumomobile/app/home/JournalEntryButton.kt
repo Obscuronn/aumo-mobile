@@ -10,10 +10,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.aumomobile.app.ui.icons.TablerIcon
 import com.aumomobile.app.ui.icons.TablerIcons
 import com.aumomobile.app.ui.theme.AumoColors
+
+internal val JournalEntryButtonSize = 64.dp
 
 /** Tombol utama Journal Entry di tengah floating bar. */
 @Composable
@@ -24,12 +30,18 @@ internal fun JournalEntryButton(
     Box(
         modifier =
             modifier
-                .size(64.dp)
+                .size(JournalEntryButtonSize)
                 .clip(CircleShape)
                 .background(AumoColors.Primary)
-                .clickable(onClick = onClick),
+                .clickable(role = Role.Button, onClick = onClick)
+                .semantics { contentDescription = "Journal Entry" },
         contentAlignment = Alignment.Center,
     ) {
-        TablerIcon(TablerIcons.FilePlus, tint = Color.White, size = 28.dp)
+        TablerIcon(
+            TablerIcons.FilePlus,
+            modifier = Modifier.clearAndSetSemantics {},
+            tint = Color.White,
+            size = 28.dp,
+        )
     }
 }

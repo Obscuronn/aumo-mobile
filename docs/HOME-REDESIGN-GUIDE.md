@@ -26,22 +26,22 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 - [x] 8. Buat `home/HomeFloatingBar.kt`: bentuk kapsul, warna `AumoColors.SurfaceElevated`, border tipis, berjarak dari tepi layar.
 - [x] 9. Isi slot 1 Periods (`TablerIcons.Calendar`) dan slot 2 COA (`TablerIcons.GitFork`).
 - [x] 10. Buat `home/JournalEntryButton.kt` untuk slot 3: lingkaran 64 dp, warna `AumoColors.Primary`, ikon `TablerIcons.FilePlus` 28 dp.
-- [ ] 11. Naikkan tombol Journal Entry sekitar separuh tinggi tombol di atas bar. Pastikan tidak terpotong dan seluruh area yang terlihat bisa ditekan.
-- [ ] 12. Isi slot 4 General Journal (`TablerIcons.Book`) dan slot 5 Reports (`TablerIcons.ReportAnalytics`).
-- [ ] 13. Beri setiap ikon `contentDescription` lewat `semantics`, serta area sentuh minimal 48 dp.
-- [ ] 14. Tambahkan `navigationBarsPadding()` agar bar tidak tertutup tombol sistem.
+- [x] 11. Naikkan tombol Journal Entry sekitar separuh tinggi tombol di atas bar. Pastikan tidak terpotong dan seluruh area yang terlihat bisa ditekan.
+- [x] 12. Isi slot 4 General Journal (`TablerIcons.Book`) dan slot 5 Reports (`TablerIcons.ReportAnalytics`).
+- [x] 13. Beri setiap ikon `contentDescription` lewat `semantics`, serta area sentuh minimal 48 dp.
+- [x] 14. Tambahkan `navigationBarsPadding()` agar bar tidak tertutup tombol sistem.
 
 ## C. Rakit Home baru
 
-- [ ] 15. Tulis ulang `home/HomeScreen.kt`: `Scaffold` dengan `topBar = HomeTopBar`, `bottomBar = HomeFloatingBar`, dan isi `DashboardContent`.
-- [ ] 16. Terapkan `innerPadding` dan `verticalScroll` agar baris Bank terbawah tidak tertutup bar.
-- [ ] 17. Di `HomeActivity`, tambahkan `private val viewModel: DashboardViewModel by viewModels()`.
-- [ ] 18. Panggil `viewModel.load()` di `onResume()`, agar angka diperbarui setelah transaksi atau ganti periode.
-- [ ] 19. Hubungkan lima ikon ke `PeriodsActivity`, `CoaActivity`, `JournalEntryActivity`, `GeneralJournalReportActivity`, dan `ReportsMenuActivity`.
+- [x] 15. Tulis ulang `home/HomeScreen.kt`: `Scaffold` dengan `topBar = HomeTopBar`, `bottomBar = HomeFloatingBar`, dan isi `DashboardContent`.
+- [x] 16. Terapkan `innerPadding` dan `verticalScroll` agar baris Bank terbawah tidak tertutup bar.
+- [x] 17. Di `HomeActivity`, tambahkan `private val viewModel: DashboardViewModel by viewModels()`.
+- [x] 18. Panggil `viewModel.load()` di `onResume()`, agar angka diperbarui setelah transaksi atau ganti periode.
+- [x] 19. Hubungkan lima ikon ke `PeriodsActivity`, `CoaActivity`, `JournalEntryActivity`, `GeneralJournalReportActivity`, dan `ReportsMenuActivity`.
 
 ## D. Bersihkan sisa lama
 
-- [ ] 20. Hapus `HeroDashboardCard`, `BentoCard`, `SectionLabel`, `HomeMenuItem`, `HomeIcons`, salam, dan `getDynamicGreeting`.
+- [x] 20. Hapus `HeroDashboardCard`, `BentoCard`, `SectionLabel`, `HomeMenuItem`, `HomeIcons`, salam, dan `getDynamicGreeting`.
 - [ ] 21. Hapus `dashboard/DashboardActivity.kt`.
 - [ ] 22. Hapus deklarasi `.dashboard.DashboardActivity` di `app/src/main/AndroidManifest.xml`.
 - [ ] 23. Perbarui komentar di `ReportsMenuActivity.kt` dan baris folder `dashboard/` di `README.md`.

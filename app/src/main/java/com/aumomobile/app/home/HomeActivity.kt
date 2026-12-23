@@ -6,12 +6,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.aumomobile.app.coa.CoaActivity
-import com.aumomobile.app.dashboard.DashboardActivity
+import com.aumomobile.app.dashboard.DashboardViewModel
 import com.aumomobile.app.data.DbConnectionManager
 import com.aumomobile.app.journalentry.JournalEntryActivity
 import com.aumomobile.app.network.ApiClient
@@ -26,6 +27,8 @@ import kotlinx.coroutines.launch
 import android.graphics.Color as AndroidColor
 
 class HomeActivity : ComponentActivity() {
+    private val viewModel: DashboardViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Splash modern + edge to edge agar HomeScreen bisa tampil full bleed.
         installSplashScreen()
@@ -48,53 +51,23 @@ class HomeActivity : ComponentActivity() {
 
             AumoTheme {
                 HomeScreen(
-                    dashboard =
-                        HomeMenuItem(
-                            title = "Dashboard",
-                            subtitle = "Ringkasan posisi keuangan periode berjalan",
-                            icon = HomeIcons.Dashboard,
-                            onClick = { open<DashboardActivity>() },
-                        ),
-                    journalEntry =
-                        HomeMenuItem(
-                            title = "Journal Entry",
-                            subtitle = "Catat transaksi baru",
-                            icon = HomeIcons.JournalEntry,
-                            onClick = { open<JournalEntryActivity>() },
-                        ),
-                    generalJournal =
-                        HomeMenuItem(
-                            title = "General Journal",
-                            subtitle = "Riwayat jurnal umum",
-                            icon = HomeIcons.GeneralJournal,
-                            onClick = { open<GeneralJournalReportActivity>() },
-                        ),
-                    periods =
-                        HomeMenuItem(
-                            title = "Periode",
-                            subtitle = "Kelola periode akuntansi",
-                            icon = HomeIcons.Periods,
-                            onClick = { open<PeriodsActivity>() },
-                        ),
-                    coa =
-                        HomeMenuItem(
-                            title = "Chart of Accounts",
-                            subtitle = "Daftar & kategori akun",
-                            icon = HomeIcons.Coa,
-                            onClick = { open<CoaActivity>() },
-                        ),
-                    reports =
-                        HomeMenuItem(
-                            title = "Reports",
-                            subtitle = "Buku besar, neraca saldo, laporan keuangan",
-                            icon = HomeIcons.Reports,
-                            onClick = { open<ReportsMenuActivity>() },
-                        ),
+                    summary = viewModel.summary,
                     isDbConnected = isDbConnected,
                     onSettingsClick = { open<SettingsActivity>() },
+                    onPeriodsClick = { open<PeriodsActivity>() },
+                    onCoaClick = { open<CoaActivity>() },
+                    onJournalEntryClick = { open<JournalEntryActivity>() },
+                    onGeneralJournalClick = { open<GeneralJournalReportActivity>() },
+                    onReportsClick = { open<ReportsMenuActivity>() },
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Angka bisa berubah setelah transaksi baru atau ganti periode.
+        viewModel.load()
     }
 
     private fun initDatabaseConnection() {
