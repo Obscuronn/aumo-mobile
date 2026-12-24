@@ -49,12 +49,12 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 ## E. Uji
 
 - [x] 24. Jalankan `./gradlew ktlintFormat lintDebug assembleDebug`. Jaga setiap file baru maksimal 100 baris.
-- [ ] 25. Uji di HP: urutan ikon, kelima tujuan, tombol kembali, scroll sampai bawah, Settings, dan bar tidak muncul di layar lain.
+- [x] 25. Uji di HP: urutan ikon, kelima tujuan, tombol kembali, scroll sampai bawah, Settings, dan bar tidak muncul di layar lain.
 
 ## F. Temuan
 
-- [ ] 26. Saat data masih dimuat atau gagal dimuat, Dashboard menampilkan "Belum ada periode dipilih". Pisahkan status memuat, gagal, dan belum pilih periode.
-- [ ] 27. Dashboard hanya dimuat di `onResume`. Jika server masih bangun saat Home dibuka, data tetap kosong setelah status menjadi Connected. Muat ulang saat `isDbConnected` berubah menjadi `true`.
+- [x] 26. Saat data masih dimuat atau gagal dimuat, Dashboard menampilkan "Belum ada periode dipilih". Pisahkan status memuat, gagal, dan belum pilih periode.
+- [x] 27. Dashboard hanya dimuat di `onResume`. Jika server masih bangun saat Home dibuka, data tetap kosong setelah status menjadi Connected. Muat ulang saat `isDbConnected` berubah menjadi `true`.
 - [ ] 28. `README.md` menyebut backend ada di folder `/backend` pada repo yang sama, padahal folder itu tidak ada.
 - [ ] 29. Tombol Settings di `HomeTopBar.kt` berukuran 38 dp (di bawah 48 dp) dan tidak punya `contentDescription`.
 - [ ] 30. Android CI memberi peringatan bahwa `checkout@v4`, `setup-java@v4`, `setup-gradle@v4`, dan `git-auto-commit-action@v5` memakai Node.js 20 yang sudah usang.

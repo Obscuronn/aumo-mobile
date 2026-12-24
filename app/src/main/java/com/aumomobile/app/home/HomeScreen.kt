@@ -12,6 +12,7 @@ import com.aumomobile.app.ui.theme.AumoColors
 @Composable
 fun HomeScreen(
     summary: DashboardSummary?,
+    loadFailed: Boolean,
     isDbConnected: Boolean,
     onSettingsClick: () -> Unit,
     onPeriodsClick: () -> Unit,
@@ -34,6 +35,10 @@ fun HomeScreen(
         },
     ) { innerPadding ->
         // Scroll sudah ditangani di dalam DashboardContent.
-        DashboardContent(summary = summary, modifier = Modifier.padding(innerPadding))
+        DashboardContent(
+            summary = summary,
+            loadFailed = loadFailed,
+            modifier = Modifier.padding(innerPadding),
+        )
     }
 }

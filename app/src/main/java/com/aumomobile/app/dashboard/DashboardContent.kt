@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
@@ -16,6 +17,7 @@ import com.aumomobile.app.ui.theme.AumoDimens
 @Composable
 fun DashboardContent(
     summary: DashboardSummary?,
+    loadFailed: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -25,12 +27,18 @@ fun DashboardContent(
                 .verticalScroll(rememberScrollState())
                 .padding(AumoDimens.ScreenPadding),
     ) {
-        if (summary == null || !summary.hasPeriodSelected) {
-            Text(
-                text = "Belum ada periode dipilih",
-                color = AumoColors.TextMuted,
-                fontSize = MaterialTheme.typography.labelMedium.fontSize,
+        if (loadFailed) {
+            StatusText(
+                if (summary == null) "Gagal memuat data" else "Gagal memperbarui. Data di bawah adalah data terakhir.",
+                AumoColors.Bad,
             )
+        }
+        if (summary == null) {
+            if (!loadFailed) StatusText("Memuat data...", AumoColors.TextMuted)
+            return@Column
+        }
+        if (!summary.hasPeriodSelected) {
+            StatusText("Belum ada periode dipilih", AumoColors.TextMuted)
             return@Column
         }
 
@@ -55,4 +63,12 @@ fun DashboardContent(
         CashBankSection(title = "Kas", entries = summary.cashAccounts, total = summary.totalCashOnHand, totalLabel = "Total Kas")
         CashBankSection(title = "Bank", entries = summary.bankAccounts, total = summary.totalBankBalance, totalLabel = "Total Bank")
     }
+}
+
+@Composable
+private fun StatusText(
+    text: String,
+    color: Color,
+) {
+    Text(text = text, color = color, fontSize = MaterialTheme.typography.labelMedium.fontSize)
 }

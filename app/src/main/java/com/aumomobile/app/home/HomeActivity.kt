@@ -7,6 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -15,14 +16,11 @@ import com.aumomobile.app.coa.CoaActivity
 import com.aumomobile.app.dashboard.DashboardViewModel
 import com.aumomobile.app.data.DbConnectionManager
 import com.aumomobile.app.journalentry.JournalEntryActivity
-import com.aumomobile.app.network.ApiClient
 import com.aumomobile.app.periods.PeriodsActivity
 import com.aumomobile.app.reports.journals.GeneralJournalReportActivity
 import com.aumomobile.app.reports.menu.ReportsMenuActivity
 import com.aumomobile.app.settings.SettingsActivity
 import com.aumomobile.app.ui.theme.AumoTheme
-import io.ktor.client.request.get
-import io.ktor.http.isSuccess
 import kotlinx.coroutines.launch
 import android.graphics.Color as AndroidColor
 
@@ -49,9 +47,15 @@ class HomeActivity : ComponentActivity() {
             // biar gak leak pas background
             val isDbConnected by DbConnectionManager.isDbConnected.collectAsStateWithLifecycle()
 
+            // Muat ulang begitu server tersambung (mis. setelah cold start).
+            LaunchedEffect(isDbConnected) {
+                if (isDbConnected) viewModel.load(force = true)
+            }
+
             AumoTheme {
                 HomeScreen(
                     summary = viewModel.summary,
+                    loadFailed = viewModel.loadFailed,
                     isDbConnected = isDbConnected,
                     onSettingsClick = { open<SettingsActivity>() },
                     onPeriodsClick = { open<PeriodsActivity>() },
@@ -78,17 +82,6 @@ class HomeActivity : ComponentActivity() {
 
         // Heartbeat di scope DbConnectionManager sendiri, biar tetep jalan walau pindah Activity
         DbConnectionManager.startHeartbeat { pingBackend() }
-    }
-
-    // Ping ke /api/v1/health (anonim, ringan, ikut mengecek database) — bukan ke
-    // /periods yang butuh login dan mengunduh seluruh daftar periode. Status
-    // non-2xx WAJIB dianggap gagal: ApiClient memakai expectSuccess = false,
-    // jadi 502/503/halaman HTML gateway Render saat cold start tidak melempar
-    // exception sendiri. Tanpa pemeriksaan ini indikator hijau padahal server
-    // belum siap. Exception dibiarkan naik ke DbConnectionManager untuk di-retry.
-    private suspend fun pingBackend() {
-        val response = ApiClient.client.get("/api/v1/health")
-        check(response.status.isSuccess()) { "Health check gagal (HTTP ${response.status.value})" }
     }
 
     // Inline reified = paling muthakir, type-safe, gak perlu Class<*>
