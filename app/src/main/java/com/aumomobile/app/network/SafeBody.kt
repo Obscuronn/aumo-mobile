@@ -15,7 +15,7 @@ internal val GATEWAY_STATUSES = setOf(429, 502, 503, 504)
 /** Server sementara menolak atau belum siap. Pesannya aman ditampilkan ke user. */
 class ServerBusyException(
     val status: Int,
-    retryAfterSeconds: Long?,
+    val retryAfterSeconds: Long?,
 ) : IllegalStateException(serverBusyMessage(status, retryAfterSeconds))
 
 private fun serverBusyMessage(

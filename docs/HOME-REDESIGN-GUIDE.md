@@ -64,3 +64,4 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 - [ ] 34. `ConnectionBadge.kt` menulis warna langsung (`Color(0x...)`), tidak lewat `AumoColors`.
 - [ ] 35. `README.md` menyebut folder `journal/`, padahal nama foldernya `journalentry/`.
 - [ ] 36. CI memberi catatan bahwa Gradle 8.7 sudah usang.
+- [x] 37. Ping `/api/v1/health` diulang tiap 3 detik tanpa henti, termasuk saat server membalas 429. Diganti jeda bertingkat (3-60 detik), minimal 30 detik untuk 429.
