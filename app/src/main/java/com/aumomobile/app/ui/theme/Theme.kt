@@ -56,6 +56,16 @@ object AumoColors {
     val TextSecondary = Color(0xFFD8D8D8)
     val TextMuted = Color(0xFF9C8FA6)
     val Border = Color(0xFF4A2E59)
+
+    // Lencana status koneksi (latar terang).
+    val ConnectedContainer = Color(0xFFDCFCE7)
+    val ConnectedOutline = Color(0xFF86EFAC)
+    val ConnectedDot = Color(0xFF16A34A)
+    val ConnectedText = Color(0xFF15803D)
+    val WakingContainer = Color(0xFFFFF8E1)
+    val WakingOutline = Color(0xFFFFE082)
+    val WakingDot = Color(0xFFFFC107)
+    val WakingText = Color(0xFF8D6E00)
 }
 
 private val AumoDarkScheme =

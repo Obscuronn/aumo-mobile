@@ -23,9 +23,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.aumomobile.app.ui.theme.AumoColors
 
 /** Status koneksi server; titiknya berkedip selama server belum siap. */
 @Composable
@@ -43,8 +43,8 @@ internal fun ConnectionBadge(isDbConnected: Boolean) {
         modifier =
             Modifier
                 .clip(RoundedCornerShape(100.dp))
-                .background(if (isDbConnected) Color(0xFFDCFCE7) else Color(0xFFFFF8E1))
-                .border(1.dp, if (isDbConnected) Color(0xFF86EFAC).copy(0.5f) else Color(0xFFFFE082), RoundedCornerShape(100.dp))
+                .background(if (isDbConnected) AumoColors.ConnectedContainer else AumoColors.WakingContainer)
+                .border(1.dp, if (isDbConnected) AumoColors.ConnectedOutline.copy(0.5f) else AumoColors.WakingOutline, RoundedCornerShape(100.dp))
                 .padding(horizontal = 8.dp, vertical = 2.dp),
     ) {
         Box(
@@ -52,13 +52,13 @@ internal fun ConnectionBadge(isDbConnected: Boolean) {
                 .size(6.dp)
                 .alpha(if (isDbConnected) 1f else blinkAlpha)
                 .clip(CircleShape)
-                .background(if (isDbConnected) Color(0xFF16A34A) else Color(0xFFFFC107)),
+                .background(if (isDbConnected) AumoColors.ConnectedDot else AumoColors.WakingDot),
         )
         Spacer(Modifier.width(4.dp))
         Text(
             text = if (isDbConnected) "Connected" else "Waking up server...",
             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-            color = if (isDbConnected) Color(0xFF15803D) else Color(0xFF8D6E00),
+            color = if (isDbConnected) AumoColors.ConnectedText else AumoColors.WakingText,
         )
     }
 }

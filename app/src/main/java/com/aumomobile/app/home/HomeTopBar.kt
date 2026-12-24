@@ -19,6 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.aumomobile.app.ui.icons.TablerIcon
@@ -36,7 +40,7 @@ internal fun HomeTopBar(
             Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = AumoDimens.SpacingSmall),
+                .padding(horizontal = AumoDimens.ScreenPadding, vertical = AumoDimens.SpacingSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -51,14 +55,20 @@ internal fun HomeTopBar(
 
         Box(
             Modifier
-                .size(38.dp)
+                .size(AumoDimens.ButtonHeight)
                 .clip(CircleShape)
                 .background(AumoColors.SurfaceElevated)
                 .border(1.dp, AumoColors.TextPrimary.copy(0.06f), CircleShape)
-                .clickable(onClick = onSettingsClick),
+                .clickable(role = Role.Button, onClick = onSettingsClick)
+                .semantics { contentDescription = "Settings" },
             contentAlignment = Alignment.Center,
         ) {
-            TablerIcon(TablerIcons.Settings, tint = AumoColors.TextPrimary, size = AumoDimens.IconSmall)
+            TablerIcon(
+                TablerIcons.Settings,
+                modifier = Modifier.clearAndSetSemantics {},
+                tint = AumoColors.TextPrimary,
+                size = AumoDimens.IconSmall,
+            )
         }
     }
 }

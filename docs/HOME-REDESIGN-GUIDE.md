@@ -55,13 +55,14 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 
 - [x] 26. Saat data masih dimuat atau gagal dimuat, Dashboard menampilkan "Belum ada periode dipilih". Pisahkan status memuat, gagal, dan belum pilih periode.
 - [x] 27. Dashboard hanya dimuat di `onResume`. Jika server masih bangun saat Home dibuka, data tetap kosong setelah status menjadi Connected. Muat ulang saat `isDbConnected` berubah menjadi `true`.
-- [ ] 28. `README.md` menyebut backend ada di folder `/backend` pada repo yang sama, padahal folder itu tidak ada.
-- [ ] 29. Tombol Settings di `HomeTopBar.kt` berukuran 38 dp (di bawah 48 dp) dan tidak punya `contentDescription`.
-- [ ] 30. Android CI memberi peringatan bahwa `checkout@v4`, `setup-java@v4`, `setup-gradle@v4`, dan `git-auto-commit-action@v5` memakai Node.js 20 yang sudah usang.
-- [ ] 31. `android-ci.yml` hanya menjalankan `ktlintFormat` dan `lintDebug`, tidak `assembleDebug`. Butir 24 diverifikasi lewat workflow sementara yang cabangnya sudah dihapus.
-- [ ] 32. Android CI memakai JDK 17, sedangkan Android Build memakai JDK 21.
-- [ ] 33. `HomeTopBar.kt` memakai jarak samping 20 dp, sedangkan isi dan floating bar 16 dp (`AumoDimens.ScreenPadding`), sehingga tidak sejajar.
-- [ ] 34. `ConnectionBadge.kt` menulis warna langsung (`Color(0x...)`), tidak lewat `AumoColors`.
-- [ ] 35. `README.md` menyebut folder `journal/`, padahal nama foldernya `journalentry/`.
-- [ ] 36. CI memberi catatan bahwa Gradle 8.7 sudah usang.
+- [x] 28. `README.md` menyebut backend ada di folder `/backend` pada repo yang sama, padahal folder itu tidak ada.
+- [x] 29. Tombol Settings di `HomeTopBar.kt` berukuran 38 dp (di bawah 48 dp) dan tidak punya `contentDescription`.
+- [x] 30. Android CI memberi peringatan bahwa `checkout@v4`, `setup-java@v4`, `setup-gradle@v4`, dan `git-auto-commit-action@v5` memakai Node.js 20 yang sudah usang.
+- [x] 31. `android-ci.yml` hanya menjalankan `ktlintFormat` dan `lintDebug`, tidak `assembleDebug`. Butir 24 diverifikasi lewat workflow sementara yang cabangnya sudah dihapus.
+- [x] 32. Android CI memakai JDK 17, sedangkan Android Build memakai JDK 21.
+- [x] 33. `HomeTopBar.kt` memakai jarak samping 20 dp, sedangkan isi dan floating bar 16 dp (`AumoDimens.ScreenPadding`), sehingga tidak sejajar.
+- [x] 34. `ConnectionBadge.kt` menulis warna langsung (`Color(0x...)`), tidak lewat `AumoColors`.
+- [x] 35. `README.md` menyebut folder `journal/`, padahal nama foldernya `journalentry/`.
+- [x] 36. CI memberi catatan bahwa Gradle 8.7 sudah usang.
 - [x] 37. Ping `/api/v1/health` diulang tiap 3 detik tanpa henti, termasuk saat server membalas 429. Diganti jeda bertingkat (3-60 detik), minimal 30 detik untuk 429.
+- [ ] 38. `README.md` menyebut secret `GIT_PUSH_TOKEN`, `ANDROID_KEY_PASSWORD`, dan commit file penghitung versi, padahal `android-build.yml` tidak memakainya.

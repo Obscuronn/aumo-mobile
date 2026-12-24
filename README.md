@@ -2,9 +2,10 @@
 
 Aplikasi Android native (bukan React Native/Flutter/MAUI) untuk Aumo Finance.
 Folder ini murni **konsumen REST API** — semua logika bisnis, skema database,
-dan endpoint ada di [`/backend`](../backend) pada repo yang sama. Jangan buat
+dan endpoint ada di repositori terpisah,
+[`aumo-finance`](https://github.com/Obscuronn/aumo-finance). Jangan buat
 skema/endpoint baru di sini; kalau app butuh perubahan API, perubahannya masuk
-ke `/backend`.
+ke backend di repositori tersebut.
 
 Autentikasi pakai **JWT Bearer** (bukan cookie session seperti web): login
 mengembalikan token, dikirim di setiap request berikutnya lewat header
@@ -14,7 +15,7 @@ mengembalikan token, dikirim di setiap request berikutnya lewat header
 
 | Bagian     | Pilihan                                                                                                                                                                                                                                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bahasa     | Kotlin, JDK 17                                                                                                                                                                                                                                                                                                                    |
+| Bahasa     | Kotlin, JDK 21                                                                                                                                                                                                                                                                                                                    |
 | Build      | Gradle Kotlin DSL (`build.gradle.kts`), AGP 8.5.0, Gradle Wrapper (`./gradlew`, tidak butuh Android Studio)                                                                                                                                                                                                                       |
 | SDK        | `minSdk` 28 / Android 9 — **dikunci**, jangan dinaikkan tanpa instruksi eksplisit. `compileSdk`/`targetSdk` 34                                                                                                                                                                                                                    |
 | UI         | 100% Jetpack Compose (Material3) — tanpa layout XML, View, RecyclerView, atau Material Components. Activity hanya host tipis (`setContent`); pesan singkat lewat Snackbar, dialog lewat komponen Compose. Tema XML hanya mengatur latar window; `FragmentActivity` (Login, Splash) dipakai karena `BiometricPrompt` mewajibkannya |
@@ -59,7 +60,7 @@ Package: `app/src/main/java/com/aumomobile/app/`
 | `dashboard/`             | Konten ringkasan keuangan yang ditampilkan di Home                                                                                                                                                                                                                                                                                                           |
 | `data/`                  | `DbConnectionManager` — pemantau status koneksi ke backend (heartbeat, karena Render free-tier bisa sleep). Heartbeat sengaja seumur proses aplikasi, bukan seumur satu Activity                                                                                                                                                                  |
 | `home/`                  | Menu utama aplikasi (`HomeActivity`/`HomeScreen`, Compose)                                                                                                                                                                                                                                                                                        |
-| `journal/`               | Input jurnal (journal entry): screen, viewmodel, API                                                                                                                                                                                                                                                                                              |
+| `journalentry/`          | Input jurnal (journal entry): screen, viewmodel, API                                                                                                                                                                                                                                                                                              |
 | `logout/`                | Proses logout                                                                                                                                                                                                                                                                                                                                     |
 | `network/`               | `ApiClient` (konfigurasi Ktor + base URL + header Authorization), `SessionManager` (sesi in-memory), `SessionStore` (persist sesi terenkripsi)                                                                                                                                                                                                    |
 | `periods/`               | Manajemen periode akuntansi (buka/tutup periode)                                                                                                                                                                                                                                                                                                  |
