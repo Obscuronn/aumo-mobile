@@ -1,3 +1,4 @@
+```text
 .
 ├── build.gradle.kts
 ├── settings.gradle.kts
@@ -208,3 +209,4 @@
             └── resources/
                 ├── index.html               # HTML shell pemuat file .wasm
                 └── favicon.ico
+```
