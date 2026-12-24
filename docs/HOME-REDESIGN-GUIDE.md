@@ -48,7 +48,7 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 
 ## E. Uji
 
-- [ ] 24. Jalankan `./gradlew ktlintFormat lintDebug assembleDebug`. Jaga setiap file baru maksimal 100 baris.
+- [x] 24. Jalankan `./gradlew ktlintFormat lintDebug assembleDebug`. Jaga setiap file baru maksimal 100 baris.
 - [ ] 25. Uji di HP: urutan ikon, kelima tujuan, tombol kembali, scroll sampai bawah, Settings, dan bar tidak muncul di layar lain.
 
 ## F. Temuan
@@ -58,3 +58,9 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 - [ ] 28. `README.md` menyebut backend ada di folder `/backend` pada repo yang sama, padahal folder itu tidak ada.
 - [ ] 29. Tombol Settings di `HomeTopBar.kt` berukuran 38 dp (di bawah 48 dp) dan tidak punya `contentDescription`.
 - [ ] 30. Android CI memberi peringatan bahwa `checkout@v4`, `setup-java@v4`, `setup-gradle@v4`, dan `git-auto-commit-action@v5` memakai Node.js 20 yang sudah usang.
+- [ ] 31. `android-ci.yml` hanya menjalankan `ktlintFormat` dan `lintDebug`, tidak `assembleDebug`. Butir 24 diverifikasi lewat workflow sementara yang cabangnya sudah dihapus.
+- [ ] 32. Android CI memakai JDK 17, sedangkan Android Build memakai JDK 21.
+- [ ] 33. `HomeTopBar.kt` memakai jarak samping 20 dp, sedangkan isi dan floating bar 16 dp (`AumoDimens.ScreenPadding`), sehingga tidak sejajar.
+- [ ] 34. `ConnectionBadge.kt` menulis warna langsung (`Color(0x...)`), tidak lewat `AumoColors`.
+- [ ] 35. `README.md` menyebut folder `journal/`, padahal nama foldernya `journalentry/`.
+- [ ] 36. CI memberi catatan bahwa Gradle 8.7 sudah usang.
