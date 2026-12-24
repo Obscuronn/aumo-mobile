@@ -66,3 +66,4 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 - [x] 36. CI memberi catatan bahwa Gradle 8.7 sudah usang.
 - [x] 37. Ping `/api/v1/health` diulang tiap 3 detik tanpa henti, termasuk saat server membalas 429. Diganti jeda bertingkat (3-60 detik), minimal 30 detik untuk 429.
 - [ ] 38. `README.md` menyebut secret `GIT_PUSH_TOKEN`, `ANDROID_KEY_PASSWORD`, dan commit file penghitung versi, padahal `android-build.yml` tidak memakainya.
+- [ ] 39. Gradle 8.14.3 masih diberi catatan usang oleh CI. Naik ke Gradle 9 perlu sekaligus menaikkan AGP dan Kotlin.
