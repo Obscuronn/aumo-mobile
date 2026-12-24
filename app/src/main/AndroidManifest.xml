@@ -30,9 +30,6 @@
             android:name=".home.HomeActivity"
             android:exported="false" />
         <activity
-            android:name=".dashboard.DashboardActivity"
-            android:exported="false" />
-        <activity
             android:name=".periods.PeriodsActivity"
             android:exported="false" />
         <activity

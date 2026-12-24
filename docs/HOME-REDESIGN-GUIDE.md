@@ -42,9 +42,9 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`.
 ## D. Bersihkan sisa lama
 
 - [x] 20. Hapus `HeroDashboardCard`, `BentoCard`, `SectionLabel`, `HomeMenuItem`, `HomeIcons`, salam, dan `getDynamicGreeting`.
-- [ ] 21. Hapus `dashboard/DashboardActivity.kt`.
-- [ ] 22. Hapus deklarasi `.dashboard.DashboardActivity` di `app/src/main/AndroidManifest.xml`.
-- [ ] 23. Perbarui komentar di `ReportsMenuActivity.kt` dan baris folder `dashboard/` di `README.md`.
+- [x] 21. Hapus `dashboard/DashboardActivity.kt`.
+- [x] 22. Hapus deklarasi `.dashboard.DashboardActivity` di `app/src/main/AndroidManifest.xml`.
+- [x] 23. Perbarui komentar di `ReportsMenuActivity.kt` dan baris folder `dashboard/` di `README.md`.
 
 ## E. Uji
 
