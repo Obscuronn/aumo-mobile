@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("org.jlleitschuh.gradle.ktlint")
 }
 
@@ -51,20 +52,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     // AGP 8+ mewajibkan opt-in eksplisit untuk generate kelas BuildConfig.
     // compose = true mengaktifkan Jetpack Compose (seluruh UI aplikasi).
     buildFeatures {
         buildConfig = true
         compose = true
     }
+}
 
-    // Disesuaikan dengan versi Kotlin 1.9.24
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.14"
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

@@ -16,7 +16,7 @@ mengembalikan token, dikirim di setiap request berikutnya lewat header
 | Bagian     | Pilihan                                                                                                                                                                                                                                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Bahasa     | Kotlin, JDK 21                                                                                                                                                                                                                                                                                                                    |
-| Build      | Gradle Kotlin DSL (`build.gradle.kts`), AGP 8.5.0, Gradle Wrapper (`./gradlew`, tidak butuh Android Studio)                                                                                                                                                                                                                       |
+| Build      | Gradle Kotlin DSL (`build.gradle.kts`), AGP 8.13.2, Gradle 9.5.1, Kotlin 2.2.20, Gradle Wrapper (`./gradlew`, tidak butuh Android Studio)                                                                                                                                                                                                                       |
 | SDK        | `minSdk` 28 / Android 9 — **dikunci**, jangan dinaikkan tanpa instruksi eksplisit. `compileSdk`/`targetSdk` 34                                                                                                                                                                                                                    |
 | UI         | 100% Jetpack Compose (Material3) — tanpa layout XML, View, RecyclerView, atau Material Components. Activity hanya host tipis (`setContent`); pesan singkat lewat Snackbar, dialog lewat komponen Compose. Tema XML hanya mengatur latar window; `FragmentActivity` (Login, Splash) dipakai karena `BiometricPrompt` mewajibkannya |
 | Networking | Ktor Client (engine OkHttp) + Gson, base URL `https://aumo.onrender.com`                                                                                                                                                                                                                                                  |
@@ -39,12 +39,11 @@ aplikasi baru (lihat komentar di `app/build.gradle.kts`).
 
 Build+sign+publish APK otomatis lewat GitHub Actions (`android-build.yml`)
 trigger **manual** (`workflow_dispatch` dari tab Actions), bukan tiap push.
-Pipeline-nya: bump versi CalVer → build release APK (unsigned) → decode
-keystore dari secret repo → zipalign & sign → upload artifact → publish
-sebagai GitHub Release. Butuh secret `ANDROID_KEYSTORE_BASE64`,
-`ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `ANDROID_KEYSTORE_PASSWORD`,
-dan `GIT_PUSH_TOKEN` (untuk commit balik file counter versi) sudah di-set
-di repo.
+Pipeline-nya: tentukan versi CalVer dari tag rilis GitHub terakhir → build
+release APK (unsigned) → decode keystore dari secret repo → zipalign & sign →
+upload artifact → publish sebagai GitHub Release. Tidak ada commit balik ke
+repo. Secret yang dipakai: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, dan
+`ANDROID_KEYSTORE_PASSWORD` (dipakai juga sebagai password key).
 
 ## Struktur folder
 
