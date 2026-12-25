@@ -26,7 +26,8 @@ class PostClosingTrialBalanceViewModel : ViewModel() {
                 try {
                     api.getTrialBalances("post-closing").safeBody<TrialBalancesReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("PostClosingTrialBalanceViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("PostClosingTrialBalanceViewModel", "Error tertangkap", t)
                     null
                 }
         }

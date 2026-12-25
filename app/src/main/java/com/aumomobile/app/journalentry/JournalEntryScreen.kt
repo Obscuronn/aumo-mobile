@@ -382,7 +382,8 @@ private fun JournalLineCard(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AumoDimens.SpacingSmall)) {
                 var expanded by remember { mutableStateOf(false) }
                 val selectedLabel =
-                    accounts.firstOrNull { it.id == line.accountId }
+                    accounts
+                        .firstOrNull { it.id == line.accountId }
                         ?.let { "${it.referenceNumber} - ${it.accountName}" } ?: ""
 
                 ExposedDropdownMenuBox(
@@ -491,7 +492,13 @@ private fun ThousandsAmountField(
         Spacer(modifier = Modifier.height(2.dp))
         val formatted = CurrencyFormatter.formatDigitsGrouped(rawDigits)
         OutlinedTextField(
-            value = TextFieldValue(text = formatted, selection = androidx.compose.ui.text.TextRange(formatted.length)),
+            value =
+                TextFieldValue(
+                    text = formatted,
+                    selection =
+                        androidx.compose.ui.text
+                            .TextRange(formatted.length),
+                ),
             onValueChange = { new ->
                 val digits = new.text.filter { it.isDigit() }
                 onValueChange(digits)

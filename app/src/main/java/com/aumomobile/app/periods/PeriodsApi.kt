@@ -82,9 +82,14 @@ data class CreatePeriodRequest(
     }
 }
 
-data class SimpleApiResponse(val success: Boolean, val message: String)
+data class SimpleApiResponse(
+    val success: Boolean,
+    val message: String,
+)
 
-class PeriodsApi(private val client: HttpClient = ApiClient.client) {
+class PeriodsApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     suspend fun list(): HttpResponse = client.get("/api/v1/periods")
 
     suspend fun openInfo(): HttpResponse = client.get("/api/v1/periods/open-info")

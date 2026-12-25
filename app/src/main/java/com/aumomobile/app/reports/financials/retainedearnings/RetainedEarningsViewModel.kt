@@ -23,7 +23,8 @@ class RetainedEarningsViewModel : ViewModel() {
                 try {
                     api.getRetainedEarnings().safeBody<RetainedEarningsReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("RetainedEarningsViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("RetainedEarningsViewModel", "Error tertangkap", t)
                     null
                 }
         }

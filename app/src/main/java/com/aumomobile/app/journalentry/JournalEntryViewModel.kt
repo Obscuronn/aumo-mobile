@@ -135,9 +135,16 @@ class JournalEntryViewModel : ViewModel() {
     private fun loadActiveAccounts() {
         viewModelScope.launch {
             try {
-                accounts = coaApi.list().safeBody<AccountsResponse>().accounts.orEmpty().filter { it.isActive }
+                accounts =
+                    coaApi
+                        .list()
+                        .safeBody<AccountsResponse>()
+                        .accounts
+                        .orEmpty()
+                        .filter { it.isActive }
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 // kegagalan diabaikan (tidak ada pesan ke pengguna)
             }
         }
@@ -150,7 +157,8 @@ class JournalEntryViewModel : ViewModel() {
                 val body = api.nextTransactionNumber(_journalType, entryDateIso).safeBody<NextTransactionNumberResponse>()
                 transactionNumber = body.transactionNumber
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 // kegagalan diabaikan (tidak ada pesan ke pengguna)
             }
         }
@@ -159,9 +167,14 @@ class JournalEntryViewModel : ViewModel() {
     private fun loadById(id: Int) {
         viewModelScope.launch {
             try {
-                api.getById(id).safeBody<JournalEntryDetailResponse>().entry?.let { bindExistingEntry(it) }
+                api
+                    .getById(id)
+                    .safeBody<JournalEntryDetailResponse>()
+                    .entry
+                    ?.let { bindExistingEntry(it) }
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 // kegagalan diabaikan (tidak ada pesan ke pengguna)
             }
         }
@@ -196,7 +209,8 @@ class JournalEntryViewModel : ViewModel() {
                 }
                 bindCorrectionSource(source)
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 errorMessage = t.message ?: "Koneksi gagal"
             }
         }
@@ -279,7 +293,8 @@ class JournalEntryViewModel : ViewModel() {
                     errorMessage = body.message.ifBlank { "Gagal menyimpan entri (${response.status.value})" }
                 }
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 errorMessage = t.message ?: "Koneksi gagal"
             }
         }
@@ -299,7 +314,8 @@ class JournalEntryViewModel : ViewModel() {
                     errorMessage = body.message.ifBlank { "Gagal menyimpan correcting entry (${response.status.value})" }
                 }
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 errorMessage = t.message ?: "Koneksi gagal"
             }
         }
@@ -319,7 +335,8 @@ class JournalEntryViewModel : ViewModel() {
                     errorMessage = body.message.ifBlank { "Gagal memperbarui entri (${response.status.value})" }
                 }
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalEntryViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalEntryViewModel", "Error tertangkap", t)
                 errorMessage = t.message ?: "Koneksi gagal"
             }
         }

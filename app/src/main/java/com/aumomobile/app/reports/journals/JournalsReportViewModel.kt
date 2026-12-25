@@ -56,7 +56,8 @@ class JournalReportViewModel : ViewModel() {
             } catch (c: CancellationException) {
                 throw c
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("JournalReportViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("JournalReportViewModel", "Error tertangkap", t)
                 entries = emptyList()
                 snackbarMessage = t.message ?: "Connection failed."
             }

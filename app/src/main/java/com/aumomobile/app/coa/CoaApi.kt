@@ -54,9 +54,14 @@ data class UpdateAccountRequest(
     val isActive: Boolean,
 )
 
-data class SimpleApiResponse(val success: Boolean, val message: String)
+data class SimpleApiResponse(
+    val success: Boolean,
+    val message: String,
+)
 
-class CoaApi(private val client: HttpClient = ApiClient.client) {
+class CoaApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     suspend fun list(
         search: String? = null,
         category: String? = null,

@@ -17,9 +17,13 @@ sealed class LoginState {
 
     object Loading : LoginState()
 
-    data class Success(val fullName: String) : LoginState()
+    data class Success(
+        val fullName: String,
+    ) : LoginState()
 
-    data class Error(val message: String) : LoginState()
+    data class Error(
+        val message: String,
+    ) : LoginState()
 }
 
 // State Compose (mutableStateOf), bukan LiveData.
@@ -58,7 +62,8 @@ class LoginViewModel : ViewModel() {
                 // Kondisi sementara di server; status HTTP sudah dicatat ApiClient.
                 state = LoginState.Error(e.message.orEmpty())
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("LoginViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("LoginViewModel", "Error tertangkap", t)
                 state = LoginState.Error(t.message ?: "Koneksi gagal")
             }
         }

@@ -6,7 +6,11 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.statement.HttpResponse
 
-data class AccountAmount(val referenceNumber: Int, val accountName: String, val amount: Double)
+data class AccountAmount(
+    val referenceNumber: Int,
+    val accountName: String,
+    val amount: Double,
+)
 
 data class IncomeStatementReport(
     val success: Boolean,
@@ -38,7 +42,12 @@ data class RetainedEarningsReport(
 // accountId di sini SELALU 0 (backend belum mengirim id akun sungguhan untuk
 // baris Neraca, hanya referenceNumber+accountName+amount) — jangan dipakai
 // sebagai kunci navigasi/edit.
-data class FinancialPositionLine(val accountId: Int, val referenceNumber: Int, val accountName: String, val amount: Double)
+data class FinancialPositionLine(
+    val accountId: Int,
+    val referenceNumber: Int,
+    val accountName: String,
+    val amount: Double,
+)
 
 data class FinancialPositionReport(
     val success: Boolean,
@@ -54,7 +63,10 @@ data class FinancialPositionReport(
     val isBalanced: Boolean,
 )
 
-data class CashFlowLine(val description: String, val amount: Double)
+data class CashFlowLine(
+    val description: String,
+    val amount: Double,
+)
 
 data class CashFlowReport(
     val success: Boolean,
@@ -71,11 +83,25 @@ data class CashFlowReport(
     val endingCash: Double,
 )
 
-data class ClosingJournalLine(val referenceNumber: Int, val accountName: String, val debit: Double, val credit: Double)
+data class ClosingJournalLine(
+    val referenceNumber: Int,
+    val accountName: String,
+    val debit: Double,
+    val credit: Double,
+)
 
-data class ClosingJournalGroup(val description: String, val lines: List<ClosingJournalLine>, val totalDebit: Double, val totalCredit: Double)
+data class ClosingJournalGroup(
+    val description: String,
+    val lines: List<ClosingJournalLine>,
+    val totalDebit: Double,
+    val totalCredit: Double,
+)
 
-data class ClosingJournalData(val netIncome: Double, val retainedEarningsAccountName: String, val groups: List<ClosingJournalGroup>)
+data class ClosingJournalData(
+    val netIncome: Double,
+    val retainedEarningsAccountName: String,
+    val groups: List<ClosingJournalGroup>,
+)
 
 data class ClosingJournalReport(
     val success: Boolean,
@@ -86,7 +112,9 @@ data class ClosingJournalReport(
     val closingJournal: ClosingJournalData?,
 )
 
-class FinancialsApi(private val client: HttpClient = ApiClient.client) {
+class FinancialsApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     suspend fun getIncomeStatement(): HttpResponse = client.get("/api/v1/reports/income-statement")
 
     suspend fun getRetainedEarnings(): HttpResponse = client.get("/api/v1/reports/retained-earnings")

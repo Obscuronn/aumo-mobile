@@ -67,7 +67,8 @@ object AppUpdateService {
         executor.execute {
             try {
                 val request =
-                    Request.Builder()
+                    Request
+                        .Builder()
                         .url("https://api.github.com/repos/$GITHUB_USER/$GITHUB_REPO/releases/latest")
                         .header("User-Agent", "AumoFinance-AutoUpdater")
                         .build()

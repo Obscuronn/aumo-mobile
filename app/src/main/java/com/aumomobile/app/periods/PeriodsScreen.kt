@@ -82,12 +82,14 @@ fun PeriodsScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Primary),
                 shape = RoundedCornerShape(8.dp),
                 modifier =
-                    Modifier.padding(
-                        AumoDimens.SpacingLarge,
-                        AumoDimens.SpacingLarge,
-                        AumoDimens.SpacingLarge,
-                        AumoDimens.SpacingSmall,
-                    ).fillMaxWidth().heightIn(min = AumoDimens.ButtonHeight),
+                    Modifier
+                        .padding(
+                            AumoDimens.SpacingLarge,
+                            AumoDimens.SpacingLarge,
+                            AumoDimens.SpacingLarge,
+                            AumoDimens.SpacingSmall,
+                        ).fillMaxWidth()
+                        .heightIn(min = AumoDimens.ButtonHeight),
             ) {
                 TablerIcon(TablerIcons.CirclePlus, tint = Color.White, size = 16.dp)
                 Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
@@ -327,8 +329,7 @@ fun OpenPeriodDialog(
                         cashBalance,
                     ) {
                         cashBalance =
-                            it.filter {
-                                    c ->
+                            it.filter { c ->
                                 c.isDigit() || c == '.'
                             }
                     }
@@ -341,8 +342,7 @@ fun OpenPeriodDialog(
                         bankBalance,
                     ) {
                         bankBalance =
-                            it.filter {
-                                    c ->
+                            it.filter { c ->
                                 c.isDigit() || c == '.'
                             }
                     }
@@ -395,9 +395,12 @@ fun OpenPeriodDialog(
                             retainedEarningsAccountId = retainedId,
                         )
                     } else {
-                        if (cashCode.isBlank() || cashName.isBlank() ||
-                            bankCode.isBlank() || bankName.isBlank() ||
-                            retainedCode.isBlank() || retainedName.isBlank()
+                        if (cashCode.isBlank() ||
+                            cashName.isBlank() ||
+                            bankCode.isBlank() ||
+                            bankName.isBlank() ||
+                            retainedCode.isBlank() ||
+                            retainedName.isBlank()
                         ) {
                             errorText = "Complete all account fields (code and name)."
                             return@TextButton

@@ -23,7 +23,8 @@ class FinancialPositionViewModel : ViewModel() {
                 try {
                     api.getFinancialPosition(isPostClosing).safeBody<FinancialPositionReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("FinancialPositionViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("FinancialPositionViewModel", "Error tertangkap", t)
                     null
                 }
         }

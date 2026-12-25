@@ -33,7 +33,9 @@ data class TrialBalancesReport(
     val rows: List<TrialBalancesRow>,
 )
 
-class TrialBalancesApi(private val client: HttpClient = ApiClient.client) {
+class TrialBalancesApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     // type: "unadjusted" (hanya General), "adjusted" (General+Adjusting),
     // atau "post-closing" (Retained Earnings sudah termasuk efek Closing,
     // walau baris Closing itu sendiri tidak pernah tersimpan sebagai entri).

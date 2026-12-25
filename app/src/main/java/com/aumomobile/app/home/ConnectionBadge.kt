@@ -48,8 +48,7 @@ internal fun ConnectionBadge(isDbConnected: Boolean) {
                     1.dp,
                     if (isDbConnected) AumoColors.ConnectedOutline.copy(0.5f) else AumoColors.WakingOutline,
                     RoundedCornerShape(100.dp),
-                )
-                .padding(horizontal = 8.dp, vertical = 2.dp),
+                ).padding(horizontal = 8.dp, vertical = 2.dp),
     ) {
         Box(
             Modifier

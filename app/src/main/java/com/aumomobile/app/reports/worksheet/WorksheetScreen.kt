@@ -21,8 +21,17 @@ import com.aumomobile.app.ui.theme.AumoDimens
 
 private val columnHeaders =
     listOf(
-        "Akun", "TB Debit", "TB Kredit", "Adj Debit", "Adj Kredit",
-        "Adj.TB Debit", "Adj.TB Kredit", "L/R Debit", "L/R Kredit", "Neraca Debit", "Neraca Kredit",
+        "Akun",
+        "TB Debit",
+        "TB Kredit",
+        "Adj Debit",
+        "Adj Kredit",
+        "Adj.TB Debit",
+        "Adj.TB Kredit",
+        "L/R Debit",
+        "L/R Kredit",
+        "Neraca Debit",
+        "Neraca Kredit",
     )
 
 private fun fmt(value: Double): String = if (value == 0.0) "" else CurrencyFormatter.format(value)
@@ -56,11 +65,16 @@ fun WorksheetScreen(report: WorksheetReport?) {
                     WorksheetRowView(
                         listOf(
                             row.accountName,
-                            fmt(row.tbDebit), fmt(row.tbCredit),
-                            fmt(row.adjDebit), fmt(row.adjCredit),
-                            fmt(row.adjTbDebit), fmt(row.adjTbCredit),
-                            fmt(row.isDebit), fmt(row.isCredit),
-                            fmt(row.bsDebit), fmt(row.bsCredit),
+                            fmt(row.tbDebit),
+                            fmt(row.tbCredit),
+                            fmt(row.adjDebit),
+                            fmt(row.adjCredit),
+                            fmt(row.adjTbDebit),
+                            fmt(row.adjTbCredit),
+                            fmt(row.isDebit),
+                            fmt(row.isCredit),
+                            fmt(row.bsDebit),
+                            fmt(row.bsCredit),
                         ),
                         isHeader = false,
                     )
@@ -69,9 +83,17 @@ fun WorksheetScreen(report: WorksheetReport?) {
                 report?.totals?.let { totals ->
                     WorksheetRowView(
                         listOf(
-                            "Total", fmt(totals.tbDebit), fmt(totals.tbCredit), fmt(totals.adjDebit), fmt(totals.adjCredit),
-                            fmt(totals.adjTbDebit), fmt(totals.adjTbCredit), fmt(totals.isDebit), fmt(totals.isCredit),
-                            fmt(totals.bsDebit), fmt(totals.bsCredit),
+                            "Total",
+                            fmt(totals.tbDebit),
+                            fmt(totals.tbCredit),
+                            fmt(totals.adjDebit),
+                            fmt(totals.adjCredit),
+                            fmt(totals.adjTbDebit),
+                            fmt(totals.adjTbCredit),
+                            fmt(totals.isDebit),
+                            fmt(totals.isCredit),
+                            fmt(totals.bsDebit),
+                            fmt(totals.bsCredit),
                         ),
                         isHeader = true,
                     )
@@ -84,9 +106,16 @@ fun WorksheetScreen(report: WorksheetReport?) {
                     WorksheetRowView(
                         listOf(
                             if (isPositive) "Laba Bersih" else "Rugi Bersih",
-                            "", "", "", "", "", "",
-                            if (isPositive) fmt(netIncome) else "", if (!isPositive) fmt(-netIncome) else "",
-                            if (!isPositive) fmt(-netIncome) else "", if (isPositive) fmt(netIncome) else "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            if (isPositive) fmt(netIncome) else "",
+                            if (!isPositive) fmt(-netIncome) else "",
+                            if (!isPositive) fmt(-netIncome) else "",
+                            if (isPositive) fmt(netIncome) else "",
                         ),
                         isHeader = false,
                     )
@@ -94,8 +123,12 @@ fun WorksheetScreen(report: WorksheetReport?) {
                     WorksheetRowView(
                         listOf(
                             "Total Akhir",
-                            "", "", "", "",
-                            fmt(totals.adjTbDebit), fmt(totals.adjTbCredit),
+                            "",
+                            "",
+                            "",
+                            "",
+                            fmt(totals.adjTbDebit),
+                            fmt(totals.adjTbCredit),
                             fmt(totals.isDebit + (if (isPositive) netIncome else 0.0)),
                             fmt(totals.isCredit + (if (!isPositive) -netIncome else 0.0)),
                             fmt(totals.bsDebit + (if (!isPositive) -netIncome else 0.0)),

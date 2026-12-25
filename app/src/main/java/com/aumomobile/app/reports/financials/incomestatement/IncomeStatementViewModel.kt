@@ -23,7 +23,8 @@ class IncomeStatementViewModel : ViewModel() {
                 try {
                     api.getIncomeStatement().safeBody<IncomeStatementReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("IncomeStatementViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("IncomeStatementViewModel", "Error tertangkap", t)
                     null
                 }
         }

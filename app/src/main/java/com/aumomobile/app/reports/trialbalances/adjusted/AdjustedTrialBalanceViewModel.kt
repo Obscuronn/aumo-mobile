@@ -24,7 +24,8 @@ class AdjustedTrialBalanceViewModel : ViewModel() {
                 try {
                     api.getTrialBalances("adjusted").safeBody<TrialBalancesReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("AdjustedTrialBalanceViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("AdjustedTrialBalanceViewModel", "Error tertangkap", t)
                     null
                 }
         }

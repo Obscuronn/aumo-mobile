@@ -38,7 +38,8 @@ object SessionStore {
 
     fun init(context: Context) {
         val masterKey =
-            MasterKey.Builder(context.applicationContext)
+            MasterKey
+                .Builder(context.applicationContext)
                 .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
                 .build()
         prefs =
@@ -65,7 +66,8 @@ object SessionStore {
             clear()
             return
         }
-        prefs.edit()
+        prefs
+            .edit()
             .putString(KEY_TOKEN, token)
             .putString(KEY_USER_ID, userId)
             .putString(KEY_FULL_NAME, fullName)

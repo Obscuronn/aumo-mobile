@@ -23,7 +23,8 @@ class CashFlowViewModel : ViewModel() {
                 try {
                     api.getCashFlow().safeBody<CashFlowReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("CashFlowViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("CashFlowViewModel", "Error tertangkap", t)
                     null
                 }
         }

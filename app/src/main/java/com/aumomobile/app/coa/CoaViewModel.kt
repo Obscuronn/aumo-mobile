@@ -32,11 +32,16 @@ class CoaViewModel : ViewModel() {
         flight.launch(viewModelScope, replace = true) {
             accounts =
                 try {
-                    api.list(search, category).safeBody<AccountsResponse>().accounts.orEmpty()
+                    api
+                        .list(search, category)
+                        .safeBody<AccountsResponse>()
+                        .accounts
+                        .orEmpty()
                 } catch (c: CancellationException) {
                     throw c
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("CoaViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("CoaViewModel", "Error tertangkap", t)
                     emptyList()
                 }
         }
@@ -73,7 +78,8 @@ class CoaViewModel : ViewModel() {
                 errorMessage = body.message.ifBlank { "Gagal memproses permintaan (${response.status.value})" }
             }
         } catch (t: Throwable) {
-            com.aumomobile.app.crashlog.AppLogger.error("CoaViewModel", "Error tertangkap", t)
+            com.aumomobile.app.crashlog.AppLogger
+                .error("CoaViewModel", "Error tertangkap", t)
             errorMessage = t.message ?: "Koneksi gagal"
         }
     }

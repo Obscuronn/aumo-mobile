@@ -124,11 +124,14 @@ class PeriodsViewModel : ViewModel() {
             val ok = response.status.isSuccess() && json?.get("success")?.asBoolean != false
             val message =
                 json?.get("message")?.takeIf { !it.isJsonNull }?.asString
-                    ?: json?.getAsJsonObject("errors")
+                    ?: json
+                        ?.getAsJsonObject("errors")
                         ?.entrySet()
                         ?.firstOrNull()
-                        ?.value?.asJsonArray
-                        ?.firstOrNull()?.asString
+                        ?.value
+                        ?.asJsonArray
+                        ?.firstOrNull()
+                        ?.asString
                     ?: json?.get("title")?.takeIf { !it.isJsonNull }?.asString
             ok to (
                 message?.takeIf { it.isNotBlank() }

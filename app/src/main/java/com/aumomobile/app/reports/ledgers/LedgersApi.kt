@@ -40,12 +40,18 @@ data class LedgerResponse(
 
 // Hasil pemuatan untuk ViewModel.
 sealed interface LedgerResult {
-    data class Success(val report: LedgerResponse) : LedgerResult
+    data class Success(
+        val report: LedgerResponse,
+    ) : LedgerResult
 
-    data class Failure(val message: String) : LedgerResult
+    data class Failure(
+        val message: String,
+    ) : LedgerResult
 }
 
-class LedgersApi(private val client: HttpClient = ApiClient.client) {
+class LedgersApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     // Route backend memakai bentuk JAMAK: /reports/general-ledgers/...
     // Hanya GET. Backend yang mengisi data staging sendiri bila belum ada.
     suspend fun getLedger(isTemporary: Boolean): HttpResponse =
@@ -69,7 +75,8 @@ class LedgersApi(private val client: HttpClient = ApiClient.client) {
                 else -> LedgerResult.Success(body)
             }
         } catch (t: Throwable) {
-            com.aumomobile.app.crashlog.AppLogger.error("LedgersApi", "Error tertangkap", t)
+            com.aumomobile.app.crashlog.AppLogger
+                .error("LedgersApi", "Error tertangkap", t)
             LedgerResult.Failure("Tidak dapat terhubung ke server.")
         }
 }

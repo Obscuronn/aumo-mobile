@@ -65,15 +65,31 @@ data class JournalEntryDetailLine(
     val lineOrder: Int,
 )
 
-data class JournalEntryDetailResponse(val success: Boolean, val entry: JournalEntryDetail?)
+data class JournalEntryDetailResponse(
+    val success: Boolean,
+    val entry: JournalEntryDetail?,
+)
 
-data class CreateJournalEntryResponse(val success: Boolean, val message: String, val entryId: Int?, val transactionNumber: String?)
+data class CreateJournalEntryResponse(
+    val success: Boolean,
+    val message: String,
+    val entryId: Int?,
+    val transactionNumber: String?,
+)
 
-data class SimpleApiResponse(val success: Boolean, val message: String)
+data class SimpleApiResponse(
+    val success: Boolean,
+    val message: String,
+)
 
-data class NextTransactionNumberResponse(val success: Boolean, val transactionNumber: String)
+data class NextTransactionNumberResponse(
+    val success: Boolean,
+    val transactionNumber: String,
+)
 
-class JournalApi(private val client: HttpClient = ApiClient.client) {
+class JournalApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     // Dipakai oleh halaman Journal Entry (form input/edit satu entri).
     suspend fun getById(id: Int): HttpResponse = client.get("/api/v1/journal-entry/$id")
 

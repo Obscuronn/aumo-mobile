@@ -21,7 +21,8 @@ class WorksheetViewModel : ViewModel() {
                 try {
                     api.getWorksheet().safeBody<WorksheetReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("WorksheetViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("WorksheetViewModel", "Error tertangkap", t)
                     null
                 }
         }

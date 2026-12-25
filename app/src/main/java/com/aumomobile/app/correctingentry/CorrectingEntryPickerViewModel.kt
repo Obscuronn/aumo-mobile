@@ -58,7 +58,8 @@ class CorrectingEntryPickerViewModel : ViewModel() {
             } catch (c: CancellationException) {
                 throw c
             } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger.error("CorrectingEntryPickerViewModel", "Error tertangkap", t)
+                com.aumomobile.app.crashlog.AppLogger
+                    .error("CorrectingEntryPickerViewModel", "Error tertangkap", t)
                 entries = emptyList()
                 snackbarMessage = t.message ?: "Koneksi gagal."
             } finally {

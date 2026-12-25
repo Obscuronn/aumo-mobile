@@ -23,7 +23,8 @@ class ClosingJournalViewModel : ViewModel() {
                 try {
                     api.getClosingJournal().safeBody<ClosingJournalReport>()
                 } catch (t: Throwable) {
-                    com.aumomobile.app.crashlog.AppLogger.error("ClosingJournalViewModel", "Error tertangkap", t)
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("ClosingJournalViewModel", "Error tertangkap", t)
                     null
                 }
         }

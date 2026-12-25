@@ -37,7 +37,9 @@ data class LoginResponse(
     val token: String? = null,
 )
 
-class AuthApi(private val client: HttpClient = ApiClient.client) {
+class AuthApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     suspend fun login(request: LoginRequest): HttpResponse =
         client.post("/api/v1/auth/login") {
             contentType(ContentType.Application.Json)

@@ -43,6 +43,8 @@ data class WorksheetReport(
     val totals: WorksheetTotals?,
 )
 
-class WorksheetApi(private val client: HttpClient = ApiClient.client) {
+class WorksheetApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     suspend fun getWorksheet(): HttpResponse = client.get("/api/v1/reports/worksheet")
 }

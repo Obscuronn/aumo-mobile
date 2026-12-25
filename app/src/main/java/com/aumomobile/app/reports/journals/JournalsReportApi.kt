@@ -39,7 +39,9 @@ data class JournalReportResponse(
     val message: String? = null,
 )
 
-class JournalReportApi(private val client: HttpClient = ApiClient.client) {
+class JournalReportApi(
+    private val client: HttpClient = ApiClient.client,
+) {
     // Backend mengelompokkan General/Adjusting/Closing di bawah satu route
     // "/api/v1/reports/journals" (bukan endpoint terpisah "general-journal"/
     // "adjusting-journal" seperti dugaan awal saya) — General Journal berisi

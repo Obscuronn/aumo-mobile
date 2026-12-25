@@ -24,10 +24,12 @@ fun AumoDatePickerDialog(
 ) {
     val initialUtcMillis =
         remember(initial) {
-            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-                clear()
-                set(initial.get(Calendar.YEAR), initial.get(Calendar.MONTH), initial.get(Calendar.DAY_OF_MONTH))
-            }.timeInMillis
+            Calendar
+                .getInstance(TimeZone.getTimeZone("UTC"))
+                .apply {
+                    clear()
+                    set(initial.get(Calendar.YEAR), initial.get(Calendar.MONTH), initial.get(Calendar.DAY_OF_MONTH))
+                }.timeInMillis
         }
     val state = rememberDatePickerState(initialSelectedDateMillis = initialUtcMillis)
 

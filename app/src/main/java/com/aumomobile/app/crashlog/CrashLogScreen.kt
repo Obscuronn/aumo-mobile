@@ -31,7 +31,9 @@ fun CrashLogScreen(
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(AumoDimens.SpacingLarge),
-                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+                horizontalArrangement =
+                    androidx.compose.foundation.layout.Arrangement
+                        .spacedBy(8.dp),
             ) {
                 Button(
                     onClick = onCopyClick,
