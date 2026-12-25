@@ -27,7 +27,7 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 - [x] 2. `reports/menu/ReportsMenuScreen.kt`: ubah `ReportMenuIcons.AdjustingJournal` menjadi `AdjustingEntries`.
 - [x] 3. Ubah `reports/journals/AdjustingJournalReportActivity.kt` menjadi `AdjustingEntriesActivity.kt` (kelas dan komentar), lalu perbarui `AndroidManifest.xml` dan import.
 - [x] 4. Ubah `getAdjustingJournal()` menjadi `getAdjustingEntries()` dan `loadAdjusting()` menjadi `loadAdjustingEntries()`, termasuk semua pemanggilnya.
-- [ ] 5. `journalentry/JournalEntryActivity.kt`: judul form menjadi `Adjusting Entry` atau `Edit Adjusting Entry` saat `journalType` bernilai `Adjusting`.
+- [x] 5. `journalentry/JournalEntryActivity.kt`: judul form menjadi `Adjusting Entry` atau `Edit Adjusting Entry` saat `journalType` bernilai `Adjusting`.
 
 ## B. Closing
 

@@ -76,8 +76,10 @@ class JournalEntryActivity : ComponentActivity() {
                     JournalEntryScreen(
                         pageTitle =
                             when {
-                                entryId != null -> "Edit Journal Entry"
                                 correctingId != null -> "Correcting Entry"
+                                viewModel.journalType == "Adjusting" ->
+                                    if (entryId != null) "Edit Adjusting Entry" else "Adjusting Entry"
+                                entryId != null -> "Edit Journal Entry"
                                 else -> "Journal Entry"
                             },
                         journalType = viewModel.journalType,
