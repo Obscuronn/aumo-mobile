@@ -46,7 +46,7 @@ internal fun CashBankSection(
                 )
                 Text(
                     CurrencyFormatter.format(entry.balance),
-                    color = AumoColors.TextPrimary,
+                    color = if (entry.balance < 0) AumoColors.Bad else AumoColors.TextPrimary,
                     fontSize = MaterialTheme.typography.bodySmall.fontSize,
                 )
             }
@@ -54,7 +54,7 @@ internal fun CashBankSection(
     }
     Text(
         text = "$totalLabel: ${CurrencyFormatter.format(total)}",
-        color = AumoColors.TextMuted,
+        color = if (total < 0) AumoColors.Bad else AumoColors.TextMuted,
         fontSize = MaterialTheme.typography.labelSmall.fontSize,
         modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
     )

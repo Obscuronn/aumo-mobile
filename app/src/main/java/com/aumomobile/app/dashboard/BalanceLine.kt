@@ -25,7 +25,7 @@ internal fun BalanceLine(
         Text(label, color = AumoColors.TextMuted, fontSize = MaterialTheme.typography.labelSmall.fontSize)
         Text(
             text = CurrencyFormatter.format(value),
-            color = AumoColors.TextPrimary,
+            color = if (value < 0) AumoColors.Bad else AumoColors.TextPrimary,
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
             fontSize = valueSize,
         )

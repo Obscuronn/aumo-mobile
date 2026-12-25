@@ -27,7 +27,7 @@ internal fun NetIncomeCard(summary: DashboardSummary) {
         Text("Laba Bersih Periode Ini", color = AumoColors.TextMuted, fontSize = MaterialTheme.typography.labelSmall.fontSize)
         Text(
             text = CurrencyFormatter.format(summary.netIncome),
-            color = AumoColors.Good,
+            color = if (summary.netIncome < 0) AumoColors.Bad else AumoColors.Good,
             fontWeight = FontWeight.Bold,
             fontSize = MaterialTheme.typography.headlineSmall.fontSize,
         )
