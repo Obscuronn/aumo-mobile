@@ -8,8 +8,8 @@ Tabel (daftar) memakai bentuk jamak "Entries". Input (form) memakai bentuk tungg
 | ---------- | ------------------ | ------------------------------------- |
 | General    | General Journal    | Journal Entry (sudah benar, tetap)    |
 | Adjusting  | Adjusting Entries  | Adjusting Entry                       |
-| Closing    | Closing Entries    | Closing Entry (belum ada form, B1)    |
-| Reversing  | Reversing Entries  | Reversing Entry (belum ada form, B2)  |
+| Closing    | Closing Entries    | Tidak ada (dihitung otomatis)         |
+| Reversing  | Dihapus            | Dihapus                               |
 | Correcting | Correcting Entries | Correcting Entry                      |
 
 ## Batasan
@@ -25,7 +25,7 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 - [ ] 1. `reports/menu/ReportsMenuActivity.kt`: ubah label `Adjusting Journal` menjadi `Adjusting Entries`.
 - [ ] 2. `reports/menu/ReportsMenuScreen.kt`: ubah `ReportMenuIcons.AdjustingJournal` menjadi `AdjustingEntries`.
 - [ ] 3. Ubah `reports/journals/AdjustingJournalReportActivity.kt` menjadi `AdjustingEntriesActivity.kt` (kelas dan komentar), lalu perbarui `AndroidManifest.xml` dan import.
-- [ ] 4. Ubah `getAdjustingJournal()` menjadi `getAdjustingEntries()` dan `loadAdjusting()` menjadi `loadAdjustingEntries()`, termasuk pemanggilan di `correctingentry/`.
+- [ ] 4. Ubah `getAdjustingJournal()` menjadi `getAdjustingEntries()` dan `loadAdjusting()` menjadi `loadAdjustingEntries()`, termasuk pemanggilan di `correctingentries/`.
 - [ ] 5. `journalentry/JournalEntryActivity.kt`: judul form menjadi `Adjusting Entry` atau `Edit Adjusting Entry` saat `journalType` bernilai `Adjusting`.
 
 ## B. Closing
@@ -38,22 +38,22 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 
 ## C. Reversing
 
-- [ ] 11. Ubah label menu `Reversing Journal` menjadi `Reversing Entries` dan ikon `ReversingJournal` menjadi `ReversingEntries`.
-- [ ] 12. Ubah `ReversingJournalReportActivity` menjadi `ReversingEntriesActivity`, lalu perbarui `AndroidManifest.xml`.
-- [ ] 13. Ubah `getReversingJournal()`, `loadReversing()`, dan `REVERSING_JOURNAL_ENDPOINT` menjadi `getReversingEntries()`, `loadReversingEntries()`, dan `REVERSING_ENTRIES_ENDPOINT`. Nilai endpoint tetap.
+- ~~11. Rename label dan ikon Reversing.~~ Dibatalkan, diganti butir 22.
+- ~~12. Rename Activity Reversing.~~ Dibatalkan, diganti butir 23.
+- ~~13. Rename fungsi dan konstanta Reversing.~~ Dibatalkan, diganti butir 24.
 
 ## D. Correcting
 
 - [ ] 14. Ubah folder `correctingentry/` menjadi `correctingentries/`.
-- [ ] 15. Ubah `CorrectingEntryPickerActivity`, `CorrectingEntryPickerScreen`, dan `CorrectingEntryPickerViewModel` menjadi `CorrectingEntriesActivity`, `CorrectingEntriesScreen`, dan `CorrectingEntriesViewModel`, lalu perbarui `AndroidManifest.xml`.
-- [ ] 16. Ubah judul layar daftar dan label menu menjadi `Correcting Entries`, serta ikon `CorrectingEntry` menjadi `CorrectingEntries`.
-- [ ] 17. Judul form input tetap `Correcting Entry`.
+- ~~15. Rename picker menjadi `CorrectingEntries...`.~~ Dibatalkan: picker adalah bagian input, sehingga nama `CorrectingEntryPicker...` tetap.
+- ~~16. Ganti nama layar picker menjadi `Correcting Entries`.~~ Dibatalkan, diganti butir 27–30.
+- [ ] 17. Judul picker dan form input tetap `Correcting Entry`.
 
 ## E. Penutup
 
 - [ ] 18. Perbarui komentar kode yang masih memakai nama lama.
 - [ ] 19. `README.md`: perbarui nama folder dan istilah.
-- [ ] 20. Jalankan `./gradlew compileDebugSources` dan `./gradlew ktlintCheck`.
+- [ ] 20. Jalankan `./gradlew compileDebugSources` dan `./gradlew ktlintCheck` setelah semua butir lain selesai.
 
 ## F. Temuan
 
@@ -61,8 +61,23 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 
 - [ ] 21. `README.md` menyebut folder `reports/journal/` dan `reports/ledger/`, sedangkan folder sebenarnya `reports/journals/` dan `reports/ledgers/`. Perbaiki bersama butir 19.
 
-## Catatan untuk diputuskan
+### Hapus Reversing Entries (keputusan B2)
 
-- B1. Closing Entry dihitung otomatis oleh backend dan tidak disimpan sebagai entri. Form input tidak dibuat.
-- B2. Belum ada form Reversing Entry, dan endpoint daftarnya masih ditandai placeholder di `JournalsReportApi.kt`. Perlu dicek di `aumo-finance`.
-- B3. Layar daftar Correcting saat ini berisi entri General dan Adjusting yang **akan** dikoreksi, bukan daftar hasil koreksi (nomor CE). Butir 16 hanya mengganti nama.
+- [ ] 22. `reports/menu/`: hapus item menu `Reversing Journal`, import-nya, dan `ReportMenuIcons.ReversingJournal`.
+- [ ] 23. Hapus `reports/journals/ReversingJournalReportActivity.kt` dan pendaftarannya di `AndroidManifest.xml`.
+- [ ] 24. Hapus `getReversingJournal()`, `REVERSING_JOURNAL_ENDPOINT`, dan `loadReversing()`.
+- [ ] 25. Hapus komentar yang menyebut Reversing di `reports/journals/`.
+- [ ] 26. Cari kata `Reversing` di `app/` dan `README.md`, pastikan tidak tersisa (`RepeatMode.Reverse` bukan bagian dari ini).
+
+### Tabel Correcting Entries (keputusan B3)
+
+- [ ] 27. `JournalsReportViewModel.kt`: tambah `loadCorrectingEntries()`. Ambil data General dan Adjusting, saring `transactionNumber` berawalan `CE`, lalu urutkan menurut tanggal dan waktu dibuat. Jika salah satu gagal dimuat, tampilkan pesan.
+- [ ] 28. Buat `reports/journals/CorrectingEntriesActivity.kt` turunan `BaseJournalReportActivity`, sehingga bentuk tabel persis General Journal. Daftarkan di `AndroidManifest.xml`.
+- [ ] 29. Menu `Corrections`: `Correcting Entries` membuka tabel (butir 28), `Correcting Entry` membuka picker lalu form input.
+- [ ] 30. Perbarui komentar di `BaseJournalReportActivity.kt` dan `JournalsReportScreen.kt` agar mencakup Correcting Entries.
+
+## Keputusan
+
+- [x] B1. Benar: Closing Entry dihitung otomatis oleh backend dan tidak disimpan sebagai entri. Form input tidak dibuat.
+- B2. Semua Reversing Entries di aplikasi mobile dihapus (butir 22–26). Backend `aumo-finance` tidak diubah.
+- B3. Correcting Entries harus berisi hasil koreksi (nomor `CE`) dengan bentuk tabel seperti General Journal (butir 27–30). Backend belum punya route khusus, tetapi data `CE` sudah ada di route General dan Adjusting.
