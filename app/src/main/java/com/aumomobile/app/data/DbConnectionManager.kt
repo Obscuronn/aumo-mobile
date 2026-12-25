@@ -22,12 +22,11 @@ object DbConnectionManager {
     private val _isDbConnected = MutableStateFlow(false)
     val isDbConnected: StateFlow<Boolean> = _isDbConnected.asStateFlow()
 
-    // Jeda percobaan ulang digandakan tiap gagal: 3, 6, 12, 24, 48, lalu 60 detik.
-    private const val RETRY_DELAY_MS = 3_000L
-    private const val MAX_RETRY_DELAY_MS = 60_000L
+    private const val RETRY_DELAY_MS = 15_000L
+    private const val MAX_RETRY_DELAY_MS = 90_000L
 
     // HTTP 429: server meminta berhenti mengirim request, jadi jeda minimal lebih panjang.
-    private const val RATE_LIMIT_DELAY_MS = 30_000L
+    private const val RATE_LIMIT_DELAY_MS = 120_000L
 
     // Render menidurkan server free-tier setelah ~15 menit tanpa traffic.
     private const val HEARTBEAT_INTERVAL_MS = 10 * 60 * 1000L
