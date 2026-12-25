@@ -10,7 +10,7 @@ import com.aumomobile.app.reports.financials.closingjournal.ClosingJournalActivi
 import com.aumomobile.app.reports.financials.financialposition.FinancialPositionActivity
 import com.aumomobile.app.reports.financials.incomestatement.IncomeStatementActivity
 import com.aumomobile.app.reports.financials.retainedearnings.RetainedEarningsActivity
-import com.aumomobile.app.reports.journals.AdjustingJournalReportActivity
+import com.aumomobile.app.reports.journals.AdjustingEntriesActivity
 import com.aumomobile.app.reports.journals.ReversingJournalReportActivity
 import com.aumomobile.app.reports.ledgers.permanent.GeneralLedgerPermanentActivity
 import com.aumomobile.app.reports.ledgers.temporary.GeneralLedgerTemporaryActivity
@@ -57,8 +57,8 @@ class ReportsMenuActivity : ComponentActivity() {
                         ReportMenuItem("Trial Balance", ReportMenuIcons.TrialBalances) {
                             open(TrialBalancesActivity::class.java)
                         },
-                        ReportMenuItem("Adjusting Journal", ReportMenuIcons.AdjustingJournal) {
-                            open(AdjustingJournalReportActivity::class.java)
+                        ReportMenuItem("Adjusting Entries", ReportMenuIcons.AdjustingEntries) {
+                            open(AdjustingEntriesActivity::class.java)
                         },
                         ReportMenuItem("Adjusted Trial Balance", ReportMenuIcons.TrialBalances) {
                             open(AdjustedTrialBalanceActivity::class.java)

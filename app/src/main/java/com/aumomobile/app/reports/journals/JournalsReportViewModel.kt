@@ -14,7 +14,7 @@ import kotlinx.coroutines.ensureActive
 
 // State Compose (mutableStateOf), bukan LiveData (lihat
 // JournalReportScreen.kt). Satu ViewModel dipakai oleh General, Adjusting, dan
-// Reversing Journal — loadGeneral()/loadAdjusting()/loadReversing() beda endpoint.
+// Reversing Journal — loadGeneral()/loadAdjustingEntries()/loadReversing() beda endpoint.
 class JournalReportViewModel : ViewModel() {
     private val reportApi = JournalReportApi()
     private val flight = SingleFlight()
@@ -30,8 +30,8 @@ class JournalReportViewModel : ViewModel() {
         fetch { reportApi.getGeneralJournal() }
     }
 
-    fun loadAdjusting() {
-        fetch { reportApi.getAdjustingJournal() }
+    fun loadAdjustingEntries() {
+        fetch { reportApi.getAdjustingEntries() }
     }
 
     fun loadReversing() {

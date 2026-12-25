@@ -42,7 +42,7 @@ private val displayTimestampFormat = SimpleDateFormat("dd/MM HH:mm", Locale("in"
 /**
  * Halaman General/Adjusting Journal (hanya tampilan baca; tanpa edit/hapus).
  * Dipakai bersama oleh GeneralJournalReportActivity dan
- * AdjustingJournalReportActivity.
+ * AdjustingEntriesActivity.
  */
 @Composable
 fun JournalReportScreen(

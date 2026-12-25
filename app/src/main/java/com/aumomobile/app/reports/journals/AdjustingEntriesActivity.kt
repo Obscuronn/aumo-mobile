@@ -1,10 +1,10 @@
 package com.aumomobile.app.reports.journals
 
-// Adjusting Journal: sama seperti General Journal, tapi backend sudah
+// Adjusting Entries: sama seperti General Journal, tapi backend sudah
 // memfilter journalType "Adjusting" saja. Tampilan & host dipakai bersama
 // lewat BaseJournalReportActivity; hanya endpoint yang berbeda.
-class AdjustingJournalReportActivity : BaseJournalReportActivity() {
+class AdjustingEntriesActivity : BaseJournalReportActivity() {
     override fun loadJournal(viewModel: JournalReportViewModel) {
-        viewModel.loadAdjusting()
+        viewModel.loadAdjustingEntries()
     }
 }

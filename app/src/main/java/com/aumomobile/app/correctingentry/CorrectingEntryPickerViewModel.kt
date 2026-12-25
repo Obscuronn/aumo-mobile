@@ -39,7 +39,7 @@ class CorrectingEntryPickerViewModel : ViewModel() {
             isLoading = true
             try {
                 val general = fetch { reportApi.getGeneralJournal() }
-                val adjusting = fetch { reportApi.getAdjustingJournal() }
+                val adjusting = fetch { reportApi.getAdjustingEntries() }
 
                 if (general == null && adjusting == null) {
                     entries = emptyList()

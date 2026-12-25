@@ -157,7 +157,7 @@ private fun ReportRow(item: ReportMenuItem) {
 }
 
 object ReportMenuIcons {
-    val AdjustingJournal = Icons.AutoMirrored.Outlined.MenuBook
+    val AdjustingEntries = Icons.AutoMirrored.Outlined.MenuBook
     val LedgerPermanent = Icons.Outlined.AccountBalance
     val LedgerTemporary = Icons.Outlined.AccountBalance
     val TrialBalances = Icons.Outlined.Balance
