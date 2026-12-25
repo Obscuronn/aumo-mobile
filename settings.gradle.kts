@@ -14,4 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "AumoMobile"
 include(":app")
-include(":shared")
