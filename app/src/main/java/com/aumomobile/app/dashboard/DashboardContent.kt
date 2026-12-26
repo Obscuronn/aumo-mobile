@@ -45,7 +45,7 @@ fun DashboardContent(
         Text(
             text = summary.selectedPeriodName ?: "-",
             color = AumoColors.TextMuted,
-            fontSize = MaterialTheme.typography.labelMedium.fontSize,
+            fontSize = MaterialTheme.typography.labelLarge.fontSize,
         )
         if (summary.isPeriodClosed) {
             Text(
