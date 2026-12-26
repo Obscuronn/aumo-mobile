@@ -64,10 +64,10 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 
 ### Hapus Reversing Entries (keputusan B2)
 
-- [ ] 22. `reports/menu/`: hapus item menu `Reversing Journal`, import-nya, dan `ReportMenuIcons.ReversingJournal`.
-- [ ] 23. Hapus `reports/journals/ReversingJournalReportActivity.kt` dan pendaftarannya di `AndroidManifest.xml`.
-- [ ] 24. Hapus `getReversingJournal()`, `REVERSING_JOURNAL_ENDPOINT`, dan `loadReversing()`.
-- [ ] 25. Hapus komentar yang menyebut Reversing di `reports/journals/`.
+- [x] 22. `reports/menu/`: hapus item menu `Reversing Journal`, import-nya, dan `ReportMenuIcons.ReversingJournal`.
+- [x] 23. Hapus `reports/journals/ReversingJournalReportActivity.kt` dan pendaftarannya di `AndroidManifest.xml`.
+- [x] 24. Hapus `getReversingJournal()`, `REVERSING_JOURNAL_ENDPOINT`, dan `loadReversing()`.
+- [x] 25. Hapus komentar yang menyebut Reversing di `reports/journals/`.
 - [ ] 26. Cari kata `Reversing` di `app/` dan `README.md`, pastikan tidak tersisa (`RepeatMode.Reverse` bukan bagian dari ini).
 
 ### Tabel Correcting Entries (keputusan B3)

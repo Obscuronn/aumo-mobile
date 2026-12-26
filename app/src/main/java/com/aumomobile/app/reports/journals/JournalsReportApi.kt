@@ -52,13 +52,4 @@ class JournalReportApi(
     // Adjusting Entries: sama seperti di atas tapi backend sudah memfilter
     // journalType == "Adjusting" saja.
     suspend fun getAdjustingEntries(): HttpResponse = client.get("/api/v1/reports/journals/adjusting")
-
-    // Reversing Journal (Jurnal Pembalik): memakai bentuk respons yang sama
-    // dengan General/Adjusting. Endpoint di bawah masih PLACEHOLDER — menunggu
-    // instruksi lebih lanjut mengenai endpoint backend yang tersedia.
-    suspend fun getReversingJournal(): HttpResponse = client.get(REVERSING_JOURNAL_ENDPOINT)
-
-    private companion object {
-        const val REVERSING_JOURNAL_ENDPOINT = "/api/v1/reports/journals/reversing"
-    }
 }
