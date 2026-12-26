@@ -1,6 +1,7 @@
 package com.aumomobile.app.reports.financials
 
 import com.aumomobile.app.network.ApiClient
+import com.google.gson.annotations.SerializedName
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -83,33 +84,34 @@ data class CashFlowReport(
     val endingCash: Double,
 )
 
-data class ClosingJournalLine(
+data class ClosingEntriesLine(
     val referenceNumber: Int,
     val accountName: String,
     val debit: Double,
     val credit: Double,
 )
 
-data class ClosingJournalGroup(
+data class ClosingEntriesGroup(
     val description: String,
-    val lines: List<ClosingJournalLine>,
+    val lines: List<ClosingEntriesLine>,
     val totalDebit: Double,
     val totalCredit: Double,
 )
 
-data class ClosingJournalData(
+data class ClosingEntriesData(
     val netIncome: Double,
     val retainedEarningsAccountName: String,
-    val groups: List<ClosingJournalGroup>,
+    val groups: List<ClosingEntriesGroup>,
 )
 
-data class ClosingJournalReport(
+data class ClosingEntriesReport(
     val success: Boolean,
     val hasPeriodSelected: Boolean,
     val selectedPeriodName: String?,
     // Nullable: Gson tidak memakai nilai default Kotlin, jadi field yang tidak dikirim = null.
     val isPeriodClosed: Boolean? = null,
-    val closingJournal: ClosingJournalData?,
+    @SerializedName("closingJournal")
+    val closingEntries: ClosingEntriesData?,
 )
 
 class FinancialsApi(
@@ -133,5 +135,5 @@ class FinancialsApi(
     // "/api/v1/reports/journals" backend (satu grup dengan General/Adjusting
     // Journal, lihat reports.journal.JournalReportApi), bukan endpoint
     // "closing-journal" tersendiri seperti dugaan awal saya.
-    suspend fun getClosingJournal(): HttpResponse = client.get("/api/v1/reports/journals/closing")
+    suspend fun getClosingEntries(): HttpResponse = client.get("/api/v1/reports/journals/closing")
 }

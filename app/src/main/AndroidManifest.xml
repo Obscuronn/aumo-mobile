@@ -84,7 +84,7 @@
             android:name=".reports.financials.cashflow.CashFlowActivity"
             android:exported="false" />
         <activity
-            android:name=".reports.financials.closingjournal.ClosingJournalActivity"
+            android:name=".reports.financials.closingentries.ClosingEntriesActivity"
             android:exported="false" />
         <activity
             android:name=".settings.SettingsActivity"

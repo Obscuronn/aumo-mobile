@@ -21,7 +21,7 @@ data class JournalLine(
 
 // JournalType di backend hanya "General" atau "Adjusting" (string bebas,
 // bukan enum) — Closing TIDAK PERNAH ada di sini, itu murni dihitung on-the-fly
-// oleh ClosingJournalApi dari Trial Balance, tidak pernah disimpan sebagai entry.
+// oleh ClosingEntriesApi dari Trial Balance, tidak pernah disimpan sebagai entry.
 data class CreateJournalEntryRequest(
     val journalType: String,
     val entryDate: String,

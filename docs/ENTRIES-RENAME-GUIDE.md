@@ -31,11 +31,11 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 
 ## B. Closing
 
-- [ ] 6. Ubah label menu `Closing Journal` menjadi `Closing Entries` dan ikon `ClosingJournal` menjadi `ClosingEntries`.
-- [ ] 7. Ubah folder `reports/financials/closingjournal/` menjadi `closingentries/`.
-- [ ] 8. Ubah `ClosingJournalActivity`, `ClosingJournalScreen`, dan `ClosingJournalViewModel` menjadi `ClosingEntriesActivity`, `ClosingEntriesScreen`, dan `ClosingEntriesViewModel`, lalu perbarui `AndroidManifest.xml`.
-- [ ] 9. `reports/financials/FinancialsApi.kt`: ubah `ClosingJournalLine`, `ClosingJournalGroup`, `ClosingJournalData`, `ClosingJournalReport`, dan `getClosingJournal()` ke penamaan `ClosingEntries...`. Properti `closingJournal` menjadi `closingEntries` dengan `@SerializedName("closingJournal")`.
-- [ ] 10. `ClosingEntriesScreen.kt`: ubah teks `Jurnal Penutup` dan `Jurnal ini` menjadi `Closing Entries`.
+- [x] 6. Ubah label menu `Closing Journal` menjadi `Closing Entries` dan ikon `ClosingJournal` menjadi `ClosingEntries`.
+- [x] 7. Ubah folder `reports/financials/closingjournal/` menjadi `closingentries/`.
+- [x] 8. Ubah `ClosingJournalActivity`, `ClosingJournalScreen`, dan `ClosingJournalViewModel` menjadi `ClosingEntriesActivity`, `ClosingEntriesScreen`, dan `ClosingEntriesViewModel`, lalu perbarui `AndroidManifest.xml`.
+- [x] 9. `reports/financials/FinancialsApi.kt`: ubah `ClosingJournalLine`, `ClosingJournalGroup`, `ClosingJournalData`, `ClosingJournalReport`, dan `getClosingJournal()` ke penamaan `ClosingEntries...`. Properti `closingJournal` menjadi `closingEntries` dengan `@SerializedName("closingJournal")`.
+- [x] 10. `ClosingEntriesScreen.kt`: ubah teks `Jurnal Penutup` dan `Jurnal ini` menjadi `Closing Entries`.
 
 ## C. Reversing
 

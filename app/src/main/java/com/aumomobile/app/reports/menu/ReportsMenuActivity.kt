@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.aumomobile.app.correctingentry.CorrectingEntryPickerActivity
 import com.aumomobile.app.reports.financials.cashflow.CashFlowActivity
-import com.aumomobile.app.reports.financials.closingjournal.ClosingJournalActivity
+import com.aumomobile.app.reports.financials.closingentries.ClosingEntriesActivity
 import com.aumomobile.app.reports.financials.financialposition.FinancialPositionActivity
 import com.aumomobile.app.reports.financials.incomestatement.IncomeStatementActivity
 import com.aumomobile.app.reports.financials.retainedearnings.RetainedEarningsActivity
@@ -105,8 +105,8 @@ class ReportsMenuActivity : ComponentActivity() {
                 title = "Closing",
                 items =
                     listOf(
-                        ReportMenuItem("Closing Journal", ReportMenuIcons.ClosingJournal) {
-                            open(ClosingJournalActivity::class.java)
+                        ReportMenuItem("Closing Entries", ReportMenuIcons.ClosingEntries) {
+                            open(ClosingEntriesActivity::class.java)
                         },
                         ReportMenuItem("Post-Closing Trial Balance", ReportMenuIcons.TrialBalances) {
                             open(PostClosingTrialBalanceActivity::class.java)

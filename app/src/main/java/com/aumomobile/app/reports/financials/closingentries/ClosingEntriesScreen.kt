@@ -1,4 +1,4 @@
-package com.aumomobile.app.reports.financials.closingjournal
+package com.aumomobile.app.reports.financials.closingentries
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import com.aumomobile.app.core.CurrencyFormatter
-import com.aumomobile.app.reports.financials.ClosingJournalReport
+import com.aumomobile.app.reports.financials.ClosingEntriesReport
 import com.aumomobile.app.reports.financials.FinancialReportScaffold
 import com.aumomobile.app.reports.financials.ReportDivider
 import com.aumomobile.app.reports.financials.ReportInfoNote
@@ -22,16 +22,16 @@ import com.aumomobile.app.ui.theme.AumoDimens
  * jurnal sungguhan) — tidak ada tombol tambah/edit/hapus di halaman ini.
  */
 @Composable
-fun ClosingJournalScreen(report: ClosingJournalReport?) {
-    val data = report?.closingJournal
+fun ClosingEntriesScreen(report: ClosingEntriesReport?) {
+    val data = report?.closingEntries
 
     val notClosed = report?.hasPeriodSelected == true && report.isPeriodClosed == false
 
     FinancialReportScaffold(periodName = report?.selectedPeriodName) {
         if (notClosed) {
             ReportInfoNote(
-                "Periode ini belum ditutup (closed), sehingga Jurnal Penutup belum dibuat. " +
-                    "Jurnal ini baru tersedia setelah periode ditutup melalui halaman Periods.",
+                "Periode ini belum ditutup (closed), sehingga Closing Entries belum dibuat. " +
+                    "Closing Entries baru tersedia setelah periode ditutup melalui halaman Periods.",
             )
             return@FinancialReportScaffold
         }

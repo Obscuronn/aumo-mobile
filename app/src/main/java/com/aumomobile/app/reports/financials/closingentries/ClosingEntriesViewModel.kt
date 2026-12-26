@@ -1,4 +1,4 @@
-package com.aumomobile.app.reports.financials.closingjournal
+package com.aumomobile.app.reports.financials.closingentries
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -7,24 +7,24 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aumomobile.app.network.SingleFlight
 import com.aumomobile.app.network.safeBody
-import com.aumomobile.app.reports.financials.ClosingJournalReport
+import com.aumomobile.app.reports.financials.ClosingEntriesReport
 import com.aumomobile.app.reports.financials.FinancialsApi
 
-class ClosingJournalViewModel : ViewModel() {
+class ClosingEntriesViewModel : ViewModel() {
     private val api = FinancialsApi()
     private val flight = SingleFlight()
 
-    var report: ClosingJournalReport? by mutableStateOf(null)
+    var report: ClosingEntriesReport? by mutableStateOf(null)
         private set
 
     fun load() {
         flight.launch(viewModelScope) {
             report =
                 try {
-                    api.getClosingJournal().safeBody<ClosingJournalReport>()
+                    api.getClosingEntries().safeBody<ClosingEntriesReport>()
                 } catch (t: Throwable) {
                     com.aumomobile.app.crashlog.AppLogger
-                        .error("ClosingJournalViewModel", "Error tertangkap", t)
+                        .error("ClosingEntriesViewModel", "Error tertangkap", t)
                     null
                 }
         }

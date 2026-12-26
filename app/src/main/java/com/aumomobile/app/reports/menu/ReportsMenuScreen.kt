@@ -166,7 +166,7 @@ object ReportMenuIcons {
     val RetainedEarnings = Icons.Outlined.Savings
     val FinancialPosition = Icons.Outlined.PieChart
     val CashFlow = Icons.Outlined.Payments
-    val ClosingJournal = Icons.AutoMirrored.Outlined.ReceiptLong
+    val ClosingEntries = Icons.AutoMirrored.Outlined.ReceiptLong
     val ReversingJournal = Icons.AutoMirrored.Outlined.MenuBook
     val CorrectingEntry = Icons.Outlined.EditNote
 }
