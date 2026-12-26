@@ -80,7 +80,7 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 ### Input Correcting lewat Journal Entry (keputusan B4)
 
 - [ ] 31. `journalentry/`: tambah `Correcting` pada pilihan Journal Type. Pilihan ini disembunyikan saat mengedit entri lama.
-- [ ] 32. Saat `Correcting` dipilih, tampilkan field `Entry to Correct` berisi entri General dan Adjusting periode terpilih. Pindahkan logika pemuatan dari `CorrectingEntryPickerViewModel` ke `journalentry/`.
+- [ ] 32. Saat `Correcting` dipilih, tampilkan field `Entry to Correct` berisi entri General dan Adjusting periode terpilih. Pindahkan logika pemuatan dari `CorrectingEntryPickerViewModel` ke `journalentry/`. Entri yang dikoreksi ditampilkan hanya dalam bentuk card yang tidak dapat diedit, di bawah card Journal Type/Entry Date/Transaction Number dan di atas daftar ayat jurnal (`Transaction Lines`).
 - [ ] 33. Setelah entri dipilih, pakai logika koreksi yang sudah ada (baris dibalik, keterangan, nomor `CE`, `POST /journal-entry/{id}/correcting-entry`). Tombol `Save` menolak jika entri belum dipilih.
 - [ ] 34. Saat tipe diganti dari `Correcting`, kosongkan entri terpilih, keterangan, dan baris hasil koreksi.
 - [ ] 35. Tampilkan peringatan periode ditutup dari picker lama di form Journal Entry.
