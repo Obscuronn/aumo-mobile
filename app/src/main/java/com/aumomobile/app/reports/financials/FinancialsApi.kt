@@ -132,8 +132,8 @@ class FinancialsApi(
 
     // Read-only, murni dihitung dari Trial Balance — TIDAK ADA entri Closing
     // yang benar-benar tersimpan di database. Endpoint-nya ada di bawah route
-    // "/api/v1/reports/journals" backend (satu grup dengan General/Adjusting
-    // Journal, lihat reports.journal.JournalReportApi), bukan endpoint
+    // "/api/v1/reports/journals" backend (satu grup dengan General Journal/Adjusting
+    // Entries, lihat reports.journals.JournalReportApi), bukan endpoint
     // "closing-journal" tersendiri seperti dugaan awal saya.
     suspend fun getClosingEntries(): HttpResponse = client.get("/api/v1/reports/journals/closing")
 }

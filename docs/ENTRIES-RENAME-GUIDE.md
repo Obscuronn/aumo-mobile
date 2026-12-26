@@ -48,19 +48,19 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 - ~~14. Ubah folder `correctingentry/` menjadi `correctingentries/`.~~ Dibatalkan: folder dihapus (butir 36).
 - ~~15. Rename picker menjadi `CorrectingEntries...`.~~ Dibatalkan: picker terpisah dihapus (butir 36).
 - ~~16. Ganti nama layar picker menjadi `Correcting Entries`.~~ Dibatalkan, diganti butir 27–30.
-- [ ] 17. Judul Journal Entry menjadi `Correcting Entry` saat tipe `Correcting` dipilih.
+- [x] 17. Judul Journal Entry menjadi `Correcting Entry` saat tipe `Correcting` dipilih.
 
 ## E. Penutup
 
-- [ ] 18. Perbarui komentar kode yang masih memakai nama lama.
-- [ ] 19. `README.md`: perbarui nama folder dan istilah.
+- [x] 18. Perbarui komentar kode yang masih memakai nama lama.
+- [x] 19. `README.md`: perbarui nama folder dan istilah.
 - [ ] 20. Jalankan `./gradlew compileDebugSources` dan `./gradlew ktlintCheck` setelah semua butir lain selesai.
 
 ## F. Temuan
 
 Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap kali ada temuan saat mengerjakan butir sebelumnya.
 
-- [ ] 21. `README.md` menyebut folder `reports/journal/` dan `reports/ledger/`, sedangkan folder sebenarnya `reports/journals/` dan `reports/ledgers/`. Perbaiki bersama butir 19.
+- [x] 21. `README.md` menyebut folder `reports/journal/` dan `reports/ledger/`, sedangkan folder sebenarnya `reports/journals/` dan `reports/ledgers/`. Perbaiki bersama butir 19.
 
 ### Hapus Reversing Entries (keputusan B2)
 

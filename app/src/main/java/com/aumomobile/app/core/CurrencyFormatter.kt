@@ -18,7 +18,7 @@ object CurrencyFormatter {
         return prefix + formatter.format(Math.abs(rounded))
     }
 
-    // Dipakai di baris General/Adjusting Journal: nominal murni tanpa "Rp"
+    // Dipakai di baris General Journal/Adjusting Entries: nominal murni tanpa "Rp"
     // (mata uang sudah dinyatakan sekali di header halaman, standar profesional).
     fun formatBare(amount: Double): String {
         val rounded = Math.round(amount)

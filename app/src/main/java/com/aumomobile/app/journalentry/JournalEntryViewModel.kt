@@ -20,8 +20,8 @@ import java.util.Locale
 // state Compose-nya (journal type, tanggal, nomor transaksi, baris, daftar
 // akun), sehingga JournalEntryActivity cukup menjadi host tipis untuk
 // JournalEntryScreen.
-// Daftar entri (halaman General Journal / Adjusting Journal) ada di
-// reports.journal.JournalReportViewModel, bukan di sini — mengikuti pemisahan
+// Daftar entri (halaman General Journal / Adjusting Entries) ada di
+// reports.journals.JournalReportViewModel, bukan di sini — mengikuti pemisahan
 // endpoint yang sama di aumo-finance-web (journal-entry vs journal-entries).
 class JournalEntryViewModel : ViewModel() {
     private val api = JournalApi()

@@ -23,7 +23,7 @@ import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
 // Dipakai bersama oleh Income Statement, Retained Earnings, Financial
-// Position, Cash Flow, Closing Journal. Satu baris "label (kiri) — nominal (kanan)",
+// Position, Cash Flow, Closing Entries. Satu baris "label (kiri) — nominal (kanan)",
 // dengan opsi tebal untuk baris total/subtotal dan indentasi untuk sub-item.
 
 /** Kerangka umum: header nama periode + isi laporan yang bisa di-scroll. */

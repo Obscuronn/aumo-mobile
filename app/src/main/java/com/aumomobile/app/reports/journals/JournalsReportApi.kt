@@ -49,7 +49,7 @@ class JournalReportApi(
     // "journal-entry" (form input satu entri di journal.JournalApi).
     suspend fun getGeneralJournal(): HttpResponse = client.get("/api/v1/reports/journals/general")
 
-    // Adjusting Journal: sama seperti di atas tapi backend sudah memfilter
+    // Adjusting Entries: sama seperti di atas tapi backend sudah memfilter
     // journalType == "Adjusting" saja.
     suspend fun getAdjustingEntries(): HttpResponse = client.get("/api/v1/reports/journals/adjusting")
 
