@@ -46,5 +46,11 @@ jobs:
         with:
           commit_message: 'style: auto-fix Kotlin code style [skip ci]'
 
+      - name: Check Kotlin style (ktlint)
+        run: ./gradlew ktlintCheck --stacktrace
+
+      - name: Compile debug sources
+        run: ./gradlew compileDebugSources --stacktrace
+
       - name: Run Android Lint
         run: ./gradlew lintDebug --stacktrace
