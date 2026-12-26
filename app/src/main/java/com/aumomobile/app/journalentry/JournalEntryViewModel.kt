@@ -44,8 +44,6 @@ class JournalEntryViewModel : ViewModel() {
         private val DATE_ONLY_ISO = SimpleDateFormat("yyyy-MM-dd'T'00:00:00", Locale.US)
         private val REASON_DATE = SimpleDateFormat("dd MMM yyyy", Locale("in", "ID"))
 
-        // Nomor entri koreksi (prefix CE) baru diberikan backend saat disimpan.
-        private const val CORRECTING_NUMBER_PLACEHOLDER = "CE (dibuat saat disimpan)"
         private const val MAX_REASON_LENGTH = 100
     }
 
@@ -121,7 +119,7 @@ class JournalEntryViewModel : ViewModel() {
         loadActiveAccounts()
         when {
             entryId != null -> loadById(entryId)
-            !isCorrecting -> refreshNextTransactionNumber()
+            else -> refreshNextTransactionNumber()
         }
     }
 
@@ -130,18 +128,14 @@ class JournalEntryViewModel : ViewModel() {
         if (isCorrecting) clearCorrection()
         _journalType = type
         if (entryId != null) return
-        if (isCorrecting) {
-            transactionNumber = CORRECTING_NUMBER_PLACEHOLDER
-            loadCorrectableEntries()
-        } else {
-            transactionNumber = ""
-            refreshNextTransactionNumber()
-        }
+        transactionNumber = ""
+        refreshNextTransactionNumber()
+        if (isCorrecting) loadCorrectableEntries()
     }
 
     fun setEntryDate(date: Calendar) {
         _entryDate = date
-        if (entryId == null && !isCorrecting) refreshNextTransactionNumber()
+        if (entryId == null) refreshNextTransactionNumber()
     }
 
     fun addLine() {
@@ -172,11 +166,15 @@ class JournalEntryViewModel : ViewModel() {
 
     private fun refreshNextTransactionNumber() {
         val entryDateIso = DATE_ONLY_ISO.format(_entryDate.time)
+        val requestedType = _journalType
         viewModelScope.launch {
             try {
-                val body = api.nextTransactionNumber(_journalType, entryDateIso).safeBody<NextTransactionNumberResponse>()
-                // Respons yang terlambat tidak boleh menimpa nomor mode Correcting.
-                if (!isCorrecting) transactionNumber = body.transactionNumber
+                val response = api.nextTransactionNumber(requestedType, entryDateIso)
+                // Permintaan yang ditolak tidak membawa nomor transaksi.
+                if (!response.status.isSuccess()) return@launch
+                val body = response.safeBody<NextTransactionNumberResponse>()
+                // Respons yang terlambat tidak boleh menimpa nomor tipe lain.
+                if (requestedType == _journalType) transactionNumber = body.transactionNumber
             } catch (t: Throwable) {
                 com.aumomobile.app.crashlog.AppLogger
                     .error("JournalEntryViewModel", "Error tertangkap", t)

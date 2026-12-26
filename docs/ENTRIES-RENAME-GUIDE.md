@@ -15,7 +15,7 @@ Tabel (daftar) memakai bentuk jamak "Entries". Input (form) memakai bentuk tungg
 ## Batasan
 
 - General Journal tidak diubah.
-- Route API, nilai `journalType` di backend (`"General"`, `"Adjusting"`), dan nama field JSON tidak diubah. `Correcting` hanya pilihan di form dan tidak dikirim sebagai `journalType`.
+- Route API, nilai `journalType` di backend (`"General"`, `"Adjusting"`), dan nama field JSON tidak diubah. `Correcting` hanya pilihan di form dan tidak disimpan sebagai `journalType`; ia hanya dikirim untuk pratinjau nomor `CE` (butir 39).
 - Semua input jurnal hanya melalui Journal Entry.
 - `BaseJournalReportActivity`, `JournalReportScreen`, dan `JournalReportViewModel` tetap, karena dipakai juga oleh General Journal.
 
@@ -87,7 +87,7 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 - [x] 36. Hapus folder `correctingentry/`, pendaftarannya di `AndroidManifest.xml`, serta `EXTRA_CORRECTING_ENTRY_ID`.
 - [x] 37. Menu `Corrections`: hapus item lama `Correcting Entry`, sisakan `Correcting Entries` yang membuka tabel. Ubah ikon `CorrectingEntry` menjadi `CorrectingEntries`.
 - [x] 38. `README.md`: hapus baris folder `correctingentry/` dan jelaskan bahwa koreksi diinput lewat `journalentry/`. Kerjakan bersama butir 19.
-- [ ] 39. Nomor transaksi `CE` ditampilkan saat tipe `Correcting` dipilih (bukan `CE (dibuat saat disimpan)`), dan diperbarui saat tanggal diganti. Ambil dari `GET /journal-entry/next-transaction-number?journalType=Correcting`. Prasyarat di backend `aumo-finance`: `NextTransactionNumberQueryValidator` saat ini hanya menerima `General` dan `Adjusting`, sehingga harus menerima `Correcting` untuk route ini. Nomor ini pratinjau; nomor final ditetapkan saat disimpan.
+- [x] 39. Nomor transaksi `CE` ditampilkan saat tipe `Correcting` dipilih (bukan `CE (dibuat saat disimpan)`), dan diperbarui saat tanggal diganti. Ambil dari `GET /journal-entry/next-transaction-number?journalType=Correcting`. Prasyarat di backend `aumo-finance`: `NextTransactionNumberQueryValidator` saat ini hanya menerima `General` dan `Adjusting`, sehingga harus menerima `Correcting` untuk route ini. Nomor ini pratinjau; nomor final ditetapkan saat disimpan.
 - [ ] 40. Isi entri terpilih hanya ditampilkan di card yang tidak dapat diedit, tidak disalin ke `Transaction Lines`. Ayat koreksi diisi pengguna mulai dari baris kosong. Menggantikan pembalikan baris otomatis pada butir 33.
 
 ## Keputusan
