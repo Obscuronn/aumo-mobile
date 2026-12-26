@@ -21,9 +21,6 @@ class JournalEntryActivity : ComponentActivity() {
     companion object {
         const val EXTRA_ENTRY_ID = "extra_entry_id"
 
-        // Id entri yang akan dikoreksi (mode Correcting Entry).
-        const val EXTRA_CORRECTING_ENTRY_ID = "extra_correcting_entry_id"
-
         // Jeda singkat agar Snackbar konfirmasi sempat terbaca sebelum
         // layar ditutup (Snackbar ikut hilang bersama Activity).
         private const val CLOSE_DELAY_MS = 1_200L
@@ -35,8 +32,7 @@ class JournalEntryActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val entryId = intent.getIntExtra(EXTRA_ENTRY_ID, -1).takeIf { it != -1 }
-        val correctingId = intent.getIntExtra(EXTRA_CORRECTING_ENTRY_ID, -1).takeIf { it != -1 }
-        viewModel.initFor(entryId, correctingId)
+        viewModel.initFor(entryId)
 
         setContent {
             val errorMessage = viewModel.errorMessage
@@ -51,7 +47,7 @@ class JournalEntryActivity : ComponentActivity() {
             LaunchedEffect(saveResult) {
                 if (saveResult != null) {
                     confirmationMessage =
-                        if (correctingId != null) {
+                        if (viewModel.isCorrecting) {
                             "Correcting entry ${saveResult.transactionNumber.orEmpty()} saved"
                         } else {
                             "Entry saved"
@@ -76,7 +72,7 @@ class JournalEntryActivity : ComponentActivity() {
                     JournalEntryScreen(
                         pageTitle =
                             when {
-                                correctingId != null || viewModel.journalType == "Correcting" -> "Correcting Entry"
+                                viewModel.isCorrecting -> "Correcting Entry"
                                 viewModel.journalType == "Adjusting" ->
                                     if (entryId != null) "Edit Adjusting Entry" else "Adjusting Entry"
                                 entryId != null -> "Edit Journal Entry"
@@ -100,16 +96,28 @@ class JournalEntryActivity : ComponentActivity() {
                         // supaya ketukan ganda tidak membuat entri duplikat.
                         onSubmit = { if (!isClosing) viewModel.save() },
                         notice =
-                            if (correctingId != null) {
-                                "Correcting entry baru (nomor CE) atas ${viewModel.correctingSourceNumber}. Entri asli tidak diubah. " +
+                            viewModel.correctingSource?.let {
+                                "Correcting entry baru (nomor CE) atas ${it.transactionNumber}. Entri asli tidak diubah. " +
                                     "Baris di bawah membalik entri asli (debit dan kredit ditukar); sesuaikan atau tambahkan " +
                                     "baris pencatatan yang benar, lalu simpan."
+                            },
+                        journalTypes = viewModel.journalTypeOptions,
+                        reason = if (viewModel.isCorrecting) viewModel.correctionReason else null,
+                        onReasonChange = { viewModel.updateCorrectionReason(it) },
+                        correctionSection =
+                            if (viewModel.isCorrecting) {
+                                {
+                                    CorrectionSourceSection(
+                                        entries = viewModel.correctableEntries,
+                                        selected = viewModel.correctingSource,
+                                        isLoading = viewModel.isLoadingCorrectable,
+                                        isPeriodClosed = viewModel.isCorrectingPeriodClosed,
+                                        onSelect = { viewModel.selectCorrectingSource(it) },
+                                    )
+                                }
                             } else {
                                 null
                             },
-                        journalTypeEditable = correctingId == null,
-                        reason = if (correctingId != null) viewModel.correctionReason else null,
-                        onReasonChange = { viewModel.updateCorrectionReason(it) },
                     )
                     SnackbarMessageHost(
                         message = confirmationMessage ?: errorMessage,

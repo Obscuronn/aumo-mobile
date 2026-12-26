@@ -83,9 +83,10 @@ fun JournalEntryScreen(
     onCancel: () -> Unit,
     onSubmit: () -> Unit,
     notice: String? = null,
-    journalTypeEditable: Boolean = true,
+    journalTypes: List<String>,
     reason: String? = null,
     onReasonChange: (String) -> Unit = {},
+    correctionSection: (@Composable () -> Unit)? = null,
 ) {
     Scaffold(containerColor = AumoColors.Background) { innerPadding ->
         Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
@@ -118,10 +119,14 @@ fun JournalEntryScreen(
                         onEntryDateClick = onEntryDateClick,
                         transactionNumber = transactionNumber,
                         isEditable = isEditable,
-                        journalTypeEditable = journalTypeEditable,
+                        journalTypes = journalTypes,
                         reason = reason,
                         onReasonChange = onReasonChange,
                     )
+                }
+
+                if (correctionSection != null) {
+                    item { correctionSection() }
                 }
 
                 item {
@@ -172,7 +177,7 @@ fun JournalEntryScreen(
     }
 }
 
-// Catatan informasi netral (mis. petunjuk mode Correcting Entry).
+// Catatan informasi netral (mis. petunjuk tipe Correcting).
 @Composable
 private fun InfoNotice(text: String) {
     Row(
@@ -230,11 +235,10 @@ private fun JournalDetailsCard(
     onEntryDateClick: () -> Unit,
     transactionNumber: String,
     isEditable: Boolean,
-    journalTypeEditable: Boolean,
+    journalTypes: List<String>,
     reason: String?,
     onReasonChange: (String) -> Unit,
 ) {
-    val typeEditable = isEditable && journalTypeEditable
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
@@ -247,15 +251,15 @@ private fun JournalDetailsCard(
             FieldLabel("Journal Type")
             var expanded by remember { mutableStateOf(false) }
             ExposedDropdownMenuBox(
-                expanded = expanded && typeEditable,
-                onExpandedChange = { if (typeEditable) expanded = it },
+                expanded = expanded && isEditable,
+                onExpandedChange = { if (isEditable) expanded = it },
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 OutlinedTextField(
                     value = journalType,
                     onValueChange = {},
                     readOnly = true,
-                    enabled = typeEditable,
+                    enabled = isEditable,
                     trailingIcon = { TablerIcon(TablerIcons.Selector, tint = AumoColors.TextSecondary, size = AumoDimens.IconSmall) },
                     colors = journalFieldColors(),
                     shape = RoundedCornerShape(8.dp),
@@ -265,11 +269,11 @@ private fun JournalDetailsCard(
                 // — API itu baru ada di Material3 1.3.0+, project ini masih di 1.2.1
                 // lewat compose-bom 2024.05.00).
                 DropdownMenu(
-                    expanded = expanded && typeEditable,
+                    expanded = expanded && isEditable,
                     onDismissRequest = { expanded = false },
                     modifier = Modifier.background(AumoColors.SurfaceElevated),
                 ) {
-                    JournalEntryViewModel.JOURNAL_TYPES.forEach { option ->
+                    journalTypes.forEach { option ->
                         DropdownMenuItem(
                             text = { Text(option, color = AumoColors.TextPrimary) },
                             onClick = {
@@ -321,7 +325,7 @@ private fun JournalDetailsCard(
                 fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             )
 
-            // --- Keterangan koreksi (hanya mode Correcting Entry) ---
+            // --- Keterangan koreksi (hanya tipe Correcting) ---
             if (reason != null) {
                 FieldLabel("Reason")
                 OutlinedTextField(
@@ -339,7 +343,7 @@ private fun JournalDetailsCard(
 }
 
 @Composable
-private fun FieldLabel(text: String) {
+internal fun FieldLabel(text: String) {
     Text(
         text = text,
         color = AumoColors.TextSecondary,
@@ -349,7 +353,7 @@ private fun FieldLabel(text: String) {
 }
 
 @Composable
-private fun journalFieldColors() =
+internal fun journalFieldColors() =
     OutlinedTextFieldDefaults.colors(
         focusedContainerColor = AumoColors.Background,
         unfocusedContainerColor = AumoColors.Background,

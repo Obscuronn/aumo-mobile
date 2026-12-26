@@ -4,13 +4,13 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.aumomobile.app.correctingentry.CorrectingEntryPickerActivity
 import com.aumomobile.app.reports.financials.cashflow.CashFlowActivity
 import com.aumomobile.app.reports.financials.closingentries.ClosingEntriesActivity
 import com.aumomobile.app.reports.financials.financialposition.FinancialPositionActivity
 import com.aumomobile.app.reports.financials.incomestatement.IncomeStatementActivity
 import com.aumomobile.app.reports.financials.retainedearnings.RetainedEarningsActivity
 import com.aumomobile.app.reports.journals.AdjustingEntriesActivity
+import com.aumomobile.app.reports.journals.CorrectingEntriesActivity
 import com.aumomobile.app.reports.ledgers.permanent.GeneralLedgerPermanentActivity
 import com.aumomobile.app.reports.ledgers.temporary.GeneralLedgerTemporaryActivity
 import com.aumomobile.app.reports.trialbalances.adjusted.AdjustedTrialBalanceActivity
@@ -95,8 +95,8 @@ class ReportsMenuActivity : ComponentActivity() {
                 title = "Corrections",
                 items =
                     listOf(
-                        ReportMenuItem("Correcting Entry", ReportMenuIcons.CorrectingEntry) {
-                            open(CorrectingEntryPickerActivity::class.java)
+                        ReportMenuItem("Correcting Entries", ReportMenuIcons.CorrectingEntries) {
+                            open(CorrectingEntriesActivity::class.java)
                         },
                     ),
             ),

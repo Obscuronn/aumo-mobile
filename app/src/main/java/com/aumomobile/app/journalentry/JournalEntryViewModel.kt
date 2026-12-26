@@ -10,7 +10,15 @@ import com.aumomobile.app.coa.Account
 import com.aumomobile.app.coa.AccountsResponse
 import com.aumomobile.app.coa.CoaApi
 import com.aumomobile.app.network.safeBody
+import com.aumomobile.app.reports.journals.JournalReportApi
+import com.aumomobile.app.reports.journals.JournalReportEntry
+import com.aumomobile.app.reports.journals.JournalReportResponse
+import io.ktor.client.statement.HttpResponse
 import io.ktor.http.isSuccess
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -26,9 +34,13 @@ import java.util.Locale
 class JournalEntryViewModel : ViewModel() {
     private val api = JournalApi()
     private val coaApi = CoaApi()
+    private val reportApi = JournalReportApi()
+    private var correctableJob: Job? = null
 
     companion object {
-        val JOURNAL_TYPES = listOf("General", "Adjusting")
+        // Hanya pilihan di form; tidak pernah dikirim sebagai journalType.
+        const val CORRECTING_TYPE = "Correcting"
+        val JOURNAL_TYPES = listOf("General", "Adjusting", CORRECTING_TYPE)
         private val DATE_ONLY_ISO = SimpleDateFormat("yyyy-MM-dd'T'00:00:00", Locale.US)
         private val REASON_DATE = SimpleDateFormat("dd MMM yyyy", Locale("in", "ID"))
 
@@ -65,25 +77,29 @@ class JournalEntryViewModel : ViewModel() {
     var updateResult: Boolean? by mutableStateOf(null)
         private set
 
-    // --- Mode Correcting Entry ---
-    // Id entri sumber yang dikoreksi; null berarti form biasa (create/edit).
-    var correctingSourceId: Int? = null
+    // --- Tipe Correcting ---
+    // Entri General dan Adjusting periode terpilih yang dapat dikoreksi.
+    var correctableEntries: List<JournalReportEntry> by mutableStateOf(emptyList())
         private set
-    var correctingSourceNumber: String by mutableStateOf("")
+    var correctingSource: JournalReportEntry? by mutableStateOf(null)
+        private set
+    var isLoadingCorrectable: Boolean by mutableStateOf(false)
+        private set
+    var isCorrectingPeriodClosed: Boolean by mutableStateOf(false)
         private set
 
     // Keterangan koreksi; default "To correct entry of {tanggal entri yang dikoreksi}".
     var correctionReason: String by mutableStateOf("")
         private set
-    val isCorrecting: Boolean get() = correctingSourceId != null
+    val isCorrecting: Boolean get() = journalType == CORRECTING_TYPE
+
+    // Pilihan Correcting disembunyikan saat mengedit entri lama.
+    val journalTypeOptions: List<String>
+        get() = if (entryId == null) JOURNAL_TYPES else JOURNAL_TYPES - CORRECTING_TYPE
 
     fun updateCorrectionReason(value: String) {
         correctionReason = value.take(MAX_REASON_LENGTH)
     }
-
-    // Penjaga rotasi layar: Activity memanggil initFor() di setiap onCreate,
-    // sehingga baris hasil edit pengguna tidak boleh ditimpa ulang.
-    private var correctionInitialized = false
 
     // Dipanggil oleh Activity setelah menampilkan Snackbar/navigasi, supaya
     // sinyal ini tidak "nyangkut" dan terpicu ulang tiap recomposition
@@ -100,23 +116,27 @@ class JournalEntryViewModel : ViewModel() {
         updateResult = null
     }
 
-    fun initFor(
-        entryId: Int?,
-        correctingSourceId: Int? = null,
-    ) {
+    fun initFor(entryId: Int?) {
         this.entryId = entryId
-        this.correctingSourceId = correctingSourceId
         loadActiveAccounts()
         when {
             entryId != null -> loadById(entryId)
-            correctingSourceId != null -> if (!correctionInitialized) loadCorrectionSource(correctingSourceId)
-            else -> refreshNextTransactionNumber()
+            !isCorrecting -> refreshNextTransactionNumber()
         }
     }
 
     fun setJournalType(type: String) {
+        if (type == _journalType) return
+        if (isCorrecting) clearCorrection()
         _journalType = type
-        if (entryId == null && !isCorrecting) refreshNextTransactionNumber()
+        if (entryId != null) return
+        if (isCorrecting) {
+            transactionNumber = CORRECTING_NUMBER_PLACEHOLDER
+            loadCorrectableEntries()
+        } else {
+            transactionNumber = ""
+            refreshNextTransactionNumber()
+        }
     }
 
     fun setEntryDate(date: Calendar) {
@@ -155,7 +175,8 @@ class JournalEntryViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 val body = api.nextTransactionNumber(_journalType, entryDateIso).safeBody<NextTransactionNumberResponse>()
-                transactionNumber = body.transactionNumber
+                // Respons yang terlambat tidak boleh menimpa nomor mode Correcting.
+                if (!isCorrecting) transactionNumber = body.transactionNumber
             } catch (t: Throwable) {
                 com.aumomobile.app.crashlog.AppLogger
                     .error("JournalEntryViewModel", "Error tertangkap", t)
@@ -195,41 +216,54 @@ class JournalEntryViewModel : ViewModel() {
         if (lines.isEmpty()) lines.add(JournalLineDraft())
     }
 
-    // Correcting Entry: entri sumber dimuat lalu dibalik (debit <-> kredit)
-    // sebagai baris awal. Pengguna menyesuaikan/menambah baris pencatatan yang
-    // benar, lalu disimpan lewat POST /journal-entry/{id}/correcting-entry.
-    // Entri sumber tidak pernah diubah; backend membuat entri baru bernomor CE.
-    private fun loadCorrectionSource(id: Int) {
-        viewModelScope.launch {
-            try {
-                val source = api.getById(id).safeBody<JournalEntryDetailResponse>().entry
-                if (source == null) {
-                    errorMessage = "Entri yang akan dikoreksi tidak ditemukan."
-                    return@launch
+    private fun loadCorrectableEntries() {
+        correctableJob?.cancel()
+        correctableJob =
+            viewModelScope.launch {
+                isLoadingCorrectable = true
+                try {
+                    val general = fetchJournal { reportApi.getGeneralJournal() }
+                    val adjusting = fetchJournal { reportApi.getAdjustingEntries() }
+                    correctableEntries =
+                        (general?.entries.orEmpty() + adjusting?.entries.orEmpty())
+                            .sortedWith(compareByDescending<JournalReportEntry> { it.entryDate }.thenByDescending { it.id })
+                    isCorrectingPeriodClosed = (general ?: adjusting)?.isPeriodClosed ?: false
+                    if (general == null || adjusting == null) {
+                        errorMessage = "Daftar entri gagal dimuat sebagian atau seluruhnya."
+                    }
+                } catch (c: CancellationException) {
+                    throw c
+                } catch (t: Throwable) {
+                    com.aumomobile.app.crashlog.AppLogger
+                        .error("JournalEntryViewModel", "Error tertangkap", t)
+                    correctableEntries = emptyList()
+                    errorMessage = t.message ?: "Koneksi gagal"
                 }
-                bindCorrectionSource(source)
-            } catch (t: Throwable) {
-                com.aumomobile.app.crashlog.AppLogger
-                    .error("JournalEntryViewModel", "Error tertangkap", t)
-                errorMessage = t.message ?: "Koneksi gagal"
+                isLoadingCorrectable = false
             }
-        }
     }
 
-    private fun bindCorrectionSource(source: JournalEntryDetail) {
-        // Tipe mengikuti entri sumber (ditetapkan backend, tidak dapat diubah di form).
-        _journalType = JOURNAL_TYPES.firstOrNull { it == source.journalType } ?: JOURNAL_TYPES.first()
-        _entryDate = Calendar.getInstance()
-        correctingSourceNumber = source.transactionNumber
-        transactionNumber = CORRECTING_NUMBER_PLACEHOLDER
+    // Mengembalikan null bila respons gagal atau bukan JSON yang valid.
+    private suspend fun fetchJournal(call: suspend () -> HttpResponse): JournalReportResponse? {
+        val response = call()
+        val body = runCatching { response.safeBody<JournalReportResponse>() }.getOrNull()
+        // runCatching ikut menelan CancellationException; pastikan pembatalan tetap berlaku.
+        currentCoroutineContext().ensureActive()
+        return body?.takeIf { response.status.isSuccess() && it.success }
+    }
+
+    // Baris entri terpilih dibalik (debit <-> kredit) sebagai baris awal. Entri
+    // sumber tidak pernah diubah; backend membuat entri baru bernomor CE.
+    fun selectCorrectingSource(source: JournalReportEntry) {
+        correctingSource = source
+        val datePart = source.entryDate.substringBefore("T")
         val sourceDateLabel =
             runCatching {
-                val parsed = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).parse(source.entryDate.substringBefore("."))
-                REASON_DATE.format(parsed!!)
-            }.getOrDefault(source.entryDate.substringBefore("T"))
+                REASON_DATE.format(SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(datePart)!!)
+            }.getOrDefault(datePart)
         correctionReason = "To correct entry of $sourceDateLabel".take(MAX_REASON_LENGTH)
         lines.clear()
-        source.lines.sortedBy { it.lineOrder }.forEach { l ->
+        source.lines.orEmpty().sortedBy { it.lineOrder }.forEach { l ->
             lines.add(
                 JournalLineDraft(
                     accountId = l.accountId,
@@ -240,7 +274,17 @@ class JournalEntryViewModel : ViewModel() {
             )
         }
         if (lines.isEmpty()) lines.add(JournalLineDraft())
-        correctionInitialized = true
+    }
+
+    private fun clearCorrection() {
+        correctableJob?.cancel()
+        isLoadingCorrectable = false
+        correctionReason = ""
+        if (correctingSource == null) return
+        correctingSource = null
+        lines.clear()
+        lines.add(JournalLineDraft())
+        lines.add(JournalLineDraft())
     }
 
     // Nilai existing dari API berupa Double (mis. 150000.0) — dikonversi ke
@@ -251,6 +295,11 @@ class JournalEntryViewModel : ViewModel() {
         // Keseimbangan debit/kredit dan aturan jurnal lainnya divalidasi backend
         // (JournalEntryValidatorBase); pesan penolakannya tampil lewat errorMessage.
         // Pengecekan akun di bawah hanya penjaga pembentukan payload (accountId!!).
+        val source = correctingSource
+        if (isCorrecting && source == null) {
+            errorMessage = "Pilih entri yang akan dikoreksi."
+            return
+        }
         if (lines.any { it.accountId == null }) {
             errorMessage = "Setiap baris harus memilih akun."
             return
@@ -263,14 +312,13 @@ class JournalEntryViewModel : ViewModel() {
                 JournalLine(l.accountId!!, l.description.ifBlank { null }, l.debitAmount(), l.creditAmount(), index)
             }
 
-        val sourceId = correctingSourceId
-        if (sourceId != null) {
+        if (isCorrecting && source != null) {
             val reason = correctionReason.trim()
             if (reason.isEmpty()) {
                 errorMessage = "Keterangan koreksi wajib diisi."
                 return
             }
-            createCorrecting(sourceId, CreateCorrectingEntryRequest(entryDateIso, reason, apiLines))
+            createCorrecting(source.id, CreateCorrectingEntryRequest(entryDateIso, reason, apiLines))
             return
         }
 

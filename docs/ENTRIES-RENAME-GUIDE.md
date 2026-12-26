@@ -79,14 +79,14 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 
 ### Input Correcting lewat Journal Entry (keputusan B4)
 
-- [ ] 31. `journalentry/`: tambah `Correcting` pada pilihan Journal Type. Pilihan ini disembunyikan saat mengedit entri lama.
-- [ ] 32. Saat `Correcting` dipilih, tampilkan field `Entry to Correct` berupa dropdown berisi nomor transaksi yang tersedia (entri General dan Adjusting periode terpilih). Pindahkan logika pemuatan dari `CorrectingEntryPickerViewModel` ke `journalentry/`. Entri yang dikoreksi ditampilkan hanya dalam bentuk card yang tidak dapat diedit, di bawah card Journal Type/Entry Date/Transaction Number dan di atas daftar ayat jurnal (`Transaction Lines`).
-- [ ] 33. Setelah entri dipilih, pakai logika koreksi yang sudah ada (baris dibalik, keterangan, nomor `CE`, `POST /journal-entry/{id}/correcting-entry`). Tombol `Save` menolak jika entri belum dipilih.
-- [ ] 34. Saat tipe diganti dari `Correcting`, kosongkan entri terpilih, keterangan, dan baris hasil koreksi.
-- [ ] 35. Tampilkan peringatan periode ditutup dari picker lama di form Journal Entry.
-- [ ] 36. Hapus folder `correctingentry/`, pendaftarannya di `AndroidManifest.xml`, serta `EXTRA_CORRECTING_ENTRY_ID`.
-- [ ] 37. Menu `Corrections`: hapus item lama `Correcting Entry`, sisakan `Correcting Entries` yang membuka tabel. Ubah ikon `CorrectingEntry` menjadi `CorrectingEntries`.
-- [ ] 38. `README.md`: hapus baris folder `correctingentry/` dan jelaskan bahwa koreksi diinput lewat `journalentry/`. Kerjakan bersama butir 19.
+- [x] 31. `journalentry/`: tambah `Correcting` pada pilihan Journal Type. Pilihan ini disembunyikan saat mengedit entri lama.
+- [x] 32. Saat `Correcting` dipilih, tampilkan field `Entry to Correct` berupa dropdown berisi nomor transaksi yang tersedia (entri General dan Adjusting periode terpilih). Pindahkan logika pemuatan dari `CorrectingEntryPickerViewModel` ke `journalentry/`. Entri yang dikoreksi ditampilkan hanya dalam bentuk card yang tidak dapat diedit, di bawah card Journal Type/Entry Date/Transaction Number dan di atas daftar ayat jurnal (`Transaction Lines`).
+- [x] 33. Setelah entri dipilih, pakai logika koreksi yang sudah ada (baris dibalik, keterangan, nomor `CE`, `POST /journal-entry/{id}/correcting-entry`). Tombol `Save` menolak jika entri belum dipilih.
+- [x] 34. Saat tipe diganti dari `Correcting`, kosongkan entri terpilih, keterangan, dan baris hasil koreksi.
+- [x] 35. Tampilkan peringatan periode ditutup dari picker lama di form Journal Entry.
+- [x] 36. Hapus folder `correctingentry/`, pendaftarannya di `AndroidManifest.xml`, serta `EXTRA_CORRECTING_ENTRY_ID`.
+- [x] 37. Menu `Corrections`: hapus item lama `Correcting Entry`, sisakan `Correcting Entries` yang membuka tabel. Ubah ikon `CorrectingEntry` menjadi `CorrectingEntries`.
+- [x] 38. `README.md`: hapus baris folder `correctingentry/` dan jelaskan bahwa koreksi diinput lewat `journalentry/`. Kerjakan bersama butir 19.
 
 ## Keputusan
 
