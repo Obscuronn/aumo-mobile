@@ -51,6 +51,9 @@
             android:name=".reports.journals.AdjustingEntriesActivity"
             android:exported="false" />
         <activity
+            android:name=".reports.journals.CorrectingEntriesActivity"
+            android:exported="false" />
+        <activity
             android:name=".reports.ledgers.permanent.GeneralLedgerPermanentActivity"
             android:exported="false" />
         <activity

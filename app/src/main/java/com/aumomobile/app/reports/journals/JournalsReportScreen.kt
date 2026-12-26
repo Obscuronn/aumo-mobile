@@ -32,7 +32,7 @@ import java.util.Locale
 // nominal debit & kredit sengaja tidak sejajar.
 private const val CREDIT_INDENT = "        "
 
-// Label periode bawaan, satu untuk General Journal maupun Adjusting Entries.
+// Label periode bawaan, dipakai semua halaman jurnal.
 private const val DEFAULT_PERIOD_LABEL = "Belum ada periode dipilih"
 
 private val inputDateTimeFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
@@ -40,9 +40,10 @@ private val displayDateFormat = SimpleDateFormat("dd MMMM yyyy", Locale("in", "I
 private val displayTimestampFormat = SimpleDateFormat("dd/MM HH:mm", Locale("in", "ID"))
 
 /**
- * Halaman General Journal/Adjusting Entries (hanya tampilan baca; tanpa edit/hapus).
- * Dipakai bersama oleh GeneralJournalReportActivity dan
- * AdjustingEntriesActivity.
+ * Halaman General Journal, Adjusting Entries, dan Correcting Entries (hanya
+ * tampilan baca; tanpa edit/hapus). Dipakai bersama oleh
+ * GeneralJournalReportActivity, AdjustingEntriesActivity, dan
+ * CorrectingEntriesActivity.
  */
 @Composable
 fun JournalReportScreen(

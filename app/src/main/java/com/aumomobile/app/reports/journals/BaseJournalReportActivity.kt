@@ -10,9 +10,10 @@ import androidx.compose.ui.Modifier
 import com.aumomobile.app.ui.components.SnackbarMessageHost
 import com.aumomobile.app.ui.theme.AumoTheme
 
-// Host bersama untuk General Journal dan Adjusting Entries. Seluruh tampilan
+// Host bersama untuk General Journal, Adjusting Entries, dan Correcting
+// Entries. Seluruh tampilan
 // (JournalReportScreen), snackbar, dan state (JournalReportViewModel) dipakai
-// bersama, sehingga kedua halaman identik. Subclass hanya menentukan endpoint
+// bersama, sehingga ketiga halaman identik. Subclass hanya menentukan data
 // yang dimuat melalui loadJournal().
 abstract class BaseJournalReportActivity : ComponentActivity() {
     private val viewModel: JournalReportViewModel by viewModels()

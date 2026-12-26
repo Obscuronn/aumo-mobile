@@ -68,14 +68,14 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 - [x] 23. Hapus `reports/journals/ReversingJournalReportActivity.kt` dan pendaftarannya di `AndroidManifest.xml`.
 - [x] 24. Hapus `getReversingJournal()`, `REVERSING_JOURNAL_ENDPOINT`, dan `loadReversing()`.
 - [x] 25. Hapus komentar yang menyebut Reversing di `reports/journals/`.
-- [ ] 26. Cari kata `Reversing` di `app/` dan `README.md`, pastikan tidak tersisa (`RepeatMode.Reverse` bukan bagian dari ini).
+- [x] 26. Cari kata `Reversing` di `app/` dan `README.md`, pastikan tidak tersisa (`RepeatMode.Reverse` bukan bagian dari ini).
 
 ### Tabel Correcting Entries (keputusan B3)
 
-- [ ] 27. `JournalsReportViewModel.kt`: tambah `loadCorrectingEntries()`. Ambil data General dan Adjusting, saring `transactionNumber` berawalan `CE`, lalu urutkan menurut tanggal dan waktu dibuat. Jika salah satu gagal dimuat, tampilkan pesan.
-- [ ] 28. Buat `reports/journals/CorrectingEntriesActivity.kt` turunan `BaseJournalReportActivity`, sehingga bentuk tabel persis General Journal. Daftarkan di `AndroidManifest.xml`.
+- [x] 27. `JournalsReportViewModel.kt`: tambah `loadCorrectingEntries()`. Ambil data General dan Adjusting, saring `transactionNumber` berawalan `CE`, lalu urutkan menurut tanggal dan waktu dibuat. Jika salah satu gagal dimuat, tampilkan pesan.
+- [x] 28. Buat `reports/journals/CorrectingEntriesActivity.kt` turunan `BaseJournalReportActivity`, sehingga bentuk tabel persis General Journal. Daftarkan di `AndroidManifest.xml`.
 - ~~29. Menu `Correcting Entry` membuka picker lalu form input.~~ Dibatalkan, diganti butir 31–37.
-- [ ] 30. Perbarui komentar di `BaseJournalReportActivity.kt` dan `JournalsReportScreen.kt` agar mencakup Correcting Entries.
+- [x] 30. Perbarui komentar di `BaseJournalReportActivity.kt` dan `JournalsReportScreen.kt` agar mencakup Correcting Entries.
 
 ### Input Correcting lewat Journal Entry (keputusan B4)
 
