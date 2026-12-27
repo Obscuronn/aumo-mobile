@@ -57,6 +57,9 @@ object AumoColors {
     val TextMuted = Color(0xFF9C8FA6)
     val Border = Color(0xFF4A2E59)
 
+    // Latar splash, menyamai latar putih gambar splash_screen.
+    val SplashBackground = Color(0xFFFFFFFF)
+
     // Lencana status koneksi (latar terang).
     val ConnectedContainer = Color(0xFFDCFCE7)
     val ConnectedOutline = Color(0xFF86EFAC)
@@ -80,6 +83,32 @@ private val AumoDarkScheme =
         onSurfaceVariant = AumoColors.TextSecondary,
         error = AumoColors.Bad,
         outline = AumoColors.Border,
+        primaryContainer = AumoColors.Primary,
+        onPrimaryContainer = AumoColors.TextPrimary,
+        inversePrimary = AumoColors.Primary,
+        secondary = AumoColors.Primary,
+        onSecondary = AumoColors.TextPrimary,
+        secondaryContainer = AumoColors.Primary,
+        onSecondaryContainer = AumoColors.TextPrimary,
+        tertiary = AumoColors.Primary,
+        onTertiary = AumoColors.TextPrimary,
+        tertiaryContainer = AumoColors.Primary,
+        onTertiaryContainer = AumoColors.TextPrimary,
+        surfaceTint = AumoColors.Primary,
+        inverseSurface = AumoColors.SurfaceElevated,
+        inverseOnSurface = AumoColors.TextPrimary,
+        onError = AumoColors.TextPrimary,
+        errorContainer = AumoColors.Bad,
+        onErrorContainer = AumoColors.TextPrimary,
+        outlineVariant = AumoColors.Border,
+        scrim = AumoColors.Background,
+        surfaceBright = AumoColors.SurfaceElevated,
+        surfaceDim = AumoColors.Background,
+        surfaceContainerLowest = AumoColors.Background,
+        surfaceContainerLow = AumoColors.Surface,
+        surfaceContainer = AumoColors.SurfaceElevated,
+        surfaceContainerHigh = AumoColors.Surface,
+        surfaceContainerHighest = AumoColors.SurfaceElevated,
     )
 
 @Composable
