@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.aumomobile.app.core.CurrencyFormatter
+import com.aumomobile.app.ui.components.aumoSwitchColors
 import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
@@ -222,7 +223,7 @@ private fun AccountFormDialog(
                 if (existing != null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Active", color = AumoColors.TextPrimary, modifier = Modifier.weight(1f))
-                        Switch(checked = isActive, onCheckedChange = { isActive = it })
+                        Switch(checked = isActive, onCheckedChange = { isActive = it }, colors = aumoSwitchColors())
                     }
                 }
             }

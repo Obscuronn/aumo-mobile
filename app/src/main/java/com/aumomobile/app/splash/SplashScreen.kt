@@ -12,11 +12,11 @@ import com.aumomobile.app.ui.theme.AumoColors
 
 /**
  * Splash penuh (logo + atribusi) — bukan API splash minimalis Android 12+,
- * lihat catatan di SplashActivity. Latar putih dengan logo di tengah.
+ * lihat catatan di SplashActivity. Latar warna Background utama, logo di tengah.
  */
 @Composable
 fun SplashScreen() {
-    Surface(modifier = Modifier.fillMaxSize(), color = AumoColors.SplashBackground) {
+    Surface(modifier = Modifier.fillMaxSize(), color = AumoColors.Background) {
         Image(
             painter = painterResource(id = R.drawable.splash_screen),
             contentDescription = null,

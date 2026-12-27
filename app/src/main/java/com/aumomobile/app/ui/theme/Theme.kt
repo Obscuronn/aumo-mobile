@@ -57,9 +57,6 @@ object AumoColors {
     val TextMuted = Color(0xFF9C8FA6)
     val Border = Color(0xFF4A2E59)
 
-    // Latar splash, menyamai latar putih gambar splash_screen.
-    val SplashBackground = Color(0xFFFFFFFF)
-
     // Lencana status koneksi (latar terang).
     val ConnectedContainer = Color(0xFFDCFCE7)
     val ConnectedOutline = Color(0xFF86EFAC)
