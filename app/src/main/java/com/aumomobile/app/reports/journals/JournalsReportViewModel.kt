@@ -14,7 +14,7 @@ import kotlinx.coroutines.ensureActive
 
 // State Compose (mutableStateOf), bukan LiveData (lihat
 // JournalReportScreen.kt). Satu ViewModel dipakai oleh General Journal,
-// Adjusting Entries, dan Correcting Entries — beda endpoint dan saringan.
+// Adjusting Entries, dan Correcting Entries — beda endpoint.
 class JournalReportViewModel : ViewModel() {
     private val reportApi = JournalReportApi()
     private val flight = SingleFlight()
@@ -27,49 +27,32 @@ class JournalReportViewModel : ViewModel() {
         private set
 
     fun loadGeneral() {
-        fetch(listOf({ reportApi.getGeneralJournal() }))
+        fetch { reportApi.getGeneralJournal() }
     }
 
     fun loadAdjustingEntries() {
-        fetch(listOf({ reportApi.getAdjustingEntries() }))
+        fetch { reportApi.getAdjustingEntries() }
     }
 
-    // Backend belum punya route khusus: entri "CE" diambil dari data General
-    // dan Adjusting.
     fun loadCorrectingEntries() {
-        fetch(listOf({ reportApi.getGeneralJournal() }, { reportApi.getAdjustingEntries() })) { all ->
-            all
-                .filter { it.transactionNumber.startsWith("CE") }
-                .sortedWith(compareBy({ it.entryDate }, { it.createdAt }))
-        }
+        fetch { reportApi.getCorrectingEntries() }
     }
 
-    // Semua panggilan harus berhasil; jika satu gagal, tidak ada data sebagian
-    // yang ditampilkan.
-    private fun fetch(
-        calls: List<suspend () -> HttpResponse>,
-        select: (List<JournalReportEntry>) -> List<JournalReportEntry> = { it },
-    ) {
+    private fun fetch(call: suspend () -> HttpResponse) {
         flight.launch(viewModelScope) {
             try {
-                val collected = mutableListOf<JournalReportEntry>()
-                var periodName: String? = null
-                for (call in calls) {
-                    val response = call()
-                    val body = runCatching { response.safeBody<JournalReportResponse>() }.getOrNull()
-                    // runCatching ikut menelan CancellationException; pastikan pembatalan tetap berlaku.
-                    ensureActive()
-                    if (!response.status.isSuccess() || body == null || !body.success) {
-                        entries = emptyList()
-                        snackbarMessage = body?.message?.takeIf { it.isNotBlank() }
-                            ?: "Failed to load journal (${response.status.value})."
-                        return@launch
-                    }
-                    collected += body.entries.orEmpty()
-                    periodName = body.selectedPeriodName
+                val response = call()
+                val body = runCatching { response.safeBody<JournalReportResponse>() }.getOrNull()
+                // runCatching ikut menelan CancellationException; pastikan pembatalan tetap berlaku.
+                ensureActive()
+                if (response.status.isSuccess() && body?.success == true) {
+                    entries = body.entries.orEmpty()
+                    selectedPeriodName = body.selectedPeriodName
+                } else {
+                    entries = emptyList()
+                    snackbarMessage = body?.message?.takeIf { it.isNotBlank() }
+                        ?: "Failed to load journal (${response.status.value})."
                 }
-                entries = select(collected)
-                selectedPeriodName = periodName
             } catch (c: CancellationException) {
                 throw c
             } catch (t: Throwable) {

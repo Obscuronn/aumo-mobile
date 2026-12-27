@@ -97,9 +97,8 @@ class JournalEntryActivity : ComponentActivity() {
                         onSubmit = { if (!isClosing) viewModel.save() },
                         notice =
                             viewModel.correctingSource?.let {
-                                "Correcting entry baru (nomor CE) atas ${it.transactionNumber}. Entri asli tidak diubah. " +
-                                    "Baris di bawah membalik entri asli (debit dan kredit ditukar); sesuaikan atau tambahkan " +
-                                    "baris pencatatan yang benar, lalu simpan."
+                                "Correcting entry baru atas ${it.transactionNumber}. Entri asli tidak diubah. " +
+                                    "Isi ayat jurnal koreksi pada Transaction Lines, lalu simpan."
                             },
                         journalTypes = viewModel.journalTypeOptions,
                         reason = if (viewModel.isCorrecting) viewModel.correctionReason else null,

@@ -76,7 +76,7 @@ class JournalEntryViewModel : ViewModel() {
         private set
 
     // --- Tipe Correcting ---
-    // Entri General dan Adjusting periode terpilih yang dapat dikoreksi.
+    // Entri General, Adjusting, dan Correcting periode terpilih yang dapat dikoreksi.
     var correctableEntries: List<JournalReportEntry> by mutableStateOf(emptyList())
         private set
     var correctingSource: JournalReportEntry? by mutableStateOf(null)
@@ -130,7 +130,10 @@ class JournalEntryViewModel : ViewModel() {
         if (entryId != null) return
         transactionNumber = ""
         refreshNextTransactionNumber()
-        if (isCorrecting) loadCorrectableEntries()
+        if (isCorrecting) {
+            resetLines()
+            loadCorrectableEntries()
+        }
     }
 
     fun setEntryDate(date: Calendar) {
@@ -222,11 +225,12 @@ class JournalEntryViewModel : ViewModel() {
                 try {
                     val general = fetchJournal { reportApi.getGeneralJournal() }
                     val adjusting = fetchJournal { reportApi.getAdjustingEntries() }
+                    val correcting = fetchJournal { reportApi.getCorrectingEntries() }
                     correctableEntries =
-                        (general?.entries.orEmpty() + adjusting?.entries.orEmpty())
+                        (general?.entries.orEmpty() + adjusting?.entries.orEmpty() + correcting?.entries.orEmpty())
                             .sortedWith(compareByDescending<JournalReportEntry> { it.entryDate }.thenByDescending { it.id })
-                    isCorrectingPeriodClosed = (general ?: adjusting)?.isPeriodClosed ?: false
-                    if (general == null || adjusting == null) {
+                    isCorrectingPeriodClosed = (general ?: adjusting ?: correcting)?.isPeriodClosed ?: false
+                    if (general == null || adjusting == null || correcting == null) {
                         errorMessage = "Daftar entri gagal dimuat sebagian atau seluruhnya."
                     }
                 } catch (c: CancellationException) {
@@ -250,8 +254,8 @@ class JournalEntryViewModel : ViewModel() {
         return body?.takeIf { response.status.isSuccess() && it.success }
     }
 
-    // Baris entri terpilih dibalik (debit <-> kredit) sebagai baris awal. Entri
-    // sumber tidak pernah diubah; backend membuat entri baru bernomor CE.
+    // Entri terpilih hanya ditampilkan di card. Ayat koreksi diisi pengguna di
+    // Transaction Lines; entri sumber tidak pernah diubah.
     fun selectCorrectingSource(source: JournalReportEntry) {
         correctingSource = source
         val datePart = source.entryDate.substringBefore("T")
@@ -260,26 +264,17 @@ class JournalEntryViewModel : ViewModel() {
                 REASON_DATE.format(SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(datePart)!!)
             }.getOrDefault(datePart)
         correctionReason = "To correct entry of $sourceDateLabel".take(MAX_REASON_LENGTH)
-        lines.clear()
-        source.lines.orEmpty().sortedBy { it.lineOrder }.forEach { l ->
-            lines.add(
-                JournalLineDraft(
-                    accountId = l.accountId,
-                    description = "",
-                    debit = formatAmount(l.credit),
-                    credit = formatAmount(l.debit),
-                ),
-            )
-        }
-        if (lines.isEmpty()) lines.add(JournalLineDraft())
     }
 
     private fun clearCorrection() {
         correctableJob?.cancel()
         isLoadingCorrectable = false
         correctionReason = ""
-        if (correctingSource == null) return
         correctingSource = null
+        resetLines()
+    }
+
+    private fun resetLines() {
         lines.clear()
         lines.add(JournalLineDraft())
         lines.add(JournalLineDraft())

@@ -15,7 +15,7 @@ Tabel (daftar) memakai bentuk jamak "Entries". Input (form) memakai bentuk tungg
 ## Batasan
 
 - General Journal tidak diubah.
-- Route API, nilai `journalType` di backend (`"General"`, `"Adjusting"`), dan nama field JSON tidak diubah. `Correcting` hanya pilihan di form dan tidak disimpan sebagai `journalType`; ia hanya dikirim untuk pratinjau nomor `CE` (butir 39).
+- Route API, nilai `journalType` di backend (`"General"`, `"Adjusting"`), dan nama field JSON tidak diubah. Sejak butir 41, `Correcting` adalah `journalType` tersendiri di backend.
 - Semua input jurnal hanya melalui Journal Entry.
 - `BaseJournalReportActivity`, `JournalReportScreen`, dan `JournalReportViewModel` tetap, karena dipakai juga oleh General Journal.
 
@@ -88,7 +88,8 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 - [x] 37. Menu `Corrections`: hapus item lama `Correcting Entry`, sisakan `Correcting Entries` yang membuka tabel. Ubah ikon `CorrectingEntry` menjadi `CorrectingEntries`.
 - [x] 38. `README.md`: hapus baris folder `correctingentry/` dan jelaskan bahwa koreksi diinput lewat `journalentry/`. Kerjakan bersama butir 19.
 - [x] 39. Nomor transaksi `CE` ditampilkan saat tipe `Correcting` dipilih (bukan `CE (dibuat saat disimpan)`), dan diperbarui saat tanggal diganti. Ambil dari `GET /journal-entry/next-transaction-number?journalType=Correcting`. Prasyarat di backend `aumo-finance`: `NextTransactionNumberQueryValidator` saat ini hanya menerima `General` dan `Adjusting`, sehingga harus menerima `Correcting` untuk route ini. Nomor ini pratinjau; nomor final ditetapkan saat disimpan.
-- [ ] 40. Isi entri terpilih hanya ditampilkan di card yang tidak dapat diedit, tidak disalin ke `Transaction Lines`. Ayat koreksi diisi pengguna mulai dari baris kosong. Menggantikan pembalikan baris otomatis pada butir 33.
+- [x] 40. Isi entri terpilih hanya ditampilkan di card yang tidak dapat diedit, tidak disalin ke `Transaction Lines`. Ayat koreksi diisi pengguna mulai dari baris kosong. Menggantikan pembalikan baris otomatis pada butir 33.
+- [x] 41. Backend: `journalType` `Correcting` tersendiri beserta route `GET /reports/journals/correcting`. Tabel Correcting Entries dan dropdown `Entry to Correct` memakai route tersebut. Koreksi periode lalu cukup dijelaskan pada keterangan; periode tertutup tidak disentuh.
 
 ## Keputusan
 
