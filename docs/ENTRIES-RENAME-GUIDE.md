@@ -54,7 +54,7 @@ Semua path di bawah relatif terhadap `app/src/main/java/com/aumomobile/app/`, ke
 
 - [x] 18. Perbarui komentar kode yang masih memakai nama lama.
 - [x] 19. `README.md`: perbarui nama folder dan istilah.
-- [ ] 20. Jalankan `./gradlew compileDebugSources` dan `./gradlew ktlintCheck` setelah semua butir lain selesai.
+- [x] 20. Jalankan `./gradlew compileDebugSources` dan `./gradlew ktlintCheck` setelah semua butir lain selesai.
 
 ## F. Temuan
 
@@ -96,4 +96,4 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 - [x] B1. Benar: Closing Entry dihitung otomatis oleh backend dan tidak disimpan sebagai entri. Form input tidak dibuat.
 - [x] B2. Semua Reversing Entries di aplikasi mobile dihapus (butir 22–26). Backend `aumo-finance` tidak diubah.
 - [x] B3. Correcting Entries harus berisi hasil koreksi (nomor `CE`) dengan bentuk tabel seperti General Journal (butir 27, 28, 30). Sejak butir 41, data diambil dari route khusus `GET /reports/journals/correcting`.
-- B4. Akses input Correcting sama dengan Adjusting, yaitu melalui Journal Entry. Alur lama (menu dan picker terpisah) salah dan dihapus (butir 31–37).
+- [x] B4. Akses input Correcting sama dengan Adjusting, yaitu melalui Journal Entry. Alur lama (menu dan picker terpisah) salah dan dihapus (butir 31–37).
