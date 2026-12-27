@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -40,7 +39,7 @@ internal fun JournalEntryButton(
         TablerIcon(
             TablerIcons.FilePlus,
             modifier = Modifier.clearAndSetSemantics {},
-            tint = Color.White,
+            tint = AumoColors.TextPrimary,
             size = 28.dp,
         )
     }

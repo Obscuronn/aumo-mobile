@@ -91,9 +91,9 @@ fun PeriodsScreen(
                         ).fillMaxWidth()
                         .heightIn(min = AumoDimens.ButtonHeight),
             ) {
-                TablerIcon(TablerIcons.CirclePlus, tint = Color.White, size = 16.dp)
+                TablerIcon(TablerIcons.CirclePlus, tint = AumoColors.TextPrimary, size = 16.dp)
                 Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
-                Text("Open New Period", color = Color.White, fontWeight = FontWeight.Bold)
+                Text("Open New Period", color = AumoColors.TextPrimary, fontWeight = FontWeight.Bold)
             }
 
             if (periods.isEmpty()) {
@@ -163,7 +163,7 @@ private fun PeriodCard(
                 ) {
                     Text(
                         text = if (period.isClosed) "Closed" else "Open",
-                        color = Color.White,
+                        color = AumoColors.TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     )

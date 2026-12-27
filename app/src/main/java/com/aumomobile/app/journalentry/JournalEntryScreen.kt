@@ -42,7 +42,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -148,9 +147,9 @@ fun JournalEntryScreen(
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier.heightIn(min = AumoDimens.ButtonHeight),
                             ) {
-                                TablerIcon(TablerIcons.Plus, tint = Color.White, size = 14.dp)
+                                TablerIcon(TablerIcons.Plus, tint = AumoColors.TextPrimary, size = 14.dp)
                                 Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
-                                Text("Add Line", color = Color.White, fontSize = MaterialTheme.typography.labelMedium.fontSize)
+                                Text("Add Line", color = AumoColors.TextPrimary, fontSize = MaterialTheme.typography.labelMedium.fontSize)
                             }
                         }
                     }
@@ -555,7 +554,7 @@ private fun BottomActionBar(
                 shape = RoundedCornerShape(10.dp),
                 modifier = Modifier.weight(1f).heightIn(min = AumoDimens.ButtonHeight),
             ) {
-                Text(submitButtonText, color = Color.White, fontWeight = FontWeight.Bold)
+                Text(submitButtonText, color = AumoColors.TextPrimary, fontWeight = FontWeight.Bold)
             }
         }
     }
