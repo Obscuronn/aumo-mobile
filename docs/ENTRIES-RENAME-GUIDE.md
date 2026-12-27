@@ -94,6 +94,6 @@ Butir baru ditambahkan di sini dengan nomor lanjutan (21 dan seterusnya) setiap 
 ## Keputusan
 
 - [x] B1. Benar: Closing Entry dihitung otomatis oleh backend dan tidak disimpan sebagai entri. Form input tidak dibuat.
-- B2. Semua Reversing Entries di aplikasi mobile dihapus (butir 22–26). Backend `aumo-finance` tidak diubah.
-- B3. Correcting Entries harus berisi hasil koreksi (nomor `CE`) dengan bentuk tabel seperti General Journal (butir 27, 28, 30). Backend belum punya route khusus, tetapi data `CE` sudah ada di route General dan Adjusting.
+- [x] B2. Semua Reversing Entries di aplikasi mobile dihapus (butir 22–26). Backend `aumo-finance` tidak diubah.
+- [x] B3. Correcting Entries harus berisi hasil koreksi (nomor `CE`) dengan bentuk tabel seperti General Journal (butir 27, 28, 30). Sejak butir 41, data diambil dari route khusus `GET /reports/journals/correcting`.
 - B4. Akses input Correcting sama dengan Adjusting, yaitu melalui Journal Entry. Alur lama (menu dan picker terpisah) salah dan dihapus (butir 31–37).
