@@ -20,7 +20,7 @@ import com.aumomobile.app.reports.worksheet.WorksheetActivity
 import com.aumomobile.app.ui.theme.AumoTheme
 
 // Contents of the "Reports" icon on the Home floating bar. General Journal is NOT
-// included here because it has its own icon on that bar (see HomeFloatingBar).
+// included here because it has its own icon on that bar (see HomeBottomBar).
 class ReportsMenuActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -22,6 +22,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -200,18 +202,18 @@ private fun ActionChip(
     tint: Color,
     onClick: () -> Unit,
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier =
-            Modifier
-                .background(tint.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                .clickable(onClick = onClick)
-                .padding(AumoDimens.SpacingSmall, AumoDimens.SpacingSmall),
-    ) {
-        TablerIcon(icon, tint = tint, size = 14.dp)
-        Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
-        Text(label, color = tint, fontWeight = FontWeight.Bold, fontSize = MaterialTheme.typography.labelSmall.fontSize)
-    }
+    AssistChip(
+        onClick = onClick,
+        label = { Text(label, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall) },
+        leadingIcon = { TablerIcon(icon, size = 14.dp) },
+        colors =
+            AssistChipDefaults.assistChipColors(
+                containerColor = tint.copy(alpha = 0.15f),
+                labelColor = tint,
+                leadingIconContentColor = tint,
+            ),
+        border = null,
+    )
 }
 
 /**

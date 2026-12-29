@@ -1,11 +1,9 @@
 package com.aumomobile.app.reports.menu
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,16 +24,21 @@ import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -53,6 +56,7 @@ data class ReportMenuSection(
     val items: List<ReportMenuItem>,
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReportsMenuScreen(
     sections: List<ReportMenuSection>,
@@ -61,28 +65,20 @@ fun ReportsMenuScreen(
     Scaffold(
         containerColor = AumoColors.Background,
         topBar = {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(AumoColors.Background)
-                        .padding(horizontal = AumoDimens.SpacingSmall, vertical = AumoDimens.SpacingSmall),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconButton(onClick = onBackClick) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Kembali",
-                        tint = AumoColors.TextPrimary,
-                    )
-                }
-                Text(
-                    text = "Reports",
-                    color = AumoColors.TextPrimary,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                )
-            }
+            TopAppBar(
+                title = { Text("Reports", fontWeight = FontWeight.Bold) },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                    }
+                },
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = AumoColors.Background,
+                        titleContentColor = AumoColors.TextPrimary,
+                        navigationIconContentColor = AumoColors.TextPrimary,
+                    ),
+            )
         },
     ) { innerPadding ->
         LazyColumn(
@@ -102,12 +98,10 @@ fun ReportsMenuScreen(
                         fontSize = MaterialTheme.typography.labelMedium.fontSize,
                     )
                     Spacer(modifier = Modifier.padding(top = AumoDimens.SpacingSmall))
-                    Column(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(AumoColors.Surface),
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
                     ) {
                         section.items.forEachIndexed { index, item ->
                             ReportRow(item = item)
@@ -128,32 +122,19 @@ fun ReportsMenuScreen(
 
 @Composable
 private fun ReportRow(item: ReportMenuItem) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .clickable(onClick = item.onClick)
-                .padding(horizontal = AumoDimens.SpacingLarge, vertical = AumoDimens.SpacingLarge),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = item.icon,
-            contentDescription = null,
-            tint = AumoColors.Primary,
-            modifier = Modifier.padding(end = AumoDimens.SpacingLarge),
-        )
-        Text(
-            text = item.title,
-            color = AumoColors.TextPrimary,
-            fontSize = MaterialTheme.typography.bodyLarge.fontSize,
-            modifier = Modifier.weight(1f),
-        )
-        Icon(
-            imageVector = Icons.Outlined.ChevronRight,
-            contentDescription = null,
-            tint = AumoColors.TextMuted,
-        )
-    }
+    ListItem(
+        headlineContent = { Text(item.title) },
+        leadingContent = { Icon(item.icon, contentDescription = null) },
+        trailingContent = { Icon(Icons.Outlined.ChevronRight, contentDescription = null) },
+        colors =
+            ListItemDefaults.colors(
+                containerColor = AumoColors.Surface,
+                headlineColor = AumoColors.TextPrimary,
+                leadingIconColor = AumoColors.Primary,
+                trailingIconColor = AumoColors.TextMuted,
+            ),
+        modifier = Modifier.clickable(onClick = item.onClick),
+    )
 }
 
 object ReportMenuIcons {

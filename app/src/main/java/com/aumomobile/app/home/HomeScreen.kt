@@ -25,7 +25,7 @@ fun HomeScreen(
         containerColor = AumoColors.Background,
         topBar = { HomeTopBar(isDbConnected, onSettingsClick) },
         bottomBar = {
-            HomeFloatingBar(
+            HomeBottomBar(
                 onPeriodsClick = onPeriodsClick,
                 onCoaClick = onCoaClick,
                 onJournalEntryClick = onJournalEntryClick,
