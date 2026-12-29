@@ -1,17 +1,17 @@
 package com.aumomobile.app.reports.financials
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,28 +88,25 @@ fun ReportSectionTitle(text: String) {
 
 @Composable
 fun ReportDivider() {
-    Box(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(top = AumoDimens.SpacingSmall)
-                .height(1.dp)
-                .background(AumoColors.Border),
+    HorizontalDivider(
+        modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
+        color = AumoColors.Border,
     )
 }
 
 /** Kotak informasi singkat, dipakai mis. saat periode belum ditutup. */
 @Composable
 fun ReportInfoNote(text: String) {
-    Text(
-        text = text,
-        color = AumoColors.TextSecondary,
-        fontSize = MaterialTheme.typography.bodySmall.fontSize,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(top = AumoDimens.SpacingLarge)
-                .background(AumoColors.SurfaceElevated, RoundedCornerShape(8.dp))
-                .padding(AumoDimens.SpacingLarge),
-    )
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingLarge),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = AumoColors.SurfaceElevated),
+    ) {
+        Text(
+            text = text,
+            color = AumoColors.TextSecondary,
+            fontSize = MaterialTheme.typography.bodySmall.fontSize,
+            modifier = Modifier.padding(AumoDimens.SpacingLarge),
+        )
+    }
 }

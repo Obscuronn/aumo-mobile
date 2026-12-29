@@ -1,6 +1,5 @@
 package com.aumomobile.app.reports.journals
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -95,33 +96,32 @@ fun JournalReportScreen(
 
 @Composable
 private fun EntryCard(entry: JournalReportEntry) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(bottom = AumoDimens.SpacingSmall)
-                .background(AumoColors.Surface, RoundedCornerShape(8.dp))
-                .padding(AumoDimens.SpacingLarge),
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(bottom = AumoDimens.SpacingSmall),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = entry.transactionNumber,
-                color = AumoColors.TextPrimary,
-                fontSize = MaterialTheme.typography.bodySmall.fontSize,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = formatTimestampLabel(entry),
-                color = AumoColors.TextMuted,
-                fontSize = MaterialTheme.typography.labelSmall.fontSize,
-                modifier = Modifier.padding(end = AumoDimens.SpacingSmall),
-            )
-        }
+        Column(modifier = Modifier.padding(AumoDimens.SpacingLarge)) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = entry.transactionNumber,
+                    color = AumoColors.TextPrimary,
+                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = formatTimestampLabel(entry),
+                    color = AumoColors.TextMuted,
+                    fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                    modifier = Modifier.padding(end = AumoDimens.SpacingSmall),
+                )
+            }
 
-        Spacer(modifier = Modifier.height(AumoDimens.SpacingSmall))
+            Spacer(modifier = Modifier.height(AumoDimens.SpacingSmall))
 
-        entry.lines.orEmpty().sortedBy { it.lineOrder }.forEach { line ->
-            JournalLineRow(line)
+            entry.lines.orEmpty().sortedBy { it.lineOrder }.forEach { line ->
+                JournalLineRow(line)
+            }
         }
     }
 }

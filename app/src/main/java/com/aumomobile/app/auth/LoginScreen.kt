@@ -1,7 +1,6 @@
 package com.aumomobile.app.auth
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +13,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
@@ -80,85 +81,89 @@ fun LoginScreen(
                 modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
             )
 
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(top = 40.dp)
-                        .background(AumoColors.Surface, RoundedCornerShape(16.dp))
-                        .padding(20.dp),
+            Card(
+                modifier = Modifier.fillMaxWidth().padding(top = 40.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
             ) {
-                Text("Email", color = AumoColors.TextMuted, fontSize = MaterialTheme.typography.labelSmall.fontSize)
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = onEmailChange,
-                    placeholder = { Text("admin@email.com") },
-                    singleLine = true,
-                    colors = loginFieldColors(),
-                    modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
-                )
-
-                Text(
-                    "Password",
-                    color = AumoColors.TextMuted,
-                    fontSize = MaterialTheme.typography.labelSmall.fontSize,
-                    modifier = Modifier.padding(top = AumoDimens.SpacingLarge),
-                )
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = onPasswordChange,
-                    placeholder = { Text("••••••••") },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    colors = loginFieldColors(),
-                    modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
-                )
-
-                LoginCheckboxRow(
-                    label = "Ingat saya di perangkat ini",
-                    checked = keepSignedIn,
-                    onCheckedChange = onKeepSignedInChange,
-                    modifier = Modifier.padding(top = 18.dp),
-                )
-
-                if (showBiometricSetupCheckbox) {
-                    LoginCheckboxRow(
-                        label = "Masuk dengan biometrik lain kali",
-                        checked = biometricSetupChecked,
-                        onCheckedChange = onBiometricSetupChange,
-                        modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
-                    )
-                }
-
-                if (errorMessage != null) {
-                    Text(
-                        text = errorMessage,
-                        color = AumoColors.Bad,
-                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Text("Email", color = AumoColors.TextMuted, fontSize = MaterialTheme.typography.labelSmall.fontSize)
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = onEmailChange,
+                        placeholder = { Text("admin@email.com") },
+                        singleLine = true,
+                        colors = loginFieldColors(),
                         modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
                     )
-                }
 
-                Button(
-                    onClick = onLoginClick,
-                    enabled = !isLoading,
-                    colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Primary),
-                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = AumoDimens.ButtonHeight),
-                ) {
-                    Text(if (isLoading) "Memproses..." else "Masuk", fontSize = MaterialTheme.typography.bodyMedium.fontSize)
-                }
+                    Text(
+                        "Password",
+                        color = AumoColors.TextMuted,
+                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                        modifier = Modifier.padding(top = AumoDimens.SpacingLarge),
+                    )
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = onPasswordChange,
+                        placeholder = { Text("••••••••") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        colors = loginFieldColors(),
+                        modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
+                    )
 
-                if (showBiometricLoginButton) {
-                    Button(
-                        onClick = onBiometricLoginClick,
-                        colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Background),
-                        modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall).heightIn(min = AumoDimens.ButtonHeight),
-                    ) {
-                        Text(
-                            "\uD83D\uDD12  Masuk dengan biometrik",
-                            color = AumoColors.TextPrimary,
-                            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                    LoginCheckboxRow(
+                        label = "Ingat saya di perangkat ini",
+                        checked = keepSignedIn,
+                        onCheckedChange = onKeepSignedInChange,
+                        modifier = Modifier.padding(top = 18.dp),
+                    )
+
+                    if (showBiometricSetupCheckbox) {
+                        LoginCheckboxRow(
+                            label = "Masuk dengan biometrik lain kali",
+                            checked = biometricSetupChecked,
+                            onCheckedChange = onBiometricSetupChange,
+                            modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
                         )
+                    }
+
+                    if (errorMessage != null) {
+                        Text(
+                            text = errorMessage,
+                            color = AumoColors.Bad,
+                            fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                            modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingSmall),
+                        )
+                    }
+
+                    Button(
+                        onClick = onLoginClick,
+                        enabled = !isLoading,
+                        colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Primary),
+                        modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = AumoDimens.ButtonHeight),
+                    ) {
+                        Text(if (isLoading) "Memproses..." else "Masuk", fontSize = MaterialTheme.typography.bodyMedium.fontSize)
+                    }
+
+                    if (showBiometricLoginButton) {
+                        Button(
+                            onClick = onBiometricLoginClick,
+                            colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Background),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        top = AumoDimens.SpacingSmall,
+                                    ).heightIn(min = AumoDimens.ButtonHeight),
+                        ) {
+                            Text(
+                                "\uD83D\uDD12  Masuk dengan biometrik",
+                                color = AumoColors.TextPrimary,
+                                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                            )
+                        }
                     }
                 }
             }

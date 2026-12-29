@@ -1,8 +1,6 @@
 package com.aumomobile.app.periods
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,11 +22,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -157,15 +159,12 @@ private fun PeriodCard(
                     fontWeight = FontWeight.Bold,
                     fontSize = MaterialTheme.typography.titleMedium.fontSize,
                 )
-                Box(
-                    modifier =
-                        Modifier
-                            .background(if (period.isClosed) AumoColors.Bad else AumoColors.Good, RoundedCornerShape(6.dp))
-                            .padding(AumoDimens.SpacingSmall, AumoDimens.SpacingSmall),
+                Badge(
+                    containerColor = if (period.isClosed) AumoColors.Bad else AumoColors.Good,
+                    contentColor = AumoColors.TextPrimary,
                 ) {
                     Text(
                         text = if (period.isClosed) "Closed" else "Open",
-                        color = AumoColors.TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     )
@@ -442,6 +441,7 @@ fun OpenPeriodDialog(
 // Dropdown sederhana untuk memilih salah satu akun yang tersedia dari
 // backend (availableCashAndBankAccounts / availableRetainedEarningsAccounts)
 // saat membuka periode dalam mode LoadExisting.
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AccountPickerField(
     label: String,
@@ -453,36 +453,37 @@ private fun AccountPickerField(
 
     Column(verticalArrangement = Arrangement.spacedBy(AumoDimens.SpacingSmall)) {
         Text(label, color = AumoColors.TextSecondary, fontWeight = FontWeight.Bold, fontSize = MaterialTheme.typography.labelSmall.fontSize)
-        Box {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(AumoColors.Background, RoundedCornerShape(8.dp))
-                        .clickable { expanded = true }
-                        .padding(AumoDimens.SpacingLarge, AumoDimens.SpacingLarge),
-            ) {
-                Text(
-                    text = selected?.displayLabel ?: "Select an account",
-                    color = if (selected != null) AumoColors.TextPrimary else AumoColors.TextSecondary,
-                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-                )
-                TablerIcon(TablerIcons.Eye, tint = AumoColors.TextSecondary, size = 14.dp)
-            }
-            androidx.compose.material3.DropdownMenu(
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = { expanded = it },
+        ) {
+            OutlinedTextField(
+                value = selected?.displayLabel ?: "Select an account",
+                onValueChange = {},
+                readOnly = true,
+                trailingIcon = { TablerIcon(TablerIcons.Selector, tint = AumoColors.TextSecondary, size = 14.dp) },
+                colors =
+                    OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = AumoColors.Background,
+                        unfocusedContainerColor = AumoColors.Background,
+                        focusedTextColor = AumoColors.TextPrimary,
+                        unfocusedTextColor = AumoColors.TextPrimary,
+                    ),
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth().menuAnchor(),
+            )
+            DropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
             ) {
                 if (options.isEmpty()) {
-                    androidx.compose.material3.DropdownMenuItem(
+                    DropdownMenuItem(
                         text = { Text("No accounts available") },
                         onClick = { expanded = false },
                     )
                 }
                 options.forEach { account ->
-                    androidx.compose.material3.DropdownMenuItem(
+                    DropdownMenuItem(
                         text = { Text(account.displayLabel) },
                         onClick = {
                             onSelect(account)

@@ -1,9 +1,6 @@
 package com.aumomobile.app.coa
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,8 +15,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -38,6 +39,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.aumomobile.app.core.CurrencyFormatter
 import com.aumomobile.app.ui.components.aumoSwitchColors
+import com.aumomobile.app.ui.icons.TablerIcon
+import com.aumomobile.app.ui.icons.TablerIcons
 import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
@@ -91,48 +94,50 @@ fun CoaScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AccountRow(
     account: Account,
     onClick: () -> Unit,
 ) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(bottom = AumoDimens.SpacingSmall)
-                .background(AumoColors.Surface, RoundedCornerShape(8.dp))
-                .clickable(onClick = onClick)
-                .padding(AumoDimens.SpacingLarge),
-        horizontalArrangement = Arrangement.SpaceBetween,
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().padding(bottom = AumoDimens.SpacingSmall),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "${account.referenceNumber} - ${account.accountName}",
-                color = AumoColors.TextPrimary,
-                fontWeight = FontWeight.Bold,
-                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-            )
-            Text(
-                text = account.type,
-                color = AumoColors.TextMuted,
-                fontSize = MaterialTheme.typography.labelSmall.fontSize,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text(
-                text = CurrencyFormatter.format(account.balance),
-                color = AumoColors.TextPrimary,
-                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-            )
-            if (!account.isActive) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(AumoDimens.SpacingLarge),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Nonaktif",
-                    color = AumoColors.Bad,
+                    text = "${account.referenceNumber} - ${account.accountName}",
+                    color = AumoColors.TextPrimary,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                )
+                Text(
+                    text = account.type,
+                    color = AumoColors.TextMuted,
                     fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     modifier = Modifier.padding(top = 2.dp),
                 )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = CurrencyFormatter.format(account.balance),
+                    color = AumoColors.TextPrimary,
+                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                )
+                if (!account.isActive) {
+                    Text(
+                        text = "Nonaktif",
+                        color = AumoColors.Bad,
+                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
             }
         }
     }
@@ -256,25 +261,26 @@ private fun AccountFormDialog(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AccountTypeDropdown(
     selected: String,
     onSelect: (String) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    Box {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .background(AumoColors.Background, RoundedCornerShape(8.dp))
-                    .clickable { expanded = true }
-                    .padding(AumoDimens.SpacingLarge),
-        ) {
-            Text(selected, color = AumoColors.TextPrimary)
-        }
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+    ) {
+        OutlinedTextField(
+            value = selected,
+            onValueChange = {},
+            readOnly = true,
+            trailingIcon = { TablerIcon(TablerIcons.Selector, tint = AumoColors.TextSecondary, size = 14.dp) },
+            colors = coaFieldColors(),
+            shape = RoundedCornerShape(8.dp),
+            modifier = Modifier.fillMaxWidth().menuAnchor(),
+        )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             CoaAccountTypes.forEach { option ->
                 DropdownMenuItem(

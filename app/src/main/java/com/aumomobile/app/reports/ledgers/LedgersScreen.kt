@@ -1,6 +1,5 @@
 package com.aumomobile.app.reports.ledgers
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -80,35 +81,34 @@ private fun headerText(
 
 @Composable
 private fun LedgerAccountCard(account: LedgerAccount) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(bottom = AumoDimens.SpacingLarge)
-                .background(AumoColors.Surface, RoundedCornerShape(8.dp))
-                .padding(AumoDimens.SpacingLarge),
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(bottom = AumoDimens.SpacingLarge),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(containerColor = AumoColors.Surface),
     ) {
-        Text(
-            text = "${account.referenceNumber} - ${account.accountName.orEmpty()}",
-            color = AumoColors.TextPrimary,
-            fontWeight = FontWeight.Bold,
-            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-        )
-        Text(
-            text = "Saldo Awal: ${CurrencyFormatter.format(account.beginningBalance)}",
-            color = AumoColors.TextMuted,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
-            modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
-        )
-        LedgerHeaderRow()
-        (account.lines ?: emptyList()).forEach { line -> LedgerLineRow(line) }
-        Text(
-            text = "Saldo Akhir: ${CurrencyFormatter.format(account.endingBalance)}",
-            color = AumoColors.TextPrimary,
-            fontWeight = FontWeight.Bold,
-            fontSize = MaterialTheme.typography.bodySmall.fontSize,
-            modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
-        )
+        Column(modifier = Modifier.padding(AumoDimens.SpacingLarge)) {
+            Text(
+                text = "${account.referenceNumber} - ${account.accountName.orEmpty()}",
+                color = AumoColors.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+            )
+            Text(
+                text = "Saldo Awal: ${CurrencyFormatter.format(account.beginningBalance)}",
+                color = AumoColors.TextMuted,
+                fontSize = MaterialTheme.typography.labelSmall.fontSize,
+                modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
+            )
+            LedgerHeaderRow()
+            (account.lines ?: emptyList()).forEach { line -> LedgerLineRow(line) }
+            Text(
+                text = "Saldo Akhir: ${CurrencyFormatter.format(account.endingBalance)}",
+                color = AumoColors.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
+                modifier = Modifier.padding(top = AumoDimens.SpacingSmall),
+            )
+        }
     }
 }
 

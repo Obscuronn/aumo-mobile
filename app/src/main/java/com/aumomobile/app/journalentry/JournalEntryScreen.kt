@@ -2,15 +2,12 @@ package com.aumomobile.app.journalentry
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -29,7 +27,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -179,44 +180,48 @@ fun JournalEntryScreen(
 // Catatan informasi netral (mis. petunjuk tipe Correcting).
 @Composable
 private fun InfoNotice(text: String) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .border(1.dp, AumoColors.Border, RoundedCornerShape(10.dp))
-                .background(AumoColors.Surface, RoundedCornerShape(10.dp))
-                .padding(AumoDimens.SpacingLarge, AumoDimens.SpacingSmall),
-        verticalAlignment = Alignment.CenterVertically,
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(10.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = AumoColors.Surface),
+        border = BorderStroke(1.dp, AumoColors.Border),
     ) {
-        TablerIcon(TablerIcons.Edit, tint = AumoColors.TextMuted, size = 16.dp)
-        Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
-        Text(
-            text = text,
-            color = AumoColors.TextSecondary,
-            fontSize = MaterialTheme.typography.bodySmall.fontSize,
-        )
+        Row(
+            modifier = Modifier.padding(AumoDimens.SpacingLarge, AumoDimens.SpacingSmall),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TablerIcon(TablerIcons.Edit, tint = AumoColors.TextMuted, size = 16.dp)
+            Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
+            Text(
+                text = text,
+                color = AumoColors.TextSecondary,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
+            )
+        }
     }
 }
 
 @Composable
 private fun LockedPeriodWarning() {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .border(1.dp, AumoColors.Bad, RoundedCornerShape(10.dp))
-                .background(AumoColors.Surface, RoundedCornerShape(10.dp))
-                .padding(AumoDimens.SpacingLarge, AumoDimens.SpacingSmall),
-        verticalAlignment = Alignment.CenterVertically,
+    OutlinedCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(10.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = AumoColors.Surface),
+        border = BorderStroke(1.dp, AumoColors.Bad),
     ) {
-        TablerIcon(TablerIcons.AlertTriangle, tint = AumoColors.Bad, size = 16.dp)
-        Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
-        Text(
-            text = "This entry falls in a closed accounting period and cannot be modified.",
-            color = AumoColors.Bad,
-            fontWeight = FontWeight.Bold,
-            fontSize = MaterialTheme.typography.bodySmall.fontSize,
-        )
+        Row(
+            modifier = Modifier.padding(AumoDimens.SpacingLarge, AumoDimens.SpacingSmall),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TablerIcon(TablerIcons.AlertTriangle, tint = AumoColors.Bad, size = 16.dp)
+            Spacer(modifier = Modifier.width(AumoDimens.SpacingSmall))
+            Text(
+                text = "This entry falls in a closed accounting period and cannot be modified.",
+                color = AumoColors.Bad,
+                fontWeight = FontWeight.Bold,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
+            )
+        }
     }
 }
 
@@ -284,37 +289,22 @@ private fun JournalDetailsCard(
                 }
             }
 
-            // --- Entry Date ---
-            // OutlinedTextField dengan readOnly=true tetap "menelan" event
-            // klik-nya sendiri (buat fokus/kursor) sebelum sampai ke
-            // Modifier.clickable di atasnya — sehingga field tidak bisa
-            // di-klik. Solusinya: taruh Box transparan tanpa ripple di ATAS
-            // field itu untuk menangkap klik-nya.
+            // --- Entry Date: dipilih lewat tombol kalender ---
             FieldLabel("Entry Date")
-            Box(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
-                    value = DATE_DISPLAY.format(entryDate.time),
-                    onValueChange = {},
-                    readOnly = true,
-                    enabled = isEditable,
-                    trailingIcon = { TablerIcon(TablerIcons.Calendar, tint = AumoColors.TextSecondary, size = AumoDimens.IconSmall) },
-                    colors = journalFieldColors(),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (isEditable) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .matchParentSize()
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null,
-                                    onClick = onEntryDateClick,
-                                ),
-                    )
-                }
-            }
+            OutlinedTextField(
+                value = DATE_DISPLAY.format(entryDate.time),
+                onValueChange = {},
+                readOnly = true,
+                enabled = isEditable,
+                trailingIcon = {
+                    IconButton(onClick = onEntryDateClick, enabled = isEditable) {
+                        TablerIcon(TablerIcons.Calendar, tint = AumoColors.TextSecondary, size = AumoDimens.IconSmall)
+                    }
+                },
+                colors = journalFieldColors(),
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
 
             // --- Transaction Number: teks polos, tanpa kotak/border ---
             FieldLabel("Transaction Number")
@@ -431,13 +421,9 @@ private fun JournalLineCard(
                 }
 
                 if (isEditable && canRemove) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .background(AumoColors.Bad.copy(alpha = 0.15f), RoundedCornerShape(8.dp))
-                                .clickable(onClick = onRemove)
-                                .padding(AumoDimens.SpacingSmall),
-                        contentAlignment = Alignment.Center,
+                    IconButton(
+                        onClick = onRemove,
+                        colors = IconButtonDefaults.iconButtonColors(containerColor = AumoColors.Bad.copy(alpha = 0.15f)),
                     ) {
                         TablerIcon(TablerIcons.Trash, tint = AumoColors.Bad, size = 16.dp)
                     }
@@ -524,14 +510,11 @@ private fun BottomActionBar(
     onCancel: () -> Unit,
     onSubmit: () -> Unit,
 ) {
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .background(AumoColors.Surface, RoundedCornerShape(16.dp, 16.dp, 0.dp, 0.dp))
-                .border(1.dp, AumoColors.SurfaceElevated, RoundedCornerShape(16.dp, 16.dp, 0.dp, 0.dp))
-                .padding(AumoDimens.SpacingLarge),
-        verticalArrangement = Arrangement.spacedBy(AumoDimens.SpacingSmall),
+    BottomAppBar(
+        containerColor = AumoColors.Surface,
+        contentPadding = PaddingValues(horizontal = AumoDimens.SpacingLarge),
+        // Inset sistem sudah diterapkan oleh Scaffold.
+        windowInsets = WindowInsets(0, 0, 0, 0),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(AumoDimens.SpacingSmall)) {
             if (isEditingMode) {
