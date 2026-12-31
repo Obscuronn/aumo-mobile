@@ -27,11 +27,10 @@ jobs:
               ./src/components/ui/*|src/components/ui/*|*/src/components/ui/*|\
               ./frontend/src/lib/generatedApi.ts|frontend/src/lib/generatedApi.ts|*/frontend/src/lib/generatedApi.ts|\
               */Migrations/*|Migrations/*|\
-              */bin/*|*/obj/*|\
+              */bin/*|*/obj/*|*/.git/*|\
               node_modules/*|*/node_modules/*|\
               dist/*|*/dist/*|\
               build/*|*/build/*|\
-              .git/*|\
               *.md|\
               *.gitignore|\
               *.designer.cs|*.g.cs|*.g.i.cs|\
