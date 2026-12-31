@@ -87,7 +87,7 @@ ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }
         value = selected,
         onValueChange = {},
         readOnly = true,
-        modifier = Modifier.fillMaxWidth().menuAnchor(),
+        modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
     )
     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
         options.forEach { option ->

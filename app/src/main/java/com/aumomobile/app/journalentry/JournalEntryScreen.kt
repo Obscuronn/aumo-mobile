@@ -26,6 +26,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -267,7 +268,7 @@ private fun JournalDetailsCard(
                     trailingIcon = { TablerIcon(TablerIcons.Selector, tint = AumoColors.TextSecondary, size = AumoDimens.IconSmall) },
                     colors = journalFieldColors(),
                     shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth().menuAnchor(),
+                    modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                 )
                 // DropdownMenu biasa (bukan ExposedDropdownMenuDefaults.DropdownMenu
                 // — API itu baru ada di Material3 1.3.0+, project ini masih di 1.2.1
@@ -393,7 +394,7 @@ private fun JournalLineCard(
                         trailingIcon = { TablerIcon(TablerIcons.Selector, tint = AumoColors.TextSecondary, size = AumoDimens.IconSmall) },
                         colors = journalFieldColors(),
                         shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.fillMaxWidth().menuAnchor(),
+                        modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
                     )
                     // Popup di-background eksplisit + teks putih terang —
                     // warna default popup gelap di atas latar gelap sehingga
