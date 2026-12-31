@@ -12,8 +12,13 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.plugins.plugin
 import io.ktor.client.request.url
+import io.ktor.client.statement.HttpResponse
+import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpMethod
+import io.ktor.http.contentType
 import io.ktor.serialization.gson.gson
+import kotlinx.coroutines.delay
 import java.util.concurrent.TimeUnit
 
 // Sempat diganti cookie ASP.NET Identity (lihat riwayat PersistentCookiesStorage
@@ -46,6 +51,19 @@ object ApiClient {
     // plugin HttpTimeout) supaya keduanya konsisten memberi waktu cukup.
     private const val NETWORK_TIMEOUT_SECONDS = 45L
 
+    // Batas total satu request, termasuk percobaan ulang saat cold start
+    // (90 detik) ditambah satu percobaan terakhir.
+    private const val REQUEST_TIMEOUT_SECONDS = 150L
+
+    private const val FIRST_RETRY_DELAY_MS = 2_000L
+    private const val MAX_RETRY_DELAY_MS = 10_000L
+
+    // 502/503/504 tanpa JSON berasal dari gateway Render. JSON berarti dijawab
+    // aplikasi sendiri (mis. database mati), jadi tetap diperlakukan sebagai error.
+    private fun isGatewayError(response: HttpResponse): Boolean =
+        response.status.value in 502..504 &&
+            response.contentType()?.withoutParameters() != ContentType.Application.Json
+
     val client: HttpClient by lazy {
         HttpClient(OkHttp) {
             // expectSuccess = false: Ktor tidak throw untuk status 4xx/5xx,
@@ -59,7 +77,7 @@ object ApiClient {
                 level = LogLevel.INFO
             }
             install(HttpTimeout) {
-                requestTimeoutMillis = NETWORK_TIMEOUT_SECONDS * 1000
+                requestTimeoutMillis = REQUEST_TIMEOUT_SECONDS * 1000
                 connectTimeoutMillis = NETWORK_TIMEOUT_SECONDS * 1000
                 socketTimeoutMillis = NETWORK_TIMEOUT_SECONDS * 1000
             }
@@ -78,7 +96,18 @@ object ApiClient {
             // jadi tanpa ini kegagalan HTTP tidak pernah tercatat. Hanya method, path,
             // dan status yang dicatat (tanpa query/body/token).
             httpClient.plugin(HttpSend).intercept { request ->
-                val call = execute(request)
+                var call = execute(request)
+                var retryDelay = FIRST_RETRY_DELAY_MS
+                while (isGatewayError(call.response) && ColdStartGuard.onGatewayError()) {
+                    // Hanya GET yang diulang, agar data tidak tersimpan ganda.
+                    if (request.method != HttpMethod.Get) {
+                        throw ServerBusyException(call.response.status.value, null, coldStart = true)
+                    }
+                    delay(retryDelay)
+                    retryDelay = (retryDelay * 2).coerceAtMost(MAX_RETRY_DELAY_MS)
+                    call = execute(request)
+                }
+                if (!isGatewayError(call.response)) ColdStartGuard.onServerResponded()
                 val status = call.response.status.value
                 val path = call.request.url.encodedPath
                 if (status >= 400) {

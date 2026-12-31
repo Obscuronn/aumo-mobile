@@ -2,6 +2,7 @@ package com.aumomobile.app.crashlog
 
 import android.content.Context
 import android.util.Log
+import com.aumomobile.app.network.ServerBusyException
 import kotlinx.coroutines.CancellationException
 import java.io.File
 import java.text.SimpleDateFormat
@@ -67,6 +68,8 @@ object AppLogger {
     ) {
         // Pembatalan coroutine bukan error.
         if (throwable is CancellationException) return
+        // Cold start server juga bukan error.
+        if (throwable is ServerBusyException && throwable.coldStart) return
         Log.e(tag, message, throwable)
         enqueue("ERROR", tag, message, throwable)
     }

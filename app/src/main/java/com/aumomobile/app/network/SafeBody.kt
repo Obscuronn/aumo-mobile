@@ -16,6 +16,8 @@ internal val GATEWAY_STATUSES = setOf(429, 502, 503, 504)
 class ServerBusyException(
     val status: Int,
     val retryAfterSeconds: Long?,
+    // true = server masih bangun; AppLogger tidak mencatatnya.
+    val coldStart: Boolean = false,
 ) : IllegalStateException(serverBusyMessage(status, retryAfterSeconds))
 
 private fun serverBusyMessage(
