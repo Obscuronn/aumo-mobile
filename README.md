@@ -15,15 +15,15 @@ mengembalikan token, dikirim di setiap request berikutnya lewat header
 
 | Bagian     | Pilihan                                                                                                                                                                                                                                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bahasa     | Kotlin, JDK 21                                                                                                                                                                                                                                                                                                                    |
-| Build      | Gradle Kotlin DSL (`build.gradle.kts`), AGP 8.13.2, Gradle 9.5.1, Kotlin 2.2.20, Gradle Wrapper (`./gradlew`, tidak butuh Android Studio)                                                                                                                                                                                                                       |
-| SDK        | `minSdk` 28 / Android 9 — **dikunci**, jangan dinaikkan tanpa instruksi eksplisit. `compileSdk`/`targetSdk` 34                                                                                                                                                                                                                    |
-| UI         | 100% Jetpack Compose (Material3) — tanpa layout XML, View, RecyclerView, atau Material Components. Activity hanya host tipis (`setContent`); pesan singkat lewat Snackbar, dialog lewat komponen Compose. Tema XML hanya mengatur latar window; `FragmentActivity` (Login, Splash) dipakai karena `BiometricPrompt` mewajibkannya |
+| Bahasa | Kotlin (bytecode JVM 17); CI memakai JDK 17, build rilis memakai JDK 21 |
+| Build | Gradle Kotlin DSL (`build.gradle.kts`), AGP 9.1.1 (Kotlin bawaan AGP), Gradle 9.5.1, plugin Compose 2.2.20, Gradle Wrapper (`./gradlew`, tidak butuh Android Studio) |
+| SDK | `minSdk` 28 / Android 9 (**dikunci**, jangan dinaikkan tanpa instruksi eksplisit), `compileSdk` 37, `targetSdk` 34 |
+| UI | 100% Jetpack Compose dengan Material 3 `1.5.0` (dipatok di luar Compose BOM `2024.05.00`), ikon Tabler. Tanpa layout XML, View, atau RecyclerView. Activity hanya host tipis (`setContent`). `FragmentActivity` dipakai di Login dan Splash karena `BiometricPrompt` mewajibkannya. Rujukan komponen: [`ui/KOMPONEN_M3.md`](app/src/main/java/com/aumomobile/app/ui/KOMPONEN_M3.md) |
 | Networking | Ktor Client (engine OkHttp) + Gson, base URL `https://aumo.onrender.com`                                                                                                                                                                                                                                                  |
 | Sesi       | `EncryptedSharedPreferences` (AES256-GCM via Android Keystore) untuk "ingat saya", `BiometricPrompt` untuk login sidik jari/wajah                                                                                                                                                                                                 |
 | Async      | Kotlinx Coroutines                                                                                                                                                                                                                                                                                                                |
-| Lint       | ktlint (`org.jlleitschuh.gradle.ktlint`)                                                                                                                                                                                                                                                                                          |
-| CI/CD      | GitHub Actions (`.github/workflows/android-build.yml`)                                                                                                                                                                                                                                                                            |
+| Lint | ktlint (`org.jlleitschuh.gradle.ktlint` 14.2.0) dan Android Lint |
+| CI/CD | GitHub Actions (`.github/workflows/`) |
 
 `applicationId` = `com.bnrc.aumomobile` — harus tetap sama dengan app MAUI
 lama supaya Play Store menganggap rilis berikutnya sebagai update, bukan
@@ -32,18 +32,40 @@ aplikasi baru (lihat komentar di `app/build.gradle.kts`).
 ## Build
 
 ```
-./gradlew compileDebugSources # cek error syntax dan kompilasi kode
-./gradlew assembleDebug     # APK debug, tidak perlu signing
-./gradlew assembleRelease   # APK release, unsigned
+./gradlew compileDebugSources # cek sintaks dan kompilasi
+./gradlew ktlintCheck         # cek gaya kode
+./gradlew ktlintFormat        # perbaiki gaya kode otomatis
+./gradlew lintDebug           # Android Lint
+./gradlew assembleDebug       # APK debug, tidak perlu signing
+./gradlew assembleRelease     # APK release, unsigned
 ```
 
-Build+sign+publish APK otomatis lewat GitHub Actions (`android-build.yml`)
-trigger **manual** (`workflow_dispatch` dari tab Actions), bukan tiap push.
-Pipeline-nya: tentukan versi CalVer dari tag rilis GitHub terakhir → build
-release APK (unsigned) → decode keystore dari secret repo → zipalign & sign →
-upload artifact → publish sebagai GitHub Release. Tidak ada commit balik ke
-repo. Secret yang dipakai: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, dan
-`ANDROID_KEYSTORE_PASSWORD` (dipakai juga sebagai password key).
+APK debug memakai `applicationId` berakhiran `.debug`, sehingga dapat terpasang
+berdampingan dengan versi rilis.
+
+## CI/CD
+
+| Workflow | Pemicu | Fungsi |
+| -------- | ------ | ------ |
+| `android-ci.yml` | push dan pull request ke `main`, manual | `ktlintFormat`, `ktlintCheck`, kompilasi debug, Android Lint. Pada push ke `main`, hasil perbaikan gaya di-commit otomatis, sehingga lakukan `git pull` sebelum melanjutkan kerja |
+| `check-file-length.yml` | push dan pull request ke `main` | Peringatan untuk file di atas 100 baris (file `.md` dikecualikan); tidak menggagalkan build |
+| `android-build.yml` | manual (`workflow_dispatch`) | Build, sign, dan publikasi APK rilis |
+
+Alur `android-build.yml`: versi CalVer (`yy.M.N`) dari rilis GitHub terakhir,
+build release APK, decode keystore, zipalign dan sign, unggah artifact, lalu
+publikasi GitHub Release. Secret yang dipakai: `ANDROID_KEYSTORE_BASE64`,
+`ANDROID_KEY_ALIAS`, dan `ANDROID_KEYSTORE_PASSWORD` (sekaligus password key).
+
+## Perilaku aplikasi
+
+- **Cold start server.** Respons 429/502/503/504 non-JSON dari gateway Render
+  dianggap cold start selama maksimal 6 menit dan tidak dicatat sebagai error.
+  Hanya request GET yang diulang otomatis, agar data tidak tersimpan ganda.
+- **Sesi berakhir.** Respons 401 (selain login) menghapus sesi dan mengarahkan
+  pengguna ke layar Login.
+- **Auto-update.** Diperiksa saat Splash (hanya build rilis, dapat dimatikan di
+  Settings). Unduhan menunggu konfirmasi pengguna.
+- **Offline.** Aplikasi bersifat online-only; sinkronisasi offline belum ada.
 
 ## Struktur folder
 
@@ -57,19 +79,19 @@ Package: `app/src/main/java/com/aumomobile/app/`
 | `crashlog/`              | Penangkap crash kustom (uncaught exception handler) + layar untuk melihat log crash tersimpan                                                                                                                                                                                                                                                     |
 | `dashboard/`             | Konten ringkasan keuangan yang ditampilkan di Home                                                                                                                                                                                                                                                                                                           |
 | `data/`                  | `DbConnectionManager` — pemantau status koneksi ke backend (heartbeat, karena Render free-tier bisa sleep). Heartbeat sengaja seumur proses aplikasi, bukan seumur satu Activity                                                                                                                                                                  |
-| `home/`                  | Menu utama aplikasi (`HomeActivity`/`HomeScreen`, Compose)                                                                                                                                                                                                                                                                                        |
-| `journalentry/`          | Input jurnal (journal entry): screen, viewmodel, API; juga input koreksi (tipe `Correcting`: pilih nomor transaksi, baris entri asli dibalik, disimpan lewat `POST /journal-entry/{id}/correcting-entry`; entri asli tidak diubah) |
+| `home/` | Home (`HomeActivity`/`HomeScreen`): ringkasan Dashboard, status koneksi, dan floating toolbar berisi Periods, COA, Journal Entry (tengah), General Journal, Reports |
+| `journalentry/` | Input jurnal bertipe `General`, `Adjusting`, dan `Correcting`. Untuk koreksi: pilih entri sumber, isi ayat koreksi sendiri, simpan lewat `POST /api/v1/journal-entry/{id}/correcting-entry`. Entri sumber tidak diubah |
 | `logout/`                | Proses logout                                                                                                                                                                                                                                                                                                                                     |
-| `network/`               | `ApiClient` (konfigurasi Ktor + base URL + header Authorization), `SessionManager` (sesi in-memory), `SessionStore` (persist sesi terenkripsi)                                                                                                                                                                                                    |
+| `network/` | `ApiClient` (Ktor, base URL, header Authorization), `SessionManager` dan `SessionStore` (sesi), `SessionExpiredHandler` (401), `ColdStartGuard` (cold start), `SingleFlight` (cegah request ganda) |
 | `periods/`               | Manajemen periode akuntansi (buka/tutup periode)                                                                                                                                                                                                                                                                                                  |
-| `reports/`               | Seluruh laporan, dipecah per jenis: `financials/` (Posisi Keuangan, Laba Rugi, Perubahan Modal, Arus Kas, Closing Entries), `journals/` (General Journal & Adjusting Entries), `ledgers/` (Buku Besar permanent/temporary), `trialbalances/` (Neraca Saldo unadjusted/adjusted/post-closing), `worksheet/` (Kertas Kerja), `menu/` (navigasi ke semua laporan) |
+| `reports/` | Laporan per jenis: `financials/` (Posisi Keuangan, Laba Rugi, Perubahan Modal, Arus Kas, Closing Entries), `journals/` (General Journal, Adjusting Entries, Correcting Entries), `ledgers/` (Buku Besar permanent/temporary), `trialbalances/` (unadjusted/adjusted/post-closing), `worksheet/` (Kertas Kerja), `menu/` (navigasi laporan) |
 | `settings/`              | Pengaturan aplikasi                                                                                                                                                                                                                                                                                                                               |
 | `splash/`                | Splash screen, titik pemulihan sesi tersimpan saat app dibuka                                                                                                                                                                                                                                                                                     |
-| `ui/components/`         | Komponen Compose bersama: `SnackbarMessageHost`, `ConfirmDialog`, `AumoDatePickerDialog`                                                                                                                                                                                                                                                          |
-| `ui/icons/`, `ui/theme/` | Ikon (Tabler, via font glyph) dan tema Compose (`AumoColors`, dll)                                                                                                                                                                                                                                                                                |
-| `update/`                | `AppUpdateService` — cek & pasang APK versi baru otomatis lewat GitHub Releases                                                                                                                                                                                                                                                                   |
+| `ui/components/` | Komponen Compose bersama: `SnackbarMessageHost`, `ConfirmDialog`, `AumoDatePickerDialog`, `AumoSwitchColors` |
+| `ui/icons/`, `ui/theme/` | Ikon Tabler (font glyph) dan tema Compose (`AumoColors`, `AumoDimens`) |
+| `update/` | Cek rilis terbaru di GitHub Releases, dialog konfirmasi, unduh, dan pasang APK |
 
-Di luar `app/`: `gradle/` (Gradle Wrapper), `build.gradle.kts` &
+Di luar `app/`: `docs/` (panduan rename entri, skala spasi, dan tipografi), `gradle/` (Gradle Wrapper), `build.gradle.kts` &
 `settings.gradle.kts` (konfigurasi level proyek), `gradlew`/`gradlew.bat`
 (wrapper script).
 
