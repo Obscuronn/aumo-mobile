@@ -1,17 +1,22 @@
 package com.aumomobile.app.network
 
 import android.os.SystemClock
+import kotlinx.coroutines.sync.Mutex
 
 /**
  * Membedakan cold start server dari gangguan sungguhan. Status gateway
- * (502/503/504) dianggap cold start selama belum berlangsung lebih dari
+ * (429/502/503/504) dianggap cold start selama belum berlangsung lebih dari
  * [GRACE_MS]. Lewat dari itu dicatat sebagai error.
  */
 object ColdStartGuard {
-    private const val GRACE_MS = 90_000L
+    private const val GRACE_MS = 360_000L
 
     // Jeda tanpa status gateway selama ini berarti kejadian baru.
     private const val RESET_MS = 120_000L
+
+    // Percobaan ulang antre satu per satu: Render bisa menolak membangunkan
+    // server bila dibanjiri request serentak.
+    val wakeLock = Mutex()
 
     private var firstAt = 0L
     private var lastAt = 0L

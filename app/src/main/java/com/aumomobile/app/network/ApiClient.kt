@@ -19,6 +19,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.http.contentType
 import io.ktor.serialization.gson.gson
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.withLock
 import java.util.concurrent.TimeUnit
 
 // Sempat diganti cookie ASP.NET Identity (lihat riwayat PersistentCookiesStorage
@@ -52,16 +53,17 @@ object ApiClient {
     private const val NETWORK_TIMEOUT_SECONDS = 45L
 
     // Batas total satu request, termasuk percobaan ulang saat cold start
-    // (90 detik) ditambah satu percobaan terakhir.
-    private const val REQUEST_TIMEOUT_SECONDS = 150L
+    // (6 menit) ditambah percobaan terakhir.
+    private const val REQUEST_TIMEOUT_SECONDS = 420L
 
-    private const val FIRST_RETRY_DELAY_MS = 2_000L
-    private const val MAX_RETRY_DELAY_MS = 10_000L
+    private const val FIRST_RETRY_DELAY_MS = 5_000L
+    private const val MAX_RETRY_DELAY_MS = 30_000L
 
-    // 502/503/504 tanpa JSON berasal dari gateway Render. JSON berarti dijawab
+    // 429/502/503/504 tanpa JSON berasal dari gateway Render (429 dipakai saat
+    // server masih tidur). JSON berarti dijawab
     // aplikasi sendiri (mis. database mati), jadi tetap diperlakukan sebagai error.
     private fun isGatewayError(response: HttpResponse): Boolean =
-        response.status.value in 502..504 &&
+        response.status.value in GATEWAY_STATUSES &&
             response.contentType()?.withoutParameters() != ContentType.Application.Json
 
     val client: HttpClient by lazy {
@@ -103,9 +105,12 @@ object ApiClient {
                     if (request.method != HttpMethod.Get) {
                         throw ServerBusyException(call.response.status.value, null, coldStart = true)
                     }
-                    delay(retryDelay)
+                    val retryAfter = call.response.headers[HttpHeaders.RetryAfter]?.toLongOrNull()
+                    ColdStartGuard.wakeLock.withLock {
+                        delay(maxOf(retryDelay, (retryAfter ?: 0L) * 1000).coerceAtMost(MAX_RETRY_DELAY_MS))
+                        call = execute(request)
+                    }
                     retryDelay = (retryDelay * 2).coerceAtMost(MAX_RETRY_DELAY_MS)
-                    call = execute(request)
                 }
                 if (!isGatewayError(call.response)) ColdStartGuard.onServerResponded()
                 val status = call.response.status.value

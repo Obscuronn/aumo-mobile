@@ -18,14 +18,15 @@ class ServerBusyException(
     val retryAfterSeconds: Long?,
     // true = server masih bangun; AppLogger tidak mencatatnya.
     val coldStart: Boolean = false,
-) : IllegalStateException(serverBusyMessage(status, retryAfterSeconds))
+) : IllegalStateException(serverBusyMessage(status, retryAfterSeconds, coldStart))
 
 private fun serverBusyMessage(
     status: Int,
     retryAfterSeconds: Long?,
+    coldStart: Boolean,
 ): String {
     val wait = retryAfterSeconds?.takeIf { it > 0 }?.let { "$it detik" } ?: "beberapa saat"
-    return if (status == 429) {
+    return if (status == 429 && !coldStart) {
         "Terlalu banyak permintaan. Coba lagi dalam $wait. (429)"
     } else {
         "Server belum siap. Coba lagi dalam $wait. ($status)"
