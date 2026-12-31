@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jlleitschuh.gradle.ktlint")
 }
@@ -10,7 +9,7 @@ android {
     // sejak AGP 7+ memisahkan keduanya, jadi tidak perlu rename seluruh
     // struktur package Kotlin yang sudah ditulis.
     namespace = "com.aumomobile.app"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         // HARUS "com.bnrc.aumomobile" — ini applicationId asli app MAUI lama
