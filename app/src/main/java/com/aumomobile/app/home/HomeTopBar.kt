@@ -27,7 +27,7 @@ internal fun HomeTopBar(
     TopAppBar(
         title = {
             Text(
-                "Aumo Finance",
+                "AM",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Black),
             )
         },
