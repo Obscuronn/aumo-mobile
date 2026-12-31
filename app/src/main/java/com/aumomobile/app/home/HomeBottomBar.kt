@@ -1,15 +1,22 @@
 package com.aumomobile.app.home
 
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FloatingToolbarDefaults
+import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.aumomobile.app.ui.icons.TablerIcon
 import com.aumomobile.app.ui.icons.TablerIcons
+import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
 @Composable
@@ -24,7 +31,7 @@ private fun NavIcon(
     )
 }
 
-/** Bottom app bar halaman Home; Journal Entry sebagai FAB. */
+/** Toolbar kapsul melayang di Home: lima tombol berjarak sama, Journal Entry di tengah. */
 @Composable
 internal fun HomeBottomBar(
     onPeriodsClick: () -> Unit,
@@ -33,26 +40,45 @@ internal fun HomeBottomBar(
     onGeneralJournalClick: () -> Unit,
     onReportsClick: () -> Unit,
 ) {
-    BottomAppBar(
-        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        actions = {
-            IconButton(onClick = onPeriodsClick) {
-                NavIcon(TablerIcons.Calendar, "Periods")
-            }
-            IconButton(onClick = onCoaClick) {
-                NavIcon(TablerIcons.GitFork, "COA")
-            }
-            IconButton(onClick = onGeneralJournalClick) {
-                NavIcon(TablerIcons.Book, "General Journal")
-            }
-            IconButton(onClick = onReportsClick) {
-                NavIcon(TablerIcons.ReportAnalytics, "Reports")
-            }
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onJournalEntryClick) {
-                NavIcon(TablerIcons.FilePlus, "Journal Entry")
-            }
-        },
-    )
+    // Semua tombol berukuran sama agar jarak antarikon seragam.
+    val slot = Modifier.padding(horizontal = AumoDimens.SpacingSmall)
+
+    HorizontalFloatingToolbar(
+        expanded = true,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .wrapContentWidth(Alignment.CenterHorizontally)
+                .navigationBarsPadding()
+                .padding(bottom = AumoDimens.SpacingLarge),
+        colors =
+            FloatingToolbarDefaults.standardFloatingToolbarColors(
+                toolbarContainerColor = AumoColors.SurfaceElevated,
+                toolbarContentColor = AumoColors.TextPrimary,
+            ),
+    ) {
+        IconButton(onClick = onPeriodsClick, modifier = slot) {
+            NavIcon(TablerIcons.Calendar, "Periods")
+        }
+        IconButton(onClick = onCoaClick, modifier = slot) {
+            NavIcon(TablerIcons.GitFork, "COA")
+        }
+        FilledIconButton(
+            onClick = onJournalEntryClick,
+            modifier = slot,
+            colors =
+                IconButtonDefaults.filledIconButtonColors(
+                    containerColor = AumoColors.Primary,
+                    contentColor = AumoColors.TextPrimary,
+                ),
+        ) {
+            NavIcon(TablerIcons.FilePlus, "Journal Entry")
+        }
+        IconButton(onClick = onGeneralJournalClick, modifier = slot) {
+            NavIcon(TablerIcons.Book, "General Journal")
+        }
+        IconButton(onClick = onReportsClick, modifier = slot) {
+            NavIcon(TablerIcons.ReportAnalytics, "Reports")
+        }
+    }
 }

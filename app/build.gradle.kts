@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jlleitschuh.gradle.ktlint")
 }
@@ -10,7 +9,7 @@ android {
     // sejak AGP 7+ memisahkan keduanya, jadi tidak perlu rename seluruh
     // struktur package Kotlin yang sudah ditulis.
     namespace = "com.aumomobile.app"
-    compileSdk = 34
+    compileSdk = 37
 
     defaultConfig {
         // HARUS "com.bnrc.aumomobile" — ini applicationId asli app MAUI lama
@@ -98,7 +97,8 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
+    // Dipatok di luar BOM: HorizontalFloatingToolbar baru tersedia sejak 1.5.0.
+    implementation("androidx.compose.material3:material3:1.5.0")
     // Dipakai untuk ikon outline Material di halaman Reports menu
     // (ReportsMenuScreen.kt); layar lain memakai TablerIcon (font glyph,
     // lihat com.aumomobile.app.ui.icons.TablerIcons).

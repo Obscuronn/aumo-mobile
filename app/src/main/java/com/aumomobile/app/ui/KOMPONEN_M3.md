@@ -1,6 +1,6 @@
 # Rujukan Komponen Material 3 (Aumo Mobile)
 
-Material 3 `1.2.1` (compose-bom `2024.05.00`). Sebelum membuat UI baru, pilih komponen dari daftar ini.
+Material 3 `1.5.0` (dipatok di luar compose-bom `2024.05.00`). Sebelum membuat UI baru, pilih komponen dari daftar ini.
 Warna memakai `AumoColors`, ukuran memakai `AumoDimens` (folder `theme/`).
 
 ## Struktur dan navigasi
@@ -9,7 +9,8 @@ Warna memakai `AumoColors`, ukuran memakai `AumoDimens` (folder `theme/`).
 |---|---|---|
 | `Scaffold` | Kerangka setiap layar | `CoaScreen.kt`, `CrashLogScreen.kt`, `HomeScreen.kt` |
 | `TopAppBar` | Judul layar dan aksi | `HomeTopBar.kt`, `ReportsMenuScreen.kt` |
-| `BottomAppBar` | Navigasi Home dan bar aksi form | `HomeBottomBar.kt`, `JournalEntryScreen.kt` |
+| `BottomAppBar` | Bar aksi form | `JournalEntryScreen.kt` |
+| `HorizontalFloatingToolbar` | Toolbar kapsul melayang di Home | `HomeBottomBar.kt` |
 
 ## Aksi
 
@@ -19,7 +20,7 @@ Warna memakai `AumoColors`, ukuran memakai `AumoDimens` (folder `theme/`).
 | `TextButton` | Aksi sekunder dan dialog | `AumoDatePickerDialog.kt`, `CoaScreen.kt`, `ConfirmDialog.kt` |
 | `IconButton` | Aksi berupa ikon | `HomeBottomBar.kt`, `JournalEntryScreen.kt`, `ReportsMenuScreen.kt` |
 | `FilledTonalIconButton` | Ikon dengan latar (Settings) | `HomeTopBar.kt` |
-| `FloatingActionButton` | Aksi terpenting di Home | `HomeBottomBar.kt` |
+| `FilledIconButton` | Tombol utama di tengah toolbar Home | `HomeBottomBar.kt` |
 | `AssistChip` | Status dan aksi ringkas | `ConnectionBadge.kt`, `PeriodsScreen.kt` |
 
 ## Input
@@ -80,13 +81,13 @@ TopAppBar(
     colors = TopAppBarDefaults.topAppBarColors(containerColor = AumoColors.Background),
 )
 
-// Dropdown (pola untuk Material3 1.2.1)
+// Dropdown (pola yang dipakai project ini)
 ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
     OutlinedTextField(
         value = selected,
         onValueChange = {},
         readOnly = true,
-        modifier = Modifier.fillMaxWidth().menuAnchor(),
+        modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
     )
     DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
         options.forEach { option ->
