@@ -33,6 +33,7 @@ jobs:
               build/*|*/build/*|\
               *.md|\
               *.gitignore|\
+              gradlew|*/gradlew|\
               *.designer.cs|*.g.cs|*.g.i.cs|\
               package-lock.json|*/package-lock.json|\
               yarn.lock|*/yarn.lock|\
