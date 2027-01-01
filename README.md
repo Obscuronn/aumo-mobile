@@ -3,7 +3,7 @@
 Aplikasi Android native (bukan React Native/Flutter/MAUI) untuk Aumo Finance.
 Folder ini murni **konsumen REST API** — semua logika bisnis, skema database,
 dan endpoint ada di repositori terpisah,
-[`aumo-finance`](https://github.com/Obscuronn/aumo-finance). Jangan buat
+[`aumo-backend`](https://github.com/Obscuronn/aumo-backend). Jangan buat
 skema/endpoint baru di sini; kalau app butuh perubahan API, perubahannya masuk
 ke backend di repositori tersebut.
 
