@@ -1,0 +1,43 @@
+package com.aumomobile.app.ui.theme
+
+import androidx.compose.material3.darkColorScheme
+
+internal val AumoDarkScheme =
+    darkColorScheme(
+        primary = AumoColors.Primary,
+        onPrimary = AumoColors.TextPrimary,
+        background = AumoColors.Background,
+        onBackground = AumoColors.TextPrimary,
+        surface = AumoColors.Surface,
+        onSurface = AumoColors.TextPrimary,
+        surfaceVariant = AumoColors.SurfaceElevated,
+        onSurfaceVariant = AumoColors.TextSecondary,
+        error = AumoColors.Bad,
+        outline = AumoColors.Border,
+        primaryContainer = AumoColors.Primary,
+        onPrimaryContainer = AumoColors.TextPrimary,
+        inversePrimary = AumoColors.Primary,
+        secondary = AumoColors.Primary,
+        onSecondary = AumoColors.TextPrimary,
+        secondaryContainer = AumoColors.Primary,
+        onSecondaryContainer = AumoColors.TextPrimary,
+        tertiary = AumoColors.Primary,
+        onTertiary = AumoColors.TextPrimary,
+        tertiaryContainer = AumoColors.Primary,
+        onTertiaryContainer = AumoColors.TextPrimary,
+        surfaceTint = AumoColors.Primary,
+        inverseSurface = AumoColors.SurfaceElevated,
+        inverseOnSurface = AumoColors.TextPrimary,
+        onError = AumoColors.TextPrimary,
+        errorContainer = AumoColors.Bad,
+        onErrorContainer = AumoColors.TextPrimary,
+        outlineVariant = AumoColors.Border,
+        scrim = AumoColors.Background,
+        surfaceBright = AumoColors.SurfaceElevated,
+        surfaceDim = AumoColors.Background,
+        surfaceContainerLowest = AumoColors.Background,
+        surfaceContainerLow = AumoColors.Surface,
+        surfaceContainer = AumoColors.SurfaceElevated,
+        surfaceContainerHigh = AumoColors.Surface,
+        surfaceContainerHighest = AumoColors.SurfaceElevated,
+    )

@@ -1,27 +1,17 @@
 package com.aumomobile.app.settings
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aumomobile.app.BuildConfig
-import com.aumomobile.app.ui.components.aumoSwitchColors
 import com.aumomobile.app.ui.theme.AumoColors
 import com.aumomobile.app.ui.theme.AumoDimens
 
@@ -78,51 +68,5 @@ fun SettingsScreen(
 
             SettingsFooter()
         }
-    }
-}
-
-@Composable
-private fun SettingsSwitchRow(
-    label: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = AumoDimens.SpacingLarge),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            color = AumoColors.TextPrimary,
-            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
-            modifier = Modifier.weight(1f),
-        )
-        Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = aumoSwitchColors(),
-        )
-    }
-}
-
-@Composable
-private fun SettingsFooter() {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingLarge),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(AumoDimens.SpacingSmall),
-    ) {
-        HorizontalDivider(color = AumoColors.Border)
-        Text(
-            text = "Versi ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-            color = AumoColors.TextMuted,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
-        )
-        Text(
-            text = "\u00A9 2026 Obscuronn",
-            color = AumoColors.TextMuted,
-            fontSize = MaterialTheme.typography.labelSmall.fontSize,
-            modifier = Modifier.padding(bottom = AumoDimens.SpacingSmall),
-        )
     }
 }
