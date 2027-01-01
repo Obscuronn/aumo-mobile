@@ -5,11 +5,7 @@ import android.app.Application
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.window.DialogProperties
 import com.aumomobile.app.splash.SplashActivity
 import com.aumomobile.app.ui.theme.AumoTheme
 
@@ -34,35 +30,33 @@ object UpdatePrompt : Application.ActivityLifecycleCallbacks {
         val view = ComposeView(activity)
         view.setContent {
             AumoTheme {
-                AlertDialog(
-                    onDismissRequest = {},
-                    properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-                    title = { Text("Update tersedia") },
-                    text = { Text("Versi v${update.version} sudah tersedia. Unduh sekarang?") },
-                    confirmButton = {
-                        TextButton(onClick = {
-                            removeDialog()
-                            val context = activity.applicationContext
-                            if (ApkInstaller.canInstall(context)) {
-                                AppUpdateService.clearPendingUpdate()
-                                ApkInstaller.download(context, update)
-                            } else {
-                                // Update tetap tertunda, dialog muncul lagi setelah kembali dari Pengaturan.
-                                ApkInstaller.openInstallPermission(context)
-                            }
-                        }) { Text("Unduh") }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = {
-                            removeDialog()
-                            AppUpdateService.clearPendingUpdate()
-                        }) { Text("Nanti") }
+                UpdateDialog(
+                    version = update.version,
+                    onDownload = { startDownload(activity, update) },
+                    onLater = {
+                        removeDialog()
+                        AppUpdateService.clearPendingUpdate()
                     },
                 )
             }
         }
         dialog = view
         activity.addContentView(view, ViewGroup.LayoutParams(0, 0))
+    }
+
+    private fun startDownload(
+        activity: Activity,
+        update: PendingUpdate,
+    ) {
+        removeDialog()
+        val context = activity.applicationContext
+        if (ApkInstaller.canInstall(context)) {
+            AppUpdateService.clearPendingUpdate()
+            ApkInstaller.download(context, update)
+        } else {
+            // Update tetap tertunda, dialog muncul lagi setelah kembali dari Pengaturan.
+            ApkInstaller.openInstallPermission(context)
+        }
     }
 
     private fun removeDialog() {
