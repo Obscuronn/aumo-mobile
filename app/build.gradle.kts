@@ -1,3 +1,6 @@
+import java.time.Year
+import java.time.ZoneId
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -27,6 +30,8 @@ android {
         // lokal (Android Studio/gradlew tanpa CI).
         versionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?: 1
         versionName = project.findProperty("appVersionName") as String? ?: "1.0-local"
+        // Tahun hak cipta mengikuti tanggal build (WIB).
+        buildConfigField("int", "BUILD_YEAR", "${Year.now(ZoneId.of("Asia/Jakarta")).value}")
     }
 
     buildTypes {
