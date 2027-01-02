@@ -26,6 +26,7 @@ fun SettingsScreen(
     onNotificationsChange: (Boolean) -> Unit,
     autoUpdateEnabled: Boolean,
     onAutoUpdateChange: (Boolean) -> Unit,
+    onCheckUpdateClick: () -> Unit,
     onCrashLogClick: () -> Unit,
     onLogoutClick: () -> Unit,
 ) {
@@ -48,6 +49,14 @@ fun SettingsScreen(
                     checked = autoUpdateEnabled,
                     onCheckedChange = onAutoUpdateChange,
                 )
+
+                Button(
+                    onClick = onCheckUpdateClick,
+                    colors = ButtonDefaults.buttonColors(containerColor = AumoColors.Surface),
+                    modifier = Modifier.fillMaxWidth().padding(top = AumoDimens.SpacingLarge).heightIn(min = AumoDimens.ButtonHeight),
+                ) {
+                    Text("Cek Pembaruan", color = AumoColors.TextPrimary)
+                }
 
                 Button(
                     onClick = onCrashLogClick,

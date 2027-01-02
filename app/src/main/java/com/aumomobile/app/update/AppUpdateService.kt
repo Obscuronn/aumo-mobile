@@ -13,6 +13,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 data class PendingUpdate(
     val version: String,
     val apkUrl: String,
+    val sizeBytes: Long = 0,
+    val releaseDate: String = "",
+    val notes: String = "",
 )
 
 object AppUpdateService {
@@ -46,6 +49,24 @@ object AppUpdateService {
         }
     }
 
+    /** Cek manual: tetap jalan walau sakelar otomatis mati; hasil dikirim di main thread. */
+    fun checkManually(onResult: (UpdateState) -> Unit) {
+        if (BuildConfig.DEBUG) {
+            onResult(UpdateState.Failed("Cek pembaruan tidak tersedia pada build debug."))
+            return
+        }
+        executor.execute {
+            val state =
+                try {
+                    fetchNewerRelease(httpClient)
+                } catch (e: Exception) {
+                    AppLogger.error(TAG, "Cek update gagal", e)
+                    UpdateState.Failed("Periksa koneksi internet.")
+                }
+            mainHandler.post { onResult(state) }
+        }
+    }
+
     fun checkForUpdate(context: Context) {
         if (BuildConfig.DEBUG) {
             AppLogger.info(TAG, "Lewati cek update: build debug.")
@@ -62,7 +83,8 @@ object AppUpdateService {
 
         executor.execute {
             try {
-                fetchNewerRelease(httpClient)?.let { publish(it) }
+                val state = fetchNewerRelease(httpClient)
+                if (state is UpdateState.Available) publish(state.update)
             } catch (e: Exception) {
                 AppLogger.error(TAG, "Cek update gagal", e)
             } finally {

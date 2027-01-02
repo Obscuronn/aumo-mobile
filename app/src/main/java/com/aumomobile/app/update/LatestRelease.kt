@@ -10,8 +10,8 @@ import org.json.JSONObject
 private const val GITHUB_USER = "Obscuronn"
 private const val GITHUB_REPO = "aumo-mobile"
 
-// Mengembalikan rilis yang lebih baru dari versi terpasang, atau null.
-internal fun fetchNewerRelease(client: OkHttpClient): PendingUpdate? {
+// Mengembalikan status Available, UpToDate, atau Failed.
+internal fun fetchNewerRelease(client: OkHttpClient): UpdateState {
     val request =
         Request
             .Builder()
@@ -21,35 +21,38 @@ internal fun fetchNewerRelease(client: OkHttpClient): PendingUpdate? {
     return client.newCall(request).execute().use { response ->
         if (!response.isSuccessful) {
             AppLogger.warn(AppUpdateService.TAG, "Cek update gagal: HTTP ${response.code}")
-            return@use null
+            return@use UpdateState.Failed("Server menjawab HTTP ${response.code}.")
         }
-        val body = response.body?.string() ?: return@use null
+        val body = response.body?.string() ?: return@use UpdateState.Failed("Jawaban server kosong.")
         parseNewerRelease(JSONObject(body))
     }
 }
 
-private fun parseNewerRelease(json: JSONObject): PendingUpdate? {
+private fun parseNewerRelease(json: JSONObject): UpdateState {
     val rawTag = json.optString("tag_name", "")
-    val latestVersion = if (rawTag.startsWith("v", ignoreCase = true)) rawTag.substring(1) else rawTag
+    val latestVersion = rawTag.removePrefix("v").removePrefix("V")
     val currentVersion = BuildConfig.VERSION_NAME
     AppLogger.info(AppUpdateService.TAG, "Cek update: terpasang v$currentVersion, terbaru v$latestVersion")
-    if (compareVersions(latestVersion, currentVersion) <= 0) return null
+    if (compareVersions(latestVersion, currentVersion) <= 0) return UpdateState.UpToDate
 
-    val assets = json.optJSONArray("assets") ?: return null
-    val apkUrl = findApkUrl(assets)
+    val apk = json.optJSONArray("assets")?.let { findApk(it) }
+    val apkUrl = apk?.optString("browser_download_url", "")
     if (apkUrl.isNullOrBlank()) {
         AppLogger.warn(AppUpdateService.TAG, "Rilis v$latestVersion tidak punya berkas .apk.")
-        return null
+        return UpdateState.Failed("Rilis v$latestVersion tidak memiliki berkas APK.")
     }
-    return PendingUpdate(latestVersion, apkUrl)
+    return UpdateState.Available(
+        PendingUpdate(
+            version = latestVersion,
+            apkUrl = apkUrl,
+            sizeBytes = apk.optLong("size"),
+            releaseDate = json.optString("published_at", "").take(10),
+            notes = json.optString("body", "").takeUnless { it == "null" }.orEmpty(),
+        ),
+    )
 }
 
-private fun findApkUrl(assets: JSONArray): String? {
-    for (i in 0 until assets.length()) {
-        val asset = assets.getJSONObject(i)
-        if (asset.optString("name", "").endsWith(".apk", ignoreCase = true)) {
-            return asset.optString("browser_download_url", "")
-        }
-    }
-    return null
-}
+private fun findApk(assets: JSONArray): JSONObject? =
+    (0 until assets.length())
+        .map { assets.getJSONObject(it) }
+        .firstOrNull { it.optString("name", "").endsWith(".apk", ignoreCase = true) }

@@ -39,7 +39,7 @@ Lokasi: `app/src/main/java/com/aumomobile/app/`. Total 185 berkas `.kt`.
 | `settings/` | 4 | Pengaturan |
 | `splash/` | 2 | Layar pembuka dan pemulihan sesi |
 | `ui/` | 10 | Komponen bersama, ikon, tema |
-| `update/` | 6 | Pembaruan otomatis dari GitHub Releases |
+| `update/` | 10 | Pembaruan otomatis dari GitHub Releases |
 
 ### Rincian `reports/`
 

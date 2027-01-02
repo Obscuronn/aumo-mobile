@@ -13,6 +13,7 @@ import com.aumomobile.app.crashlog.CrashLogActivity
 import com.aumomobile.app.logout.LogoutActivity
 import com.aumomobile.app.ui.theme.AumoTheme
 import com.aumomobile.app.update.AppUpdateService
+import com.aumomobile.app.update.UpdateCheckHost
 
 // Halaman Settings: preferensi notifikasi (disimpan lokal lewat
 // SharedPreferences — belum ada backend untuk ini, murni preferensi
@@ -36,6 +37,7 @@ class SettingsActivity : ComponentActivity() {
             var autoUpdateEnabled by remember {
                 mutableStateOf(updatePrefs.getBoolean(AppUpdateService.KEY_AUTO_UPDATE_ENABLED, true))
             }
+            var showUpdatePopup by remember { mutableStateOf(false) }
 
             AumoTheme {
                 SettingsScreen(
@@ -49,9 +51,11 @@ class SettingsActivity : ComponentActivity() {
                         autoUpdateEnabled = checked
                         updatePrefs.edit().putBoolean(AppUpdateService.KEY_AUTO_UPDATE_ENABLED, checked).apply()
                     },
+                    onCheckUpdateClick = { showUpdatePopup = true },
                     onCrashLogClick = { startActivity(Intent(this, CrashLogActivity::class.java)) },
                     onLogoutClick = { startActivity(Intent(this, LogoutActivity::class.java)) },
                 )
+                if (showUpdatePopup) UpdateCheckHost(onDismiss = { showUpdatePopup = false })
             }
         }
     }

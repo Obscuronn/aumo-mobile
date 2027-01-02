@@ -53,6 +53,7 @@ Warna memakai `AumoColors`, ukuran memakai `AumoDimens` (folder `theme/`).
 | Komponen | Kegunaan | Contoh di |
 |---|---|---|
 | `AlertDialog` | Konfirmasi dan form dialog | `CoaScreen.kt`, `ConfirmDialog.kt`, `PeriodsScreen.kt` |
+| `LinearProgressIndicator` | Proses dan progres unduhan | `UpdateCheckContent.kt` |
 | `SnackbarHost` | Pesan singkat | `SnackbarMessageHost.kt` |
 | `Surface` | Wadah dasar | `SplashScreen.kt` |
 
