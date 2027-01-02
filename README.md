@@ -48,7 +48,7 @@ berdampingan dengan versi rilis.
 | Workflow | Pemicu | Fungsi |
 | -------- | ------ | ------ |
 | `android-ci.yml` | push dan pull request ke `main`, manual | `ktlintFormat`, `ktlintCheck`, kompilasi debug, Android Lint. Pada push ke `main`, hasil perbaikan gaya di-commit otomatis, sehingga lakukan `git pull` sebelum melanjutkan kerja |
-| `check-file-length.yml` | push dan pull request ke `main` | Peringatan untuk file di atas 100 baris (file `.md` dikecualikan); tidak menggagalkan build |
+| `check-file-length.yml` | push dan pull request ke `main` | Error untuk file di atas 100 baris (file `.md` dikecualikan); menggagalkan build |
 | `android-build.yml` | manual (`workflow_dispatch`) | Build, sign, dan publikasi APK rilis |
 
 Alur `android-build.yml`: versi CalVer (`yy.M.N`) dari rilis GitHub terakhir,
